@@ -33,14 +33,104 @@ When buyers ask ChatGPT, Google AI Overview, Gemini, Claude, Perplexity, or Grok
 
 ## Workbench preview
 
-The **AI monitoring** page shows how often AI answers mention, recommend, or cite your brand. The screenshots show the same page in Simplified Chinese, with light mode on the left and dark mode on the right.
+Choose **Light mode**, **Dark mode**, or the system preference under **Appearance** in the account menu at the bottom of the sidebar. Most screenshots use the Simplified Chinese interface. Select any screenshot to enlarge it.
 
-<p align="center">
-  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI monitoring brand performance in light mode" width="48%" /></a>
-  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI monitoring brand performance in dark mode" width="48%" /></a>
-</p>
+Use **Brand profile** to organize brand facts, evidence, and knowledge. In **Content studio**, turn that material and real customer questions into drafts you can refine and review.
 
-Select either screenshot to enlarge it. After signing in, open the account menu at the bottom of the sidebar and use **Appearance** to choose light mode, dark mode, or your system preference.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Overview</strong><br />
+      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Overview" width="100%" /></a><br />
+      Track trends in brand mentions, recommendations, and citations
+    </td>
+    <td width="50%" valign="top">
+      <strong>Questions</strong><br />
+      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Questions" width="100%" /></a><br />
+      Organize the questions customers actually ask AI
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>AI monitoring (light mode)</strong><br />
+      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI monitoring (light mode)" width="100%" /></a><br />
+      Inspect brand performance and citation sources by platform
+    </td>
+    <td width="50%" valign="top">
+      <strong>AI monitoring (dark mode)</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI monitoring (dark mode)" width="100%" /></a><br />
+      See the same brand performance page in the dark theme
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Website audit</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Website audit" width="100%" /></a><br />
+      Check pages for GEO fundamentals, crawling, and indexing signals
+    </td>
+    <td width="50%" valign="top">
+      <strong>Publishing</strong><br />
+      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Publishing" width="100%" /></a><br />
+      Manage drafts, track publishing progress, and send drafts to platform accounts in batches
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Tasks</strong><br />
+      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Tasks" width="100%" /></a><br />
+      Connect a local writing assistant, schedule weekly writing, and track the queue
+    </td>
+    <td width="50%" valign="top">
+      <strong>Settings</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Settings" width="100%" /></a><br />
+      Add model APIs, test connections, and manage workspace permissions
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Collection and answers (light mode)</strong><br />
+      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Collection and answers (light mode)" width="100%" /></a><br />
+      Check collection progress, results, and failed items for each batch
+    </td>
+    <td width="50%" valign="top">
+      <strong>Competitor visibility</strong><br />
+      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Competitor visibility" width="100%" /></a><br />
+      Compare mentions and recommendations for your brand and competitors
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>More screenshots of monitoring setup, collection, competitor comparisons, and writing tasks</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Start monitoring (English interface)</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Start monitoring (English interface)" width="100%" /></a><br />
+      Choose a collection method, AI platforms, and questions to monitor
+    </td>
+    <td width="50%" valign="top">
+      <strong>Questions without a recommendation</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Questions without a recommendation" width="100%" /></a><br />
+      Find questions where your brand went unrecommended and inspect the answers
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Collection and answers (dark mode)</strong><br />
+      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Collection and answers (dark mode)" width="100%" /></a><br />
+      Review monitoring records in the dark theme
+    </td>
+    <td width="50%" valign="top">
+      <strong>Tasks (light mode)</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tasks (light mode)" width="100%" /></a><br />
+      See the local writing assistant, weekly schedule, and task queue
+    </td>
+  </tr>
+</table>
+
+</details>
 
 [AI monitoring in English](assets/screenshots/en-ai-monitor.png) · [All screenshots](assets/screenshots)
 

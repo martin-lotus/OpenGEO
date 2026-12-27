@@ -33,14 +33,104 @@
 
 ## Как выглядит интерфейс
 
-На странице **мониторинга ИИ** видно, как часто ИИ упоминает, рекомендует или цитирует ваш бренд в ответах. На снимках показана одна и та же страница на упрощённом китайском языке. Слева светлая тема, справа тёмная.
+Выберите **светлую**, **тёмную** или системную тему в разделе **Оформление** в меню аккаунта внизу боковой панели. Большинство снимков сделано в интерфейсе на упрощённом китайском языке. Нажмите на снимок, чтобы увеличить его.
 
-<p align="center">
-  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Показатели бренда в разделе мониторинга ИИ, светлая тема" width="48%" /></a>
-  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Показатели бренда в разделе мониторинга ИИ, тёмная тема" width="48%" /></a>
-</p>
+В **профиле бренда** хранятся факты, подтверждающие материалы и база знаний. В **студии контента** можно готовить и редактировать черновики на основе этих материалов и вопросов клиентов.
 
-Нажмите на снимок, чтобы увеличить его. После входа откройте меню аккаунта внизу боковой панели и в разделе **Оформление** выберите светлую, тёмную или системную тему.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Обзор</strong><br />
+      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Обзор" width="100%" /></a><br />
+      Отслеживайте динамику упоминаний, рекомендаций и цитирований бренда
+    </td>
+    <td width="50%" valign="top">
+      <strong>Вопросы клиентов</strong><br />
+      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Вопросы клиентов" width="100%" /></a><br />
+      Собирайте и систематизируйте вопросы, которые клиенты задают ИИ
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Мониторинг ИИ (светлая тема)</strong><br />
+      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Мониторинг ИИ (светлая тема)" width="100%" /></a><br />
+      Смотрите показатели бренда и источники цитат по платформам
+    </td>
+    <td width="50%" valign="top">
+      <strong>Мониторинг ИИ (тёмная тема)</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Мониторинг ИИ (тёмная тема)" width="100%" /></a><br />
+      Та же страница показателей бренда в тёмном оформлении
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Аудит сайта</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Аудит сайта" width="100%" /></a><br />
+      Проверяйте основы GEO, сигналы обхода и индексации страниц
+    </td>
+    <td width="50%" valign="top">
+      <strong>Публикация</strong><br />
+      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Публикация" width="100%" /></a><br />
+      Управляйте черновиками, следите за публикациями и отправляйте черновики пакетами
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Задачи</strong><br />
+      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Задачи" width="100%" /></a><br />
+      Подключайте локального помощника, планируйте работу на неделю и следите за очередью
+    </td>
+    <td width="50%" valign="top">
+      <strong>Настройки</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Настройки" width="100%" /></a><br />
+      Добавляйте API моделей, проверяйте подключение и управляйте правами доступа
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Сбор и ответы (светлая тема)</strong><br />
+      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Сбор и ответы (светлая тема)" width="100%" /></a><br />
+      Проверяйте ход сбора, результаты и ошибки по каждой партии
+    </td>
+    <td width="50%" valign="top">
+      <strong>Видимость конкурентов</strong><br />
+      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Видимость конкурентов" width="100%" /></a><br />
+      Сравнивайте упоминания и рекомендации своего бренда и конкурентов
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Больше снимков с настройками мониторинга, сбором ответов, сравнением конкурентов и задачами</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Запуск мониторинга (интерфейс на английском)</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Запуск мониторинга (интерфейс на английском)" width="100%" /></a><br />
+      Выбирайте способ сбора, платформы ИИ и вопросы для мониторинга
+    </td>
+    <td width="50%" valign="top">
+      <strong>Вопросы без рекомендации</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Вопросы без рекомендации" width="100%" /></a><br />
+      Находите вопросы, где ИИ не рекомендовал ваш бренд, и проверяйте ответы
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Сбор и ответы (тёмная тема)</strong><br />
+      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Сбор и ответы (тёмная тема)" width="100%" /></a><br />
+      Просматривайте историю мониторинга в тёмном оформлении
+    </td>
+    <td width="50%" valign="top">
+      <strong>Задачи (светлая тема)</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Задачи (светлая тема)" width="100%" /></a><br />
+      Смотрите локального помощника, расписание и очередь задач
+    </td>
+  </tr>
+</table>
+
+</details>
 
 [Все снимки экрана](assets/screenshots)
 

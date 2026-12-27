@@ -33,16 +33,106 @@
 
 ## 工作台预览
 
-**AI 监测**页面汇总品牌在 AI 回答中的提及、推荐和引用情况。左图是浅色模式（日间），右图是深色模式（夜间）。
+工作台支持 **浅色（日间）**、**深色（夜间）** 和跟随系统。登录后可在侧栏底部的账号菜单中打开 **外观** 切换。点击任意截图可查看大图。
 
-<p align="center">
-  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测品牌表现页，浅色模式" width="48%" /></a>
-  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测品牌表现页，深色模式" width="48%" /></a>
-</p>
+**品牌资料** 用于整理品牌事实、证据和知识库，**内容工作室** 则用这些资料和客户问题来撰写、优化和审核稿件。
 
-点击截图可查看大图。登录后，打开侧栏底部的账号菜单，在 **外观** 中选择浅色、深色或跟随系统。
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>效果总看板</strong><br />
+      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="效果总看板" width="100%" /></a><br />
+      查看品牌提及、推荐和引用的趋势
+    </td>
+    <td width="50%" valign="top">
+      <strong>客户问题</strong><br />
+      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="客户问题" width="100%" /></a><br />
+      整理和管理客户实际会问 AI 的问题
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>AI 监测（日间）</strong><br />
+      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测（日间）" width="100%" /></a><br />
+      查看各平台的品牌表现和引用来源
+    </td>
+    <td width="50%" valign="top">
+      <strong>AI 监测（夜间）</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测（夜间）" width="100%" /></a><br />
+      同一品牌表现页的深色主题
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>官网诊断</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="官网诊断" width="100%" /></a><br />
+      检查网页的 GEO 基础、抓取和索引信号
+    </td>
+    <td width="50%" valign="top">
+      <strong>发布中心</strong><br />
+      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="发布中心" width="100%" /></a><br />
+      管理稿件与发布进度，批量分发到平台草稿箱
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>任务中心</strong><br />
+      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="任务中心" width="100%" /></a><br />
+      连接本地写作助手，安排每周写稿并追踪任务队列
+    </td>
+    <td width="50%" valign="top">
+      <strong>工作区设置</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="工作区设置" width="100%" /></a><br />
+      添加模型 API、测试连接并管理工作区权限
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>采集与回答（日间）</strong><br />
+      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="采集与回答（日间）" width="100%" /></a><br />
+      查看每批监测的进度、结果与失败项
+    </td>
+    <td width="50%" valign="top">
+      <strong>竞品曝光对比</strong><br />
+      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="竞品曝光对比" width="100%" /></a><br />
+      比较自家品牌和竞品的提及与推荐情况
+    </td>
+  </tr>
+</table>
 
-[效果总看板](assets/screenshots/cn-day-dashboard.png) · [官网诊断](assets/screenshots/cn-day-website-check.png) · [发布中心](assets/screenshots/cn-day-publish.png) · [全部截图](assets/screenshots)
+<details>
+<summary>展开监测设置、采集记录、竞品对比和写作任务截图</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>启动 AI 监测（英文界面）</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="启动 AI 监测（英文界面）" width="100%" /></a><br />
+      选择采集方式、AI 平台和要监测的客户问题
+    </td>
+    <td width="50%" valign="top">
+      <strong>未获推荐的问题</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="未获推荐的问题" width="100%" /></a><br />
+      找出品牌尚未获得推荐的问题并核对样本
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>采集与回答（夜间）</strong><br />
+      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="采集与回答（夜间）" width="100%" /></a><br />
+      在深色主题下查看监测记录
+    </td>
+    <td width="50%" valign="top">
+      <strong>任务中心（日间）</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="任务中心（日间）" width="100%" /></a><br />
+      查看本地写作助手、每周写稿计划和任务队列
+    </td>
+  </tr>
+</table>
+
+</details>
+
+[全部截图](assets/screenshots)
 
 ## 为什么做 OpenGEO
 

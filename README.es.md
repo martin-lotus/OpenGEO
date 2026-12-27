@@ -33,14 +33,104 @@ Cuando tus clientes preguntan a ChatGPT, Gemini, Claude, Perplexity, Grok o Goog
 
 ## Vista previa del espacio de trabajo
 
-La página de **monitoreo de IA** muestra con qué frecuencia las respuestas de IA mencionan, recomiendan o citan tu marca. Las capturas muestran la misma página en chino simplificado, con el tema claro a la izquierda y el oscuro a la derecha.
+Elige el **tema claro**, el **tema oscuro** o el del sistema en **Apariencia**, en el menú de tu cuenta al pie de la barra lateral. La mayoría de las capturas están en chino simplificado. Selecciona una para ampliarla.
 
-<p align="center">
-  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Rendimiento de marca en el monitoreo de IA con el tema claro" width="48%" /></a>
-  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Rendimiento de marca en el monitoreo de IA con el tema oscuro" width="48%" /></a>
-</p>
+En **Perfil de marca** puedes organizar datos, evidencias y conocimientos de tu marca. En **Estudio de contenidos** puedes usar ese material y las preguntas de tus clientes para redactar y revisar borradores.
 
-Selecciona una captura para ampliarla. Tras iniciar sesión, abre el menú de tu cuenta al pie de la barra lateral y elige en **Apariencia** el tema claro, el oscuro o el del sistema.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Resumen</strong><br />
+      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Resumen de resultados" width="100%" /></a><br />
+      Sigue la evolución de las menciones, recomendaciones y citas de tu marca
+    </td>
+    <td width="50%" valign="top">
+      <strong>Preguntas</strong><br />
+      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Preguntas" width="100%" /></a><br />
+      Organiza las preguntas que tus clientes hacen a la IA
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Monitoreo de IA (tema claro)</strong><br />
+      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Monitoreo de IA (tema claro)" width="100%" /></a><br />
+      Consulta el rendimiento de tu marca y las fuentes citadas por plataforma
+    </td>
+    <td width="50%" valign="top">
+      <strong>Monitoreo de IA (tema oscuro)</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Monitoreo de IA (tema oscuro)" width="100%" /></a><br />
+      La misma página de rendimiento de marca con el tema oscuro
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Auditoría web</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Auditoría web" width="100%" /></a><br />
+      Revisa los aspectos básicos de GEO y las señales de rastreo e indexación
+    </td>
+    <td width="50%" valign="top">
+      <strong>Publicación</strong><br />
+      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Publicación" width="100%" /></a><br />
+      Gestiona borradores, sigue su publicación y envíalos en lote a las plataformas
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Tareas</strong><br />
+      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Tareas" width="100%" /></a><br />
+      Conecta un asistente local de redacción, programa el trabajo semanal y sigue la cola
+    </td>
+    <td width="50%" valign="top">
+      <strong>Configuración</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Configuración" width="100%" /></a><br />
+      Añade API de modelos, prueba conexiones y gestiona los permisos
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Recopilación y respuestas (tema claro)</strong><br />
+      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Recopilación y respuestas (tema claro)" width="100%" /></a><br />
+      Consulta el progreso, los resultados y los errores de cada lote
+    </td>
+    <td width="50%" valign="top">
+      <strong>Visibilidad de la competencia</strong><br />
+      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Visibilidad de la competencia" width="100%" /></a><br />
+      Compara las menciones y recomendaciones de tu marca y las de la competencia
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Más capturas de la configuración del monitoreo, la recopilación, la competencia y las tareas de redacción</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Iniciar monitoreo (interfaz en inglés)</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Iniciar monitoreo (interfaz en inglés)" width="100%" /></a><br />
+      Elige el método de recopilación, las plataformas de IA y las preguntas
+    </td>
+    <td width="50%" valign="top">
+      <strong>Preguntas sin recomendación</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Preguntas sin recomendación" width="100%" /></a><br />
+      Encuentra preguntas donde la IA no recomendó tu marca y revisa las respuestas
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Recopilación y respuestas (tema oscuro)</strong><br />
+      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Recopilación y respuestas (tema oscuro)" width="100%" /></a><br />
+      Consulta el historial de monitoreo con el tema oscuro
+    </td>
+    <td width="50%" valign="top">
+      <strong>Tareas (tema claro)</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tareas (tema claro)" width="100%" /></a><br />
+      Consulta el asistente local, el calendario semanal y la cola de tareas
+    </td>
+  </tr>
+</table>
+
+</details>
 
 [Todas las capturas](assets/screenshots)
 
