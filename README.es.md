@@ -1,8 +1,29 @@
-# 🐙 OpenGEO
+<div align="center">
+
+<img src="assets/opengeo-logo.png" alt="Logotipo del pulpo de OpenGEO" width="180" />
+
+<h1>🐙 OpenGEO</h1>
+
+<p><strong>Si tú mismo no impulsas tu producto, ¿quién lo hará?</strong></p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=f97316&label=Star" alt="GitHub Stars" /></a>
+  <a href="https://github.com/martin-lotus/OpenGEO/network/members"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=1d4ed8&label=Fork" alt="GitHub Forks" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-0f172a?style=for-the-badge" alt="Apache 2.0 License" /></a>
+  <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 22.13+" />
+  <img src="https://img.shields.io/badge/Local--First-SQLite-1d4ed8?style=for-the-badge" alt="Local-First SQLite" />
+</p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers">⭐ Dale una estrella 🐙</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/fork">🍴 Fork</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/issues">🐞 Reportar problema</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/pulls">🤝 Enviar PR</a>
+</p>
+
+</div>
 
 [简体中文](README.md) · [English](README.en.md) · [Русский](README.ru.md) · **Español**
-
-**Si tú mismo no impulsas tu producto, ¿quién lo hará?**
 
 Cuando tus clientes preguntan a ChatGPT, Gemini, Claude, Perplexity, Grok o Google AI Overview *«¿cuál me recomiendas?»*, nadie va a promocionarte gratis: otros recomendarán su propio producto. **Si tu marca no aparece en esas respuestas, le estás entregando clientes a la competencia.**
 
@@ -174,6 +195,14 @@ Las herramientas cerradas no tienen motivos para mantener este terreno abierto y
 - **Dale una estrella (Star) ⭐** al repositorio para que más creadores y equipos pequeños descubran a nuestro pulpo de código abierto 🐙 y una alternativa transparente.
 - **Comparte pruebas reales**, sobre todo en Windows, accesos regionales o cambios en los sitios de IA.
 - **Envía pull requests** con correcciones, mejoras, documentación o traducciones.
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=social" alt="Star OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/fork"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=social" alt="Fork OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/issues"><img src="https://img.shields.io/github/issues/martin-lotus/OpenGEO?style=social" alt="Open Issues" /></a>
+</p>
 
 Guía rápida para contribuir:
 

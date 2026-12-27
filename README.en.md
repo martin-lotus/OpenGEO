@@ -1,8 +1,29 @@
-# 🐙 OpenGEO
+<div align="center">
+
+<img src="assets/opengeo-logo.png" alt="OpenGEO octopus logo" width="180" />
+
+<h1>🐙 OpenGEO</h1>
+
+<p><strong>If you don’t champion your own product, who will?</strong></p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=f97316&label=Star" alt="GitHub Stars" /></a>
+  <a href="https://github.com/martin-lotus/OpenGEO/network/members"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=1d4ed8&label=Fork" alt="GitHub Forks" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-0f172a?style=for-the-badge" alt="Apache 2.0 License" /></a>
+  <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 22.13+" />
+  <img src="https://img.shields.io/badge/Local--First-SQLite-1d4ed8?style=for-the-badge" alt="Local-First SQLite" />
+</p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers">⭐ Star OpenGEO 🐙</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/fork">🍴 Fork</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/issues">🐞 Report Issue</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/pulls">🤝 Open a PR</a>
+</p>
+
+</div>
 
 [简体中文](README.md) · **English** · [Русский](README.ru.md) · [Español](README.es.md)
-
-**If you don’t champion your own product, who will?**
 
 When buyers ask ChatGPT, Google AI Overview, Gemini, Claude, Perplexity, or Grok *“who should I trust?”*, your competitors are more than happy to take the answer. **If you aren’t in AI responses, you’re handing your customers straight to them.**
 
@@ -307,6 +328,14 @@ Closed tools have no incentive to keep the playing field free. Open source does.
 - **Star this repository ⭐** so more founders, creators, and lean teams discover our open-source octopus 🐙—a transparent alternative to black-box retainers.
 - **Share real-world testing**, especially on Windows machines, regional login flows, or whenever an AI platform changes its layout.
 - **Send PRs for code, collectors, docs, or translations**—every improvement makes the workbench sharper for the whole community.
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=social" alt="Star OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/fork"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=social" alt="Fork OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/issues"><img src="https://img.shields.io/github/issues/martin-lotus/OpenGEO?style=social" alt="Open Issues" /></a>
+</p>
 
 When opening a pull request, describe what you changed and how you verified it. For interface or translation changes, identify the affected screens. Use GitHub Issues to report bugs or propose ideas—for bug reports, include your operating system, Node.js version, interface language, steps to reproduce, expected and actual behavior, and any relevant error messages with private information removed.
 

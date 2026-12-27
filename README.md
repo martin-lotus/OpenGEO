@@ -1,8 +1,29 @@
-# 🐙 OpenGEO
+<div align="center">
+
+<img src="assets/opengeo-logo.png" alt="OpenGEO 八爪鱼标志" width="180" />
+
+<h1>🐙 OpenGEO</h1>
+
+<p><strong>如果你自己不推你的产品，难道等别人来推吗？</strong></p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=f97316&label=Star" alt="GitHub Stars" /></a>
+  <a href="https://github.com/martin-lotus/OpenGEO/network/members"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=for-the-badge&logo=github&color=1d4ed8&label=Fork" alt="GitHub Forks" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-0f172a?style=for-the-badge" alt="Apache 2.0 License" /></a>
+  <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 22.13+" />
+  <img src="https://img.shields.io/badge/Local--First-SQLite-1d4ed8?style=for-the-badge" alt="Local-First SQLite" />
+</p>
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers">⭐ 点颗 Star 支持开源八爪鱼 🐙</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/fork">🍴 Fork</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/issues">🐞 反馈问题</a> ·
+  <a href="https://github.com/martin-lotus/OpenGEO/pulls">🤝 提交 PR</a>
+</p>
+
+</div>
 
 **简体中文** · [English](README.en.md) · [Русский](README.ru.md) · [Español](README.es.md)
-
-**如果你自己不推你的产品，难道等别人来推吗？**
 
 当客户打开豆包、DeepSeek、千问、腾讯元宝或 ChatGPT，直接问「哪家靠谱」「怎么选」时，别人只会推荐他自己的产品。**如果你不在 AI 的回答里，就等于亲手把客户让给竞争对手。**
 
@@ -307,6 +328,14 @@ npm.cmd run local
 - **点一颗 Star ⭐**：把这只开源八爪鱼 🐙 推给更多预算有限、却不想向水文和黑盒妥协的团队与专家。
 - **反馈实测体验**：尤其是 Windows 实机验证、不同地区的登录流程，或某个 AI 平台页面改版导致的采集变化。
 - **提交代码、文档与翻译**：修复 Bug、改进采集器、补充提示词模板、完善多语言文案——每个 Pull Request 都会被认真审阅。
+
+<p>
+  <a href="https://github.com/martin-lotus/OpenGEO/stargazers"><img src="https://img.shields.io/github/stars/martin-lotus/OpenGEO?style=social" alt="Star OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/fork"><img src="https://img.shields.io/github/forks/martin-lotus/OpenGEO?style=social" alt="Fork OpenGEO" /></a>
+  &nbsp;
+  <a href="https://github.com/martin-lotus/OpenGEO/issues"><img src="https://img.shields.io/github/issues/martin-lotus/OpenGEO?style=social" alt="Open Issues" /></a>
+</p>
 
 提交 PR 时，请说明改了什么、怎样验证。涉及界面或翻译时，请注明受影响的页面。报告问题时，请通过 GitHub Issues 附上操作系统、Node.js 版本、界面语言、复现步骤、预期与实际结果，以及脱敏后的错误信息。
 
