@@ -1,0 +1,445 @@
+/* Drawers & modals */
+dialog {
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(720px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-drawer);
+}
+
+dialog::backdrop {
+  background: var(--backdrop);
+}
+
+dialog form {
+  padding: 24px;
+  min-width: 0;
+}
+
+.dialog-heading,
+.dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dialog-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.dialog-heading h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.dialog-footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dialog-heading .quiet {
+  white-space: nowrap;
+  border: 0;
+  color: var(--muted);
+}
+
+#dialog-body > label.form-field,
+#dialog-body > fieldset,
+#dialog-body > label.check {
+  margin: 0 0 16px;
+}
+
+#dialog-body > label.form-field:has(+ .field-hint) {
+  margin-bottom: 0;
+}
+
+#dialog-body > .field-hint {
+  margin-bottom: 16px;
+}
+
+#dialog-body > label.form-field:last-child,
+#dialog-body > fieldset:last-child,
+#dialog-body > section:last-child > p:last-child {
+  margin-bottom: 0;
+}
+
+#dialog[data-layout="compact"] {
+  width: min(480px, 100vw);
+}
+
+#dialog[data-layout="monitor-setup"] {
+  width: min(570px, 100vw);
+}
+
+#dialog[data-layout]:not([data-layout=""]) form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  padding: 0;
+}
+
+#dialog[data-layout]:not([data-layout=""]) .dialog-heading {
+  margin: 0;
+  padding: 16px 24px;
+}
+
+#dialog[data-layout]:not([data-layout=""]) #dialog-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 24px;
+  min-width: 0;
+}
+
+#dialog[data-layout]:not([data-layout=""]) #dialog-error {
+  margin: 0 24px;
+}
+
+#dialog[data-layout]:not([data-layout=""]) .dialog-footer {
+  margin: 0;
+  padding: 14px 24px;
+  background: var(--surface);
+}
+
+#dialog[data-layout="monitor-setup"] .monitor-form-note {
+  margin: 0 0 18px;
+}
+
+#dialog[data-layout="monitor-setup"] #dialog-body > label.form-field:has([name="channel"]),
+#dialog[data-layout="monitor-setup"] #dialog-body > label.form-field:has([name="answer_mode"]) {
+  display: inline-grid;
+  width: calc(50% - 6px);
+  vertical-align: top;
+}
+
+#dialog[data-layout="monitor-setup"] #dialog-body > label.form-field:has([name="channel"]) {
+  margin-inline-end: 12px;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="platforms"] label.platform-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="platforms"] label:has(.platform-api-tag) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+.platform-api-tag {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+#dialog[data-layout="monitor-setup"] .platform-picker {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin-inline: 0;
+}
+
+#dialog[data-layout="monitor-setup"] .platform-picker legend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="platforms"] .actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="platforms"] label {
+  min-height: var(--field-height);
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="platforms"] label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--selected);
+  color: var(--accent);
+}
+
+#dialog[data-layout="monitor-setup"] label.check:has(input[name="all_questions"]) {
+  min-height: var(--compact-field-height);
+  margin-bottom: 10px;
+}
+
+#dialog[data-layout="monitor-setup"] input[type="checkbox"] {
+  flex: none;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="question_ids"] .actions {
+  display: block;
+  max-height: 216px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--field-radius);
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="question_ids"] label {
+  margin: 0;
+  padding: 9px 10px;
+  min-height: 40px;
+  cursor: pointer;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="question_ids"] label + label {
+  border-top: 1px solid var(--line);
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="question_ids"] label:hover {
+  background: var(--soft);
+}
+
+#dialog[data-layout="monitor-setup"] [data-picker="question_ids"] label input {
+  margin: 2px 0;
+}
+
+#dialog[data-layout="monitor-setup"] .form-field:has([name="rounds"]) {
+  width: max-content;
+  max-width: 100%;
+}
+
+.monitor-question-search {
+  margin-bottom: 12px;
+}
+
+.article-preview {
+  font-size: var(--text-body);
+  line-height: 1.8;
+  max-width: 65ch;
+}
+
+.article-preview p {
+  margin: 14px 0;
+}
+
+/* Auth & toast */
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--sidebar);
+}
+
+.login-card {
+  width: min(420px, 100%);
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.login-card h1 {
+  margin-bottom: 12px;
+}
+
+.login-card > p {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.login-card form {
+  display: grid;
+  gap: 14px;
+}
+
+.login-card .primary {
+  width: 100%;
+  margin-top: 4px;
+  min-height: var(--field-height);
+}
+
+.mark {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--field-radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-elevated);
+  font-size: var(--text-xs);
+  max-width: 90vw;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 160ms;
+}
+
+#toast.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.skip {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  padding: 12px;
+  background: var(--surface);
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Model credentials: keep the destination visible and test feedback next to the action. */
+.model-key-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.model-key-wrap input {
+  padding-inline-end: 86px;
+}
+
+.model-key-toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  bottom: 2px;
+  min-height: calc(var(--field-height) - 4px);
+  padding: 0 10px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+
+#dialog-body .model-provider-hint {
+  margin: -8px 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.model-connection {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  min-width: 0;
+}
+
+.model-connection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+#model-test-result {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--field-radius);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+#model-test-result strong {
+  font-weight: 600;
+}
+
+#model-test-result[data-state="success"] {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+#model-test-result[data-state="failed"] {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+#model-test-result[data-state="testing"] {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .model-key-toggle {
+    bottom: 0;
+    min-height: var(--field-height);
+  }
+}
+
+#dialog:has(.article-outline) { width: min(940px, 100vw); }
+#dialog:has(.article-outline) .article-preview { max-width: 78ch; overflow-wrap: anywhere; }
+.article-outline { position: sticky; top: 0; z-index: 2; padding: 8px 0; background: var(--surface); }
+.article-outline .select-field { width: min(100%, 420px); }
+.article-outline select { width: 100%; text-overflow: ellipsis; }
+#dialog:has(.article-outline) :is(h2,h3,h4,summary) { scroll-margin-top: 72px; }
+
+#dialog-error:not(:empty) {
+  padding: 9px 12px;
+  border-radius: var(--field-radius);
+  color: var(--red);
+  background: var(--red-bg);
+  overflow-wrap: anywhere;
+  max-height: 22dvh;
+  overflow: auto;
+}
+
+button[type="submit"][aria-busy="true"] {
+  opacity: 1;
+  cursor: progress;
+}
+
+button[type="submit"][aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button[type="submit"][aria-busy="true"]::before { animation: submit-spin 800ms linear infinite; }
+  @keyframes submit-spin { to { transform: rotate(1turn); } }
+}

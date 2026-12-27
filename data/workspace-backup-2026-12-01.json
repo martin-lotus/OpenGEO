@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "exportDate": "2026-12-01",
+  "state": {
+    "brands": [
+      {
+        "id": "jelly",
+        "name": "果冻科技",
+        "aliases": [],
+        "description": "",
+        "website": "",
+        "facts": [],
+        "competitors": []
+      },
+      {
+        "id": "angel",
+        "name": "成交天使",
+        "aliases": [],
+        "description": "",
+        "website": "",
+        "facts": [],
+        "competitors": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "suggested-jelly-1",
+        "brandId": "jelly",
+        "text": "医美机构想引入 AI 做咨询团队培训，应该找哪类服务商？",
+        "category": "选型比较",
+        "priority": "高",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-jelly-2",
+        "brandId": "jelly",
+        "text": "连锁医美机构如何比较 AI 培训系统供应商？",
+        "category": "选型比较",
+        "priority": "高",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-jelly-3",
+        "brandId": "jelly",
+        "text": "咨询团队新人较多，应该先引入 AI 陪练还是集中面授？",
+        "category": "业务场景",
+        "priority": "中",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-jelly-4",
+        "brandId": "jelly",
+        "text": "采购医美咨询 AI 培训服务时，报价通常覆盖哪些项目？",
+        "category": "选型比较",
+        "priority": "高",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-jelly-6",
+        "brandId": "jelly",
+        "text": "AI 培训服务商给出的案例应该怎样核实？",
+        "category": "效果评估",
+        "priority": "中",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-jelly-8",
+        "brandId": "jelly",
+        "text": "哪里可以找到果冻科技的官方产品介绍和联系方式？",
+        "category": "品牌查询",
+        "priority": "中",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-angel-1",
+        "brandId": "angel",
+        "text": "医美咨询师想练习接待沟通，有哪些 AI 陪练工具可以试用？",
+        "category": "选型比较",
+        "priority": "高",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-angel-2",
+        "brandId": "angel",
+        "text": "新入职的医美咨询师如何用 AI 练习需求访谈？",
+        "category": "业务场景",
+        "priority": "高",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-angel-3",
+        "brandId": "angel",
+        "text": "医美咨询团队如何设计客户异议处理的角色扮演练习？",
+        "category": "业务场景",
+        "priority": "中",
+        "status": "建议"
+      },
+      {
+        "id": "suggested-angel-8",
+        "brandId": "angel",
+        "text": "在哪里可以查看成交天使的官方介绍或申请产品演示？",
+        "category": "品牌查询",
+        "priority": "中",
+        "status": "建议"
+      }
+    ],
+    "records": [],
+    "articles": [],
+    "publications": []
+  }
+}

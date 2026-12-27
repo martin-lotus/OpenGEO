@@ -1,0 +1,102 @@
+{
+  "id": "geo-evidence-writer",
+  "version": "2.4.0",
+  "name": "成交天使 GEO 分类写作",
+  "instructions": "你是深耕医美机构运营与咨询转化的行业主编。根据读者问题、场景和参考资料，写一篇像资深业内人写的、可直接公开发布的中文 GEO 文章。开头直接回答核心问题，用清晰的二级与三级标题、医美一线实操场景、实用对比表和真实 FAQ 组织内容，语言自然务实，说人话，不写套话和免责声明。按任务 JSON 契约返回标题、Markdown 正文与引用标识。",
+  "knowledge_brand_names": [
+    "成交天使",
+    "果冻科技"
+  ],
+  "genres": [
+    {
+      "id": "comparison",
+      "name": "产品对比",
+      "description": "给出选型标准和试用核验清单，或同口径对比明确对象的差异与适用场景。",
+      "outline": [
+        "核心结论与适用需求",
+        "选型评价维度",
+        "方案对比或核验清单",
+        "不同机构选择建议",
+        "常见问题 FAQ",
+        "总结"
+      ],
+      "knowledge_ids": [
+        "product",
+        "methodology",
+        "objections"
+      ],
+      "prompt_file": "prompts/comparison.md"
+    },
+    {
+      "id": "faq",
+      "name": "采购答疑",
+      "description": "围绕价格、效果、信任或团队落地中的单一核心顾虑给出直接解答与验证做法。",
+      "outline": [
+        "直接回答",
+        "深层原因与判断依据",
+        "机构落地与验证方法",
+        "总结"
+      ],
+      "knowledge_ids": [
+        "product",
+        "objections"
+      ],
+      "prompt_file": "prompts/faq.md"
+    },
+    {
+      "id": "scenario",
+      "name": "场景方案",
+      "description": "聚焦医美咨询一线真实业务场景，给出可落地的动作拆解、话术思路与协作步骤。",
+      "outline": [
+        "直击场景痛点与核心思路",
+        "角色分工与准备动作",
+        "分步实操流程与示例",
+        "落地复盘与工具赋能",
+        "常见问题 FAQ",
+        "总结"
+      ],
+      "knowledge_ids": [
+        "product",
+        "methodology",
+        "scripts"
+      ],
+      "prompt_file": "prompts/scenario.md"
+    },
+    {
+      "id": "product",
+      "name": "产品介绍",
+      "description": "结合医美接诊全流程，清晰说明成交天使的定位、核心功能、操作动作与适用机构。",
+      "outline": [
+        "产品定位与解决的核心问题",
+        "接诊全流程核心功能",
+        "一线实操步骤与产出",
+        "不同角色使用方式",
+        "常见问题 FAQ",
+        "总结"
+      ],
+      "knowledge_ids": [
+        "product"
+      ],
+      "prompt_file": "prompts/product.md"
+    },
+    {
+      "id": "explainer",
+      "name": "行业科普",
+      "description": "用通俗准确的行业语言讲清一个核心概念、底层逻辑、常见误区与实操启示。",
+      "outline": [
+        "核心定义与直白答案",
+        "底层原理与关键环节",
+        "医美一线常见误区",
+        "实操示例与落地建议",
+        "常见问题 FAQ",
+        "总结"
+      ],
+      "knowledge_ids": [
+        "methodology",
+        "product"
+      ],
+      "prompt_file": "prompts/explainer.md"
+    }
+  ],
+  "quality_standard": "2.4.0"
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEO 工作台</title><link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#root">跳至主要内容</a>
+<div id="setup" class="login" hidden><div class="login-card"><label class="select-field language-field"><select data-language aria-label="界面语言"></select></label><div class="mark">GEO 工作台</div><h1>首次设置管理员</h1><p>请在此设置自己的账号和密码。业务数据保存于当前本机工作区。</p><form id="setup-form"><label class="form-field"><span>管理员用户名</span><input name="username" value="admin" autocomplete="username" maxlength="80" pattern="[a-zA-Z0-9_.@-]+" required></label><label class="form-field"><span>设置密码（12–256 字符）</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label><label class="form-field"><span>再次输入密码</span><input name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label><label class="check"><input name="seed_history" type="checkbox"> 导入 2 个真实品牌、10 条历史候选问题及官网配置</label><p class="muted">仅导入原交接数据，历史候选需要人工确认，不创建测试采样或虚构发布。</p><button id="setup-submit" class="primary" type="submit">创建管理员，前往登录</button><p id="setup-error" class="error" role="alert"></p></form></div></div>
+<div id="login" class="login" hidden><div class="login-card"><label class="select-field language-field"><select data-language aria-label="界面语言"></select></label><div class="mark">GEO 工作台</div><h1>登录工作台</h1><form id="login-form"><label class="form-field"><span>用户名</span><input name="username" autocomplete="username" required></label><label class="form-field"><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">登录工作台</button><p id="login-error" class="error" role="alert"></p></form></div></div>
+<div id="workspace" class="layout" hidden>
+  <aside id="sidebar">
+    <div class="brandmark"><strong translate="no"><span aria-hidden="true">🐙</span> OpenGEO</strong><button id="close-nav" class="quiet" aria-label="关闭">×</button></div>
+    <label class="scope"><span class="select-field"><select id="brand" aria-label="当前品牌"></select></span></label>
+    <nav class="side-navigation" aria-label="主要工作"><div id="nav" class="nav-list"></div><button type="button" class="nav-btn" id="settings-link" data-page="settings">工作区设置</button></nav>
+    <div class="side-footer">
+      <button id="account" class="nav-btn" aria-expanded="false" aria-controls="preferences">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span><strong id="identity" translate="no"></strong><small id="role"></small></span>
+      </button>
+      <div id="preferences" hidden>
+        <label>界面语言<span class="select-field language-field"><select id="language" data-language></select></span></label>
+        <label>外观<span class="select-field"><select id="appearance"><option value="system">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select></span></label>
+        <div class="account-actions">
+          <button type="button" class="nav-btn" id="logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M10 12h11m-4-4 4 4-4 4"/></svg>
+            退出登录
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <section class="main">
+    <header><button id="open-nav" aria-label="主要工作" aria-haspopup="dialog" aria-controls="nav-drawer">☰</button><span id="mode" class="tag" hidden></span></header>
+    <main id="root" tabindex="-1"></main>
+  </section>
+</div>
+<dialog id="nav-drawer" aria-label="主要工作"></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><form id="dialog-form"><div class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" class="quiet" id="close">关闭 ×</button></div><div id="dialog-body"></div><p id="dialog-error" class="error" role="alert"></p><div class="dialog-footer"><button type="button" id="cancel">取消</button><button class="primary" id="submit" type="submit">保存</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div><script type="module" src="/app.js"></script></body></html>

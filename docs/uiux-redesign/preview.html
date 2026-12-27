@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GEO 工作台 · 新设计预览</title>
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="collection.css">
+</head>
+<body data-theme="light">
+  <a class="skip" href="#main">跳至主要内容</a>
+  <section class="review" aria-label="设计预览">
+    <div class="review-label">企业 GEO 工作台 <span>交互预览 · 所有数据均为示例</span></div>
+    <span class="review-version">效果总看板 · 统一明暗主题</span>
+    <a href="README.md" class="spec-link">设计规范 ↗</a>
+  </section>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span>GEO 工作台</span></a>
+      <label class="scope"><span>品牌工作区</span><select id="brand" aria-label="品牌工作区"><option>全部品牌</option><option>示例品牌 A</option><option>示例品牌 B</option></select></label>
+      <span class="nav-label">日常工作</span>
+      <nav id="nav" aria-label="主要导航"></nav>
+      <div class="side-bottom"><div class="member"><span class="avatar">M</span><div>Martin<small>管理员</small></div></div></div>
+    </aside>
+    <div class="workspace">
+      <header class="utility"><div class="breadcrumb">工作区 <span>/</span> <strong id="crumb">效果总看板</strong></div><div class="utility-right"><span class="demo-tag">交互原型</span><button id="theme-toggle" class="theme-toggle" aria-label="切换为深色模式" aria-pressed="false"></button></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="prototype-foot">界面方案预览 · 搜索、筛选、详情和页面切换可体验 · 不连接业务系统</footer>
+    </div>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="drawer-head"><span id="drawer-kind">详情</span><button id="close" class="icon-button" aria-label="关闭详情">×</button></div><div class="drawer-body" id="drawer-body"></div><div class="drawer-footer"><button id="done">关闭</button></div></dialog>
+  <dialog id="delete-dialog" class="confirmation" aria-labelledby="delete-title"><form method="dialog"><h2 id="delete-title">删除客户问题？</h2><p id="delete-question-title"></p><p class="muted">问题将移入回收站并停止参与后续采样，历史回答和文章保留。</p><div class="actions"><button value="cancel">取消</button><button id="confirm-delete" type="button" class="danger">删除问题</button></div></form></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="dashboard.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "geogzt-web-sampling",
+  "private": true,
+  "type": "module",
+  "scripts": { "doctor": "node cli.mjs doctor", "test": "node --test ../tests/web-sampling.test.mjs" },
+  "dependencies": { "@jackwener/opencli": "2.0.3" }
+}

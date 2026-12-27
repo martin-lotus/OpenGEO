@@ -1,0 +1,11 @@
+#!/usr/bin/env node
+import {execFile} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {compatibleArgs,compatibleOutput} from '../compat.mjs';
+import {ensureRuntimePatches} from '../runtime-patches.mjs';
+ensureRuntimePatches();
+const executable=fileURLToPath(new URL('../node_modules/@jackwener/opencli/dist/src/main.js',import.meta.url));
+execFile(process.execPath,[executable,...compatibleArgs(process.argv.slice(2),process.env.GEO_DEEPSEEK_ANSWER_MODE)],{maxBuffer:30_000_000},(error,stdout,stderr)=>{
+ process.stdout.write(compatibleOutput(stdout,process.argv.slice(2)));process.stderr.write(stderr);
+ process.exitCode=error?(typeof error.code==='number'?error.code:1):0;
+});

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source": "OpenGEO 示例品牌",
+  "brand_updates": [
+    {
+      "brand_id": "jelly",
+      "name": "果冻科技",
+      "website": "https://www.jellytech.com.cn/",
+      "verification_status": "owner_provided"
+    }
+  ],
+  "model_provider": {
+    "id": "deepseek",
+    "display_name": "DeepSeek（首选）",
+    "protocol": "openai_compatible_chat_completions",
+    "chat_completions_url": "https://api.deepseek.com/chat/completions",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "source_type": "api",
+    "preferred_for": [
+      "intent",
+      "research",
+      "draft",
+      "evaluate"
+    ],
+    "connection_status": "not_tested",
+    "web_search_support": "unknown",
+    "citations_support": "unknown"
+  }
+}

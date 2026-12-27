@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openStore,Problem} from '../core.mjs';
+import {schedulerFor,rateError} from '../scheduler.mjs';
+import {createChatClient} from '../chat-client.mjs';
+
+const first={provider:'custom',model:'a'},second={provider:'custom',model:'b'};
+const admin={id:'admin',role:'admin'};
+test('scheduler shares slots, counts rejected requests and restores daily quota at UTC+8 midnight',async t=>{
+ const s=openStore();t.after(()=>s.close());
+ let now=Date.parse('2026-01-01T15:59:00Z');
+ const q=schedulerFor(s,()=>now);
+ assert.throws(()=>q.configure({role:'operator'},{}),{status:403});
+ q.configure(admin,{total_limit:2,model_limit:1,daily_limit:2,cooldown_seconds:5});
+ let finish;
+ const task=q.execute(first,()=>new Promise(resolve=>{finish=resolve}));
+ assert.equal(q.inspect(first).state,'busy');
+ await assert.rejects(q.execute(first,()=>assert.fail()),{status:429});
+ await q.execute(second,()=>true);
+ finish();await task;
+ await assert.rejects(q.execute(first,()=>{throw new Problem(502,'timeout')}),{status:502});
+ assert.equal(q.inspect(first).state,'quota');
+ assert.equal(q.inspect(first).used,2);
+ assert.equal(q.status().running,0);
+ q.modelLimit(admin,{...first,limit:3});
+ assert.equal(q.inspect(first).state,'ready');
+ assert.equal(q.inspect(second).limit,2);
+ q.modelLimit(admin,{...first,limit:null});
+ assert.equal(q.inspect(first).state,'quota');
+ now+=60000;
+ assert.equal(q.inspect(first).used,0);
+ assert.equal(q.inspect(first).state,'ready');
+});
+test('429 honors server delay, blocks only one model and recovers without replaying chat',async t=>{
+ const s=openStore();t.after(()=>s.close());
+ let now=Date.now(),calls=0;
+ const q=schedulerFor(s,()=>now);
+ const chat=createChatClient({...first,scheduler:q,enabled:true,configured:true,label:'test',endpoint:'https://example.invalid',fetchImpl:async()=>{
+  calls++;return new Response(null,{status:429,headers:{'retry-after':'65'}});
+ }});
+ await assert.rejects(chat.generate([]),{status:429});
+ assert.equal(q.inspect(first).seconds,65);
+ await assert.rejects(chat.generate([]),{status:429});
+ assert.equal(calls,1);
+ assert.equal(q.inspect(second).state,'ready');
+ now+=65000;
+ await assert.rejects(q.execute(first,()=>{throw rateError('limit',{})}),{status:429});
+ assert.equal(q.inspect(first).seconds,60);
+ now+=60000;
+ await q.execute(first,()=>true);
+ assert.equal(q.inspect(first).throttled,2);
+ assert.equal(q.inspect(first).state,'ready');
+});

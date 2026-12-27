@@ -1,0 +1,8 @@
+.env*
+.DS_Store
+dist/server/
+dist/.openai/
+# Local test databases and logs
+.local/
+# Disposable browser session snapshots/cache (selected evidence lives in output/playwright)
+.playwright-cli/

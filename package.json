@@ -1,0 +1,13 @@
+{
+  "name": "jellytech-geo-workspace",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "npm --prefix apps/workbench start",
+    "local": "npm --prefix apps/workbench run local",
+    "check:ark-search": "node scripts/check-ark-search.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
+    "test": "npm run check:layout && npm --prefix apps/workbench test"
+  }
+}

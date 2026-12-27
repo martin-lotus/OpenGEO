@@ -1,0 +1,213 @@
+/* Manual publishing: compact directory, independent of publication receipts. */
+#dialog[data-layout="manual-publishing"] {
+  width: min(640px, 100vw);
+}
+
+.manual-publishing-panel {
+  min-width: 0;
+}
+
+.article-publish-entry {
+  margin: 12px 0 20px;
+}
+
+.manual-publish-article {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.manual-publish-article-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  letter-spacing: .02em;
+}
+
+.manual-publish-article > strong {
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.manual-publish-copy button {
+  background: var(--surface);
+  letter-spacing: .02em;
+}
+
+.manual-copy-feedback {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.manual-copy-feedback:empty {
+  display: none;
+}
+
+.manual-copy-fallback {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.manual-publish-note {
+  color: var(--muted);
+  margin: 0 0 16px;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.manual-publish-tools {
+  position: sticky;
+  top: -18px;
+  z-index: 1;
+  background: var(--surface);
+  padding-block: 6px 10px;
+}
+
+.manual-publish-search .search-field {
+  width: 100%;
+  max-width: none;
+}
+
+.manual-publish-list-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+.manual-publish-list-heading h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.manual-publish-list-heading > span {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.manual-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.manual-platform-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.manual-platform-card:hover {
+  background: var(--soft);
+  border-color: var(--field-border);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.manual-platform-card:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: -2px;
+}
+
+.manual-platform-mark {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--selected);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.manual-platform-zhihu { background: #0668d7; color: #fff; }
+.manual-platform-baijiahao { background: #365be8; color: #fff; }
+.manual-platform-toutiao { background: #c62c36; color: #fff; }
+.manual-platform-netease { background: #ce293a; color: #fff; }
+.manual-platform-douyin { background: #252a36; color: #fff; }
+
+.manual-platform-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.manual-platform-info strong {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.manual-platform-info small {
+  font-size: var(--text-xs);
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+.manual-platform-arrow {
+  flex: none;
+  display: flex;
+  color: var(--muted);
+}
+
+.manual-platform-card:hover .manual-platform-arrow {
+  color: var(--accent);
+}
+
+.manual-publish-empty {
+  text-align: center;
+  padding: 24px 12px;
+  border-radius: var(--field-radius);
+  background: var(--soft);
+}
+
+.manual-publish-empty p,
+.manual-publish-footnote {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.manual-publish-empty p {
+  margin: 6px 0 0;
+}
+
+.manual-publish-footnote {
+  margin: 16px 0 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .manual-platform-grid { grid-template-columns: minmax(0, 1fr); }
+  .manual-publish-copy button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manual-platform-card { transition: none; }
+}
