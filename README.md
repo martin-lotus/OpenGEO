@@ -29,7 +29,20 @@
 
 **OpenGEO 🐙** 是一款**开源、免费、本地运行**的生成式引擎优化（GEO）工作台。像八爪鱼一样伸出触角，帮你同时覆盖主流 AI 平台：不收软件订阅费，不卖黑盒套餐——用你现成的 AI 服务，透明地把真实品牌知识整理成 AI 愿意引用的好内容，并持续追踪效果。
 
-[为什么做 OpenGEO](#为什么做-opengeo) · [安装与启动](#安装与启动) · [第一次使用工作台](#第一次使用工作台) · [把第一篇文章存入平台草稿箱](docs/mediasync.md) · [常见问题](#常见问题) · [加入贡献](#开发与贡献)
+[工作台预览](#工作台预览) · [为什么做 OpenGEO](#为什么做-opengeo) · [安装与启动](#安装与启动) · [第一次使用工作台](#第一次使用工作台) · [把第一篇文章存入平台草稿箱](docs/mediasync.md) · [常见问题](#常见问题) · [加入贡献](#开发与贡献)
+
+## 工作台预览
+
+**AI 监测**页面汇总品牌在 AI 回答中的提及、推荐和引用情况。左图是浅色模式（日间），右图是深色模式（夜间）。
+
+<p align="center">
+  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测品牌表现页，浅色模式" width="48%" /></a>
+  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测品牌表现页，深色模式" width="48%" /></a>
+</p>
+
+点击截图可查看大图。登录后，打开侧栏底部的账号菜单，在 **外观** 中选择浅色、深色或跟随系统。
+
+[效果总看板](assets/screenshots/cn-day-dashboard.png) · [官网诊断](assets/screenshots/cn-day-website-check.png) · [发布中心](assets/screenshots/cn-day-publish.png) · [全部截图](assets/screenshots)
 
 ## 为什么做 OpenGEO
 

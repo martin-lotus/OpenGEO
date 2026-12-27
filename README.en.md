@@ -29,7 +29,20 @@ When buyers ask ChatGPT, Google AI Overview, Gemini, Claude, Perplexity, or Grok
 
 **OpenGEO 🐙** is a **free, open-source, local-first** workbench for Generative Engine Optimization (GEO). Like an octopus reaching across every AI platform at once—no SaaS subscriptions, no black-box retainers. Use the AI services you already have to turn real brand knowledge into content AI models actually want to cite, and track every result transparently.
 
-[Why OpenGEO](#why-opengeo) · [Installation](#installation-and-startup) · [First workflow](#your-first-geo-workflow) · [Send your first draft](docs/mediasync.en.md) · [Troubleshooting](#troubleshooting) · [Contribute](#development-and-contributions)
+[Workbench preview](#workbench-preview) · [Why OpenGEO](#why-opengeo) · [Installation](#installation-and-startup) · [First workflow](#your-first-geo-workflow) · [Send your first draft](docs/mediasync.en.md) · [Troubleshooting](#troubleshooting) · [Contribute](#development-and-contributions)
+
+## Workbench preview
+
+The **AI monitoring** page shows how often AI answers mention, recommend, or cite your brand. The screenshots show the same page in Simplified Chinese, with light mode on the left and dark mode on the right.
+
+<p align="center">
+  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI monitoring brand performance in light mode" width="48%" /></a>
+  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI monitoring brand performance in dark mode" width="48%" /></a>
+</p>
+
+Select either screenshot to enlarge it. After signing in, open the account menu at the bottom of the sidebar and use **Appearance** to choose light mode, dark mode, or your system preference.
+
+[AI monitoring in English](assets/screenshots/en-ai-monitor.png) · [All screenshots](assets/screenshots)
 
 ## Why OpenGEO
 

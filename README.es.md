@@ -29,7 +29,20 @@ Cuando tus clientes preguntan a ChatGPT, Gemini, Claude, Perplexity, Grok o Goog
 
 **OpenGEO 🐙** es un espacio de trabajo **gratuito, de código abierto y local** para la optimización en motores generativos (GEO). Como un pulpo que alcanza todas las plataformas de IA a la vez: sin suscripciones SaaS ni cajas negras, usa los servicios de IA que ya tienes para convertir tu conocimiento real en contenido que la IA quiera citar, y mide cada resultado con total transparencia.
 
-[Por qué OpenGEO](#por-qué-opengeo) · [Inicio rápido](#inicio-rápido) · [Tu primer flujo GEO](#tu-primer-flujo-geo) · [Monitoreo de IA](#monitoreo-de-ia) · [Cómo contribuir](#cómo-contribuir)
+[Vista previa](#vista-previa-del-espacio-de-trabajo) · [Por qué OpenGEO](#por-qué-opengeo) · [Inicio rápido](#inicio-rápido) · [Tu primer flujo GEO](#tu-primer-flujo-geo) · [Monitoreo de IA](#monitoreo-de-ia) · [Cómo contribuir](#cómo-contribuir)
+
+## Vista previa del espacio de trabajo
+
+La página de **monitoreo de IA** muestra con qué frecuencia las respuestas de IA mencionan, recomiendan o citan tu marca. Las capturas muestran la misma página en chino simplificado, con el tema claro a la izquierda y el oscuro a la derecha.
+
+<p align="center">
+  <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Rendimiento de marca en el monitoreo de IA con el tema claro" width="48%" /></a>
+  <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Rendimiento de marca en el monitoreo de IA con el tema oscuro" width="48%" /></a>
+</p>
+
+Selecciona una captura para ampliarla. Tras iniciar sesión, abre el menú de tu cuenta al pie de la barra lateral y elige en **Apariencia** el tema claro, el oscuro o el del sistema.
+
+[Todas las capturas](assets/screenshots)
 
 ## Por qué OpenGEO
 
