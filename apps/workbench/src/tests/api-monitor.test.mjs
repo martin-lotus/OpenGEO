@@ -11,7 +11,13 @@ import {createWebMonitor} from '../web-monitor.mjs';
 import {executeApiSample} from '../api-monitor.mjs';
 import {platforms} from '../web-sampling/adapter.mjs';
 
-const base='http://127.0.0.1:8787',password='TEST-api-monitor-pass-123';
+const base='http://127.0.0.1:8787',password='TEST-api-1234';
+const yuanbaoSearchUrl='https://api.wsa.cloud.tencent.com/SearchPro';
+const yuanbaoSearchReply=version=>({Response:{Version:version,RequestId:'test-wsa-request',Pages:[
+ JSON.stringify({url:'https://example.invalid/yuanbao',title:'元宝信源',passage:'可用摘要'}),
+ 'invalid JSON',
+ JSON.stringify({url:'https://example.invalid/unused',passage:'未引用摘要'})
+]}});
 
 function deferred(){
  let resolve,reject;
@@ -19,7 +25,7 @@ function deferred(){
  return {promise,resolve,reject};
 }
 
-function setup({executor=null,apiExecutor=null,judge=null,fetchImpl=null,minIntervalMs=0,env={}}={}){
+function setup({executor=null,apiExecutor=null,judge=null,fetchImpl=null,minIntervalMs=0,env={},yuanbaoSearchKey}={}){
  const dir=mkdtempSync(join(tmpdir(),'geo-api-monitor-'));
  const modelPath=join(dir,'models.json');
  const s=C.openStore();
@@ -30,6 +36,7 @@ function setup({executor=null,apiExecutor=null,judge=null,fetchImpl=null,minInte
   executor,
   apiExecutor,
   judge,
+  yuanbaoSearchKey,
   modelSettings:ms,
   fetchImpl:fetchImpl??globalThis.fetch,
   minIntervalMs
@@ -54,10 +61,55 @@ function setup({executor=null,apiExecutor=null,judge=null,fetchImpl=null,minInte
   return {brand,q};
  };
  return {
-  s,ms,web,app,admin,call,init,
+  s,ms,web,app,admin,call,init,modelPath,
   async close(){await web.close();s.close();rmSync(dir,{recursive:true,force:true});}
  };
 }
+
+test('Yuanbao search settings test and save a separate credential, with immediate monitoring availability',async()=>{
+ const calls=[];
+ const f=setup({fetchImpl:async(url,opts)=>{
+  const body=JSON.parse(opts.body);
+  calls.push({url,key:opts.headers.Authorization,body});
+  if(url===yuanbaoSearchUrl)return Response.json(yuanbaoSearchReply(body.VersionID));
+  return Response.json({choices:[{finish_reason:'stop',message:{content:'本机模拟回答 [来源1]'}}]});
+ }});
+ try{
+  await f.init();
+  const searchKey='TEST-new-search-key',modelKey='TEST-model-key';
+  const preset=providers.find(p=>p.id==='hunyuan');
+  f.ms.update({...preset,provider:preset.id,api_key:modelKey});
+  const settings='/model-settings',testRoute=settings+'/yuanbao-search/test';
+  const status=async()=>(await f.call('/web-monitor/status')).data;
+  assert.equal((await f.call(settings)).data.yuanbao_search.has_key,false);
+  assert.ok(!(await status()).api_ready_platforms.includes('yuanbao'));
+  assert.equal((await f.call(testRoute,'POST',{api_key:modelKey})).status,400);
+  assert.equal(calls.length,0);
+  const tested=await f.call(testRoute,'POST',{api_key:searchKey,version:'general'});
+  assert.equal(tested.data.ok,true);
+  assert.equal(calls[0].url,yuanbaoSearchUrl);
+  assert.equal(calls[0].key,'Bearer '+searchKey);
+  assert.equal(calls[0].body.VersionID,'general');
+  assert.equal((await f.call(settings)).data.yuanbao_search.has_key,false);
+
+  const saved=await f.call(settings,'POST',{action:'yuanbao-search',api_key:searchKey,version:'general'});
+  assert.equal(saved.data.yuanbao_search.has_key,true);
+  assert.doesNotMatch(JSON.stringify(saved),/TEST-new-search-key|TEST-model-key/);
+  assert.equal(createModelSettings({path:f.modelPath,env:{}}).resolveYuanbaoSearchKey(),searchKey);
+  assert.ok((await status()).api_ready_platforms.includes('yuanbao'));
+  const input={platforms:['yuanbao'],channel:'api'};
+  const {data:plan}=await f.call('/web-monitor/preview','POST',input);
+  const run=await f.call('/web-monitor/runs','POST',{...input,snapshot_hash:plan.hash,idem_key:C.id()});
+  assert.equal(run.status,200);
+  await f.web.tick();
+  assert.equal(calls.length,3);
+  assert.equal(calls[1].key,'Bearer '+searchKey);
+  assert.equal(calls[1].body.VersionID,'flagship');
+  assert.equal(calls[2].url,preset.base_url+'/chat/completions');
+  assert.equal(calls[2].key,'Bearer '+modelKey);
+  assert.equal((await f.call('/answers')).data[0].search_observed,'yes');
+ }finally{await f.close();}
+});
 
 test('executeApiSample covers all 9 official platform protocols, thinking/fast modes, and citation extraction',async()=>{
  const cases=[
@@ -98,24 +150,28 @@ test('executeApiSample covers all 9 official platform protocols, thinking/fast m
   },
   {
    platform:'qwen',provider:'qwen',model:'qwen-plus',answerMode:'thinking',
-   assertReq:(url,body)=>{
-    assert.match(url,/\/chat\/completions$/);
-    assert.equal(body.enable_search,true);
-    assert.equal(body.search_options.search_strategy,'max');
-    assert.equal(body.enable_thinking,true);
+   assertReq:(url,body,headers)=>{
+    assert.equal(url,'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation');
+    assert.equal(headers['X-DashScope-SSE'],'enable');
+    assert.deepEqual(body.input.messages,[{role:'user',content:'测试问题？'}]);
+    assert.equal(body.parameters.enable_search,true);
+    assert.equal(body.parameters.search_options.search_strategy,'max');
+    assert.equal(body.parameters.enable_thinking,true);
    },
-   reply:{choices:[{finish_reason:'stop',message:{content:'千问回答'}}],search_info:{search_results:[{url:'https://example.invalid/qwen',title:'千问来源'}]}},
+   reply:{output:{choices:[{finish_reason:'stop',message:{content:'千问回答'}}],search_info:{search_results:[{url:'https://example.invalid/qwen',title:'千问来源'}]}}},
    searchRequested:'yes',searchObserved:'yes',citeUrl:'https://example.invalid/qwen'
   },
   {
-   platform:'yuanbao',provider:'hunyuan',model:'hunyuan-turbos-latest',answerMode:'thinking',
+   platform:'yuanbao',provider:'hunyuan',model:'hunyuan-turbos-latest',baseUrl:'https://api.hunyuan.cloud.tencent.com/v1',answerMode:'thinking',
    assertReq:(url,body)=>{
     assert.match(url,/\/chat\/completions$/);
-    assert.equal(body.enable_enhancement,true);
-    assert.equal(body.citation,true);
+    assert.equal(body.enable_enhancement,false);
+    assert.equal(body.citation,undefined);
     assert.equal(body.enable_thinking,true);
+    assert.match(body.messages[0].content,/可用摘要/);
+    assert.deepEqual(body.messages[1],{role:'user',content:'测试问题？'});
    },
-   reply:{choices:[{finish_reason:'stop',message:{content:'混元回答'}}],search_info:{search_results:[{url:'https://example.invalid/yuanbao',title:'混元来源'}]}},
+   reply:{choices:[{finish_reason:'stop',message:{content:'混元回答 [来源1] [来源99]'}}]},
    searchRequested:'yes',searchObserved:'yes',citeUrl:'https://example.invalid/yuanbao'
   },
   {
@@ -167,16 +223,22 @@ test('executeApiSample covers all 9 official platform protocols, thinking/fast m
   let called=0;
   const receipt=await executeApiSample({
    platform:c.platform,
-   config:{provider:c.provider,name:preset.name,base_url:preset.base_url,model:c.model,api_key:'TEST-key'},
+   config:{provider:c.provider,name:preset.name,base_url:c.baseUrl||preset.base_url,model:c.model,api_key:'TEST-key'},
    question:'测试问题？',
    answerMode:c.answerMode,
+   ...(c.platform==='yuanbao'?{yuanbaoSearchKey:'TEST-wsa-key'}:{}),
    fetchImpl:async(url,opts)=>{
     called++;
+    if(c.platform==='yuanbao'&&url===yuanbaoSearchUrl){
+     assert.equal(opts.headers.Authorization,'Bearer TEST-wsa-key');
+     assert.deepEqual(JSON.parse(opts.body),{Query:'测试问题？',VersionID:'flagship',Cnt:10,Switch:'open_summary'});
+     return Response.json(yuanbaoSearchReply('flagship'));
+    }
     c.assertReq(url,JSON.parse(opts.body),opts.headers);
     return Response.json(c.reply);
    }
   });
-  assert.equal(called,1);
+  assert.equal(called,c.platform==='yuanbao'?2:1);
   assert.equal(receipt.search_requested,c.searchRequested);
   assert.equal(receipt.search_observed,c.searchObserved);
   if(c.citeUrl){
@@ -187,6 +249,125 @@ test('executeApiSample covers all 9 official platform protocols, thinking/fast m
    assert.equal(JSON.parse(receipt.evidence_note).web_search_supported,true);
   }
  }
+});
+
+test('Yuanbao locks the search version in the run and keeps rejected results out of answer records',async()=>{
+ const calls=[];
+ let searchReply={Response:{Error:{Code:'VersionNotEnabled'}}};
+ const f=setup({yuanbaoSearchKey:'TEST-wsa-key',fetchImpl:async(url,opts)=>{
+  const body=JSON.parse(opts.body);
+  calls.push({url,body,authorization:opts.headers.Authorization});
+  if(url===yuanbaoSearchUrl)return Response.json(searchReply);
+  assert.equal(url,'https://tokenhub.tencentmaas.com/v1/chat/completions');
+  assert.equal(body.enable_enhancement,undefined);
+  assert.equal(body.enable_thinking,undefined);
+  assert.deepEqual(body.thinking,{type:'enabled'});
+  return Response.json({choices:[{finish_reason:'stop',message:{content:'客户管理工具选型建议 [来源1]'}}]});
+ }});
+ try{
+  await f.init();
+  const status=async()=>(await f.call('/web-monitor/status')).data;
+  assert.ok(!(await status()).api_ready_platforms.includes('yuanbao'));
+  const preset=providers.find(p=>p.id==='hunyuan');
+  f.ms.update({...preset,provider:preset.id,api_key:'TEST-hy-key'});
+  assert.ok((await status()).api_ready_platforms.includes('yuanbao'));
+  assert.doesNotMatch(JSON.stringify(await status()),/TEST-wsa-key|TEST-hy-key/);
+  const input={platforms:['yuanbao'],channel:'api',answer_mode:'thinking'};
+  const preview=body=>f.call('/web-monitor/preview','POST',body);
+  const {data:defaultPlan}=await preview(input);
+  assert.equal(defaultPlan.yuanbao_search_version,'flagship');
+  const request={...input,yuanbao_search_version:'general'};
+  const {data:generalPlan}=await preview(request);
+  assert.notEqual(generalPlan.hash,defaultPlan.hash);
+  assert.equal((await preview({...input,yuanbao_search_version:'unknown'})).status,400);
+  const start=hash=>f.call('/web-monitor/runs','POST',{...request,snapshot_hash:hash,idem_key:C.id()});
+  assert.equal((await start(defaultPlan.hash)).status,409);
+  const started=await start(generalPlan.hash);
+  assert.equal(started.status,200);
+  const detail=async()=>(await f.call('/web-monitor/runs/'+started.data.id)).data;
+  assert.equal((await detail()).config.yuanbao_search_version,'general');
+  await f.web.tick();
+  const [unit]=(await detail()).units;
+  assert.equal(unit.state,'failed');
+  assert.match(unit.error,/所选搜索版本未开通/);
+  assert.equal(calls.length,1);
+  assert.deepEqual((await f.call('/answers')).data,[]);
+
+  const retry=async()=>{
+   assert.equal((await f.call('/web-monitor/units/'+unit.id+'/retry','POST',{})).data.retried,1);
+   await f.web.tick();
+  };
+  searchReply=yuanbaoSearchReply('flagship');
+  await retry();
+  assert.match((await detail()).units[0].error,/返回的版本与所选版本不符/);
+  assert.equal(calls.length,2);
+  searchReply=yuanbaoSearchReply('general');
+  await retry();
+  assert.deepEqual(calls.map(call=>[call.url,call.authorization,call.body.VersionID??null]),[
+   [yuanbaoSearchUrl,'Bearer TEST-wsa-key','general'],
+   [yuanbaoSearchUrl,'Bearer TEST-wsa-key','general'],
+   [yuanbaoSearchUrl,'Bearer TEST-wsa-key','general'],
+   [preset.base_url+'/chat/completions','Bearer TEST-hy-key',null]
+  ]);
+  const [answer]=(await f.call('/answers')).data;
+  assert.equal(answer.platform,'元宝搜索 + 混元');
+  assert.equal(answer.model,'通用版 · '+preset.model+' · 专家思考');
+  assert.equal(answer.search_observed,'yes');
+  assert.deepEqual(answer.citations.map(cite=>cite.original_url),['https://example.invalid/yuanbao']);
+  assert.equal(JSON.parse(answer.evidence_note).search_request_id,'test-wsa-request');
+ }finally{await f.close();}
+});
+
+test('Qwen Plus monitoring verifies DashScope sources across SSE events when retrying a failed sample',async()=>{
+ const calls=[];
+ const answer=(content,finishReason='null',reasoningContent='')=>({output:{choices:[{message:{content,reasoning_content:reasoningContent},finish_reason:finishReason}]}});
+ const completed=answer('千问回答','stop');
+ const usage={usage:{plugins:{search:{count:1,strategy:'turbo'}}}};
+ const sources={output:{search_info:{search_results:[{url:'https://example.invalid/qwen',title:'千问来源'}]}}};
+ let events=[completed,usage];
+ const f=setup({fetchImpl:async(url,opts)=>{
+  calls.push({url,body:JSON.parse(opts.body),headers:opts.headers});
+  const stream=events.map(event=>'event:result\r\n:HTTP_STATUS/200\r\ndata: '+JSON.stringify(event)+'\r\n\r\n').join('');
+  return new Response(stream,{headers:{'Content-Type':'text/event-stream; charset=utf-8'}});
+ }});
+ try{
+  await f.init();
+  const baseUrl='https://test-workspace.cn-beijing.maas.aliyuncs.com';
+  f.ms.update({provider:'qwen',base_url:baseUrl+'/compatible-mode/v1',model:'qwen-plus',api_key:'TEST-key'});
+  const input={platforms:['qwen'],channel:'api',answer_mode:'default'};
+  const plan=(await f.call('/web-monitor/preview','POST',input)).data;
+  const run=await f.call('/web-monitor/runs','POST',{...input,snapshot_hash:plan.hash,idem_key:C.id()});
+  assert.equal(run.status,200);
+  await f.web.tick();
+  const unit=()=>f.s.get('SELECT id,state,error FROM web_monitor_units WHERE run_id=?',run.data.id);
+  assert.equal(unit().state,'failed');
+  assert.match(unit().error,/未确认联网搜索/);
+  assert.equal((await f.call('/answers')).data.length,0);
+  assert.deepEqual(calls[0],{
+   url:baseUrl+'/api/v1/services/aigc/text-generation/generation',
+   headers:{'Content-Type':'application/json',Authorization:'Bearer TEST-key','X-DashScope-SSE':'enable'},
+   body:{model:'qwen-plus',input:{messages:[{role:'user',content:'如何挑选客户管理工具？'}]},parameters:{
+    enable_search:true,search_options:{enable_source:true,enable_citation:true,forced_search:true,search_strategy:'turbo'},result_format:'message',incremental_output:true
+   }}
+  });
+
+  const retry=async()=>{
+   assert.equal((await f.call('/web-monitor/units/'+unit().id+'/retry','POST',{})).data.retried,1);
+   await f.web.tick();
+  };
+  events=[sources,answer('回答截断')];
+  await retry();
+  assert.equal(unit().state,'failed');
+  assert.match(unit().error,/未返回完整回答/);
+  events=[sources,answer('','null','内部推理'),answer('千问'),answer('回答'),answer('','stop'),usage];
+  await retry();
+  assert.equal(unit().state,'review_required');
+  const [sample]=(await f.call('/answers')).data;
+  assert.equal(sample.answer_text,'千问回答');
+  assert.equal(sample.source_type,'api');
+  assert.equal(sample.search_observed,'yes');
+  assert.deepEqual(sample.citations.map(citation=>citation.original_url),['https://example.invalid/qwen']);
+ }finally{await f.close();}
 });
 
 test('web monitor runs concurrently across different platforms while staying serial per platform, and decouples judging from capture',async()=>{
@@ -346,6 +527,7 @@ test('UI monitor drawer supports switching channel (web/api) and answer_mode (de
   const dialogHtml=element('#dialog-body').innerHTML;
   assert.match(dialogHtml,/<select name="channel"/);
   assert.match(dialogHtml,/<select name="answer_mode"/);
+  assert.match(dialogHtml,/<select name="yuanbao_search_version"[^>]*><option value="flagship" selected>旗舰版<\/option><option value="general"[^>]*>通用版<\/option>/);
   assert.match(dialogHtml,/官方联网 API/);
   assert.match(dialogHtml,/专家思考模式/);
 

@@ -10,7 +10,7 @@ import * as C from './core.mjs';
 import {createBatch,submitSample} from './monitor.mjs';
 import {platforms,importPrepared} from './web-sampling/adapter.mjs';
 import {browserCommand} from './web-sampling/dom-capture.mjs';
-import {API_PLATFORMS,executeApiSample} from './api-monitor.mjs';
+import {API_PLATFORMS,executeApiSample,YUANBAO_API_SOURCE,YUANBAO_SEARCH_VERSIONS,yuanbaoApiModel,yuanbaoSearchVersion} from './api-monitor.mjs';
 
 const execute=promisify(execFile);
 export function monitorPlatforms(locale){
@@ -28,11 +28,14 @@ CREATE INDEX IF NOT EXISTS web_monitor_run_platform_state ON web_monitor_units(r
 CREATE INDEX IF NOT EXISTS web_monitor_platform_started ON web_monitor_units(platform,started_at);
 `;
 
-export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExecutor=null,judge=null,modelSettings=null,fetchImpl=globalThis.fetch,minIntervalMs=15000,clock=()=>Date.now()}={}){
+export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExecutor=null,judge=null,modelSettings=null,yuanbaoSearchKey='',fetchImpl=globalThis.fetch,minIntervalMs=15000,clock=()=>Date.now()}={}){
  const scheduler=schedulerFor(s,clock);
+ const searchKey=()=>modelSettings?.resolveYuanbaoSearchKey?.()||yuanbaoSearchKey;
+ const monitorConfig=platform=>modelSettings?.resolveMonitorProvider?.(API_PLATFORMS[platform]?.provider)??null;
+ const yuanbaoSetupHint=resolved=>!searchKey()?'请在系统设置中配置元宝搜索 API Key。':!resolved?'元宝搜索 Key 已配置。采集回答还需要在系统设置中填写腾讯混元模型 API Key。':'';
  function modelFor(platform){
   const meta=API_PLATFORMS[platform];
-  return {provider:meta.provider,model:meta.monitorModel||modelSettings?.resolveMonitorProvider?.(meta.provider)?.model||platform};
+  return {provider:meta.provider,model:meta.monitorModel||monitorConfig(platform)?.model||platform};
  }
  s.db.exec(schema);
  const root=resolve(directory??'.local/web-monitor'),cli=fileURLToPath(new URL('./web-sampling/cli.mjs',import.meta.url));
@@ -55,7 +58,9 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
   if(b.question_ids?.length){C.need(Array.isArray(b.question_ids)&&new Set(b.question_ids).size===b.question_ids.length,'问题选择无效');const ids=new Set(b.question_ids);questions=questions.filter(q=>ids.has(q.id));C.need(questions.length===ids.size,'所选问题已停用或不在问题库',409);}
   const items=questions.map(q=>({id:q.id,version:q.current_version,brand_id:q.brand_id,question:q.text,kind:q.kind})).sort((a,b)=>a.id.localeCompare(b.id));
   const total=items.length*selected.length*rounds;C.need(total<=10000,'本地单批最多 10000 个单元，请缩小范围');
-  return {items,locale,platforms:selected,rounds,channel,answer_mode:answerMode,total,count:items.length,hash:C.hash(C.enc({items,locale,platforms:selected,rounds,channel,answer_mode:answerMode}))};
+  const snapshot={items,locale,platforms:selected,rounds,channel,answer_mode:answerMode};
+  if(channel==='api'&&selected.includes('yuanbao'))snapshot.yuanbao_search_version=yuanbaoSearchVersion(b.yuanbao_search_version);
+  return {...snapshot,total,count:items.length,hash:C.hash(C.enc(snapshot))};
  }
 
  function unitFromRow(row){
@@ -113,7 +118,7 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
   const platformList=allowed.map(id=>{
    const apiMeta=API_PLATFORMS[id];
    if(!apiMeta)return {id,name:platformName(id),enabled:true,api_supported:false,api_configured:false,api_web_search:false};
-   const resolved=modelSettings?.resolveMonitorProvider?.(apiMeta.provider)??null;
+   const resolved=monitorConfig(id);
    return {
     id,
     name:platforms[id].name+' 网页',
@@ -121,10 +126,11 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
     verification:'answer_verified',
     api_supported:true,
     api_provider:apiMeta.provider,
-    api_configured:Boolean(resolved||apiExecutor),
+    api_configured:Boolean(apiExecutor||(resolved&&(id!=='yuanbao'||searchKey()))),
     api_model:resolved?(apiMeta.monitorModel||resolved.model):'',
     api_web_search:apiMeta.webSearch,
-    api_note:apiMeta.note
+    api_note:apiMeta.note,
+    ...(id==='yuanbao'?{api_search_versions:YUANBAO_SEARCH_VERSIONS,api_search_default:yuanbaoSearchVersion(),api_setup_hint:yuanbaoSetupHint(resolved)}:{}),
    };
   });
   return {
@@ -156,13 +162,15 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
 
  function apiSourceConfig(plan,platform){
   const apiMeta=API_PLATFORMS[platform];
-  const resolved=modelSettings?.resolveMonitorProvider?.(apiMeta.provider)??null;
+  const resolved=monitorConfig(platform);
   const suffix=plan.answer_mode==='default'?'':plan.answer_mode==='thinking'?' · 专家思考':' · 快速';
+  const model=apiMeta.monitorModel||resolved?.model||platforms[platform].name+' API';
+  const version=platform==='yuanbao'?plan.yuanbao_search_version:null;
   return {
-   platform:platforms[platform].name,
+   platform:version?YUANBAO_API_SOURCE:platforms[platform].name,
    source_type:'api',
    network_mode:apiMeta.webSearch?'web_enabled':'web_disabled',
-   model:(apiMeta.monitorModel||resolved?.model||platforms[platform].name+' API')+suffix,
+   model:((version?yuanbaoApiModel(model,version):model)+suffix).slice(0,100),
    locale:plan.locale,
    session_mode:'new'
   };
@@ -194,13 +202,18 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
    C.need(Array.isArray(selected)&&selected.length>0&&selected.length<=allowed.length&&new Set(selected).size===selected.length&&selected.every(x=>allowed.includes(x)),'请选择有效且不重复的采样平台');
    const webOnly=selected.filter(p=>!API_PLATFORMS[p]);
    C.need(!webOnly.length,'以下平台仅支持网页采集：'+webOnly.map(platformName).join('、'));
-   const missing=selected.filter(p=>!apiExecutor&&!modelSettings?.resolveMonitorProvider?.(API_PLATFORMS[p].provider));
+   if(!apiExecutor&&selected.includes('yuanbao')){
+    const hint=yuanbaoSetupHint(monitorConfig('yuanbao'));
+    C.need(!hint,hint,400);
+   }
+   const missing=selected.filter(p=>!apiExecutor&&!monitorConfig(p));
    C.need(!missing.length,'以下平台尚未配置官方 API 密钥：'+missing.map(p=>platforms[p].name).join('、')+'。请前往「工作区设置 → 系统设置」添加，或切回真实网页端。',400);
   }
   return s.tx(()=>{
    const plan=preview(b,locale);C.need(plan.count>0,'没有已启用问题');C.need(plan.hash===b.snapshot_hash,'问题范围或版本已改变，请重新选择',409);
    C.need(!s.get("SELECT 1 FROM web_monitor_units WHERE state IN ('queued','running') LIMIT 1"),'已有监测任务正在执行，请先等待或取消',409);
    const key=C.id(),cfg={...config(),locale,profile:connected.profile,platforms:plan.platforms,rounds:plan.rounds,channel:plan.channel,answer_mode:plan.answer_mode};
+   if(plan.yuanbao_search_version)cfg.yuanbao_search_version=plan.yuanbao_search_version;
    s.run('INSERT INTO web_monitor_runs VALUES(?,?,?,?,?,?,NULL)',key,b.idem_key,plan.hash,C.enc(cfg),u.id,C.now());
    const brands=[...new Set(plan.items.map(q=>q.brand_id))],chunkSize=Math.min(50,Math.floor(200/(plan.platforms.length*plan.rounds)));
    const titlePrefix=plan.channel==='api'?'官方 API 监测 · ':'网页监测 · ';
@@ -209,7 +222,7 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
     const batch=createBatch(s,u,{title:titlePrefix+plan.platforms.map(platformName).join(' / '),brand_id,questions:qs.slice(i,i+chunkSize).map(q=>q.id),sources,rounds:plan.rounds,mode:'ai_assisted'});
     for(const task of s.all('SELECT id,input_json FROM tasks WHERE business_ref=? ORDER BY rowid',batch.id)){
      const taskInput=C.dec(task.input_json);
-     const p=plan.platforms.find(p=>platforms[p].name===taskInput.platform);
+     const p=taskInput.platform===YUANBAO_API_SOURCE?'yuanbao':plan.platforms.find(p=>platforms[p].name===taskInput.platform);
      taskInput.channel=plan.channel;
      taskInput.answer_mode=plan.answer_mode;
      s.run('UPDATE tasks SET input_json=? WHERE id=?',C.enc(taskInput),task.id);
@@ -270,11 +283,15 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
    C.taskAction(s,u,unit.task_id,{action:'start'});
    let answer;
    if(channel==='api'){
-    const meta=API_PLATFORMS[unit.platform];
-    const providerCfg=modelSettings?.resolveMonitorProvider?.(meta?.provider)??null;
+    const providerCfg=monitorConfig(unit.platform);
+    const yuanbaoVersion=cfg.yuanbao_search_version??null;
+    if(!apiExecutor&&unit.platform==='yuanbao'&&yuanbaoVersion){
+     const hint=yuanbaoSetupHint(providerCfg);
+     C.need(!hint,hint,400);
+    }
     const receipt=await scheduler.execute(modelFor(unit.platform),()=>apiExecutor
-     ? apiExecutor({task,platform:unit.platform,answerMode,config:providerCfg,signal})
-     : executeApiSample({platform:unit.platform,config:providerCfg,question:task.input.question,answerMode,fetchImpl,signal}));
+     ? apiExecutor({task,platform:unit.platform,answerMode,config:providerCfg,signal,yuanbaoVersion})
+     : executeApiSample({platform:unit.platform,config:providerCfg,question:task.input.question,answerMode,fetchImpl,signal,yuanbaoVersion,yuanbaoSearchKey:searchKey()}));
     if(closed||C.row(s,'web_monitor_units',unit.id).state==='canceled')return;
     u=actor(run.created_by);
     C.need(receipt?.search_requested==='yes'&&receipt.search_observed==='yes',

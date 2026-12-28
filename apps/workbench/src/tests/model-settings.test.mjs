@@ -4,6 +4,24 @@ import {mkdtempSync,rmSync,statSync,writeFileSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createModelSettings,providers} from '../model-settings.mjs';
+test('a stored Yuanbao Search credential cannot be saved, tested or reused as a model credential',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'geo-search-key-'));
+ const path=join(dir,'models.json'),searchKey='TEST-wsa';
+ const preset=providers.find(p=>p.id==='hunyuan');
+ const saved={id:'legacy-entry',provider:preset.id,name:preset.name,base_url:preset.base_url,model:preset.model,api_key:searchKey};
+ try{
+  writeFileSync(path,JSON.stringify({default_id:saved.id,configs:[saved]}));
+  const settings=createModelSettings({path,env:{TENCENTCLOUD_WSA_APIKEY:searchKey},fetchImpl:()=>assert.fail('Do not send a search key to the model')});
+  const draft={...saved,api_key:''};
+  await assert.rejects(settings.testConnection(draft),/当前填写的是元宝搜索 API Key/);
+  assert.throws(()=>settings.update(draft),/当前填写的是元宝搜索 API Key/);
+  assert.equal(settings.resolveMonitorProvider('hunyuan'),null);
+  assert.equal(settings.previewClient(saved.id),null);
+  await assert.rejects(settings.generate([]),/未启用或未配置/);
+  settings.update({...saved,api_key:'TEST-model'});
+  assert.equal(settings.resolveMonitorProvider('hunyuan').api_key,'TEST-model');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
 test('model configuration persists, redacts keys, edits and routes only to the default',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'geo-models-'));const path=join(dir,'models.json'),calls=[];
  try{
@@ -43,7 +61,7 @@ for(const id of ['deepseek','doubao','kimi','openai','gemini','qwen','glm','huny
  const dir=mkdtempSync(join(tmpdir(),'geo-official-'));try{
  const preset=providers.find(p=>p.id===id),model=preset.model||'TEST-model',messages=[{role:'system',content:'TEST return JSON'},{role:'user',content:'TEST JSON'}];let calls=0;
  const c=createModelSettings({path:join(dir,'models.json'),env:{},fetchImpl:async(url,o)=>{
- calls++;assert.equal(url,preset.base_url+'/chat/completions');assert.deepEqual(o.headers,{'Content-Type':'application/json',Authorization:'Bearer TEST-'+id});assert.equal(o.method,'POST');assert.equal(o.redirect,'error');const body=JSON.parse(o.body);assert.equal(body.model,model);assert.deepEqual(body.messages,messages);assert.equal(body.stream,false);assert.equal(body.temperature,undefined);assert.deepEqual(body.thinking,['deepseek','doubao'].includes(id)?{type:'disabled'}:undefined);
+ calls++;assert.equal(url,preset.base_url+'/chat/completions');assert.deepEqual(o.headers,{'Content-Type':'application/json',Authorization:'Bearer TEST-'+id});assert.equal(o.method,'POST');assert.equal(o.redirect,'error');const body=JSON.parse(o.body);assert.equal(body.model,model);assert.deepEqual(body.messages,messages);assert.equal(body.stream,false);assert.equal(body.temperature,undefined);assert.deepEqual(body.thinking,['deepseek','doubao','hunyuan'].includes(id)?{type:'disabled'}:undefined);
  if(id==='qwen')assert.equal(body.enable_thinking,false);if(['openai','minimax','grok'].includes(id)){assert.equal(body.max_completion_tokens,6000);assert.equal(body.max_tokens,undefined);}else{assert.equal(body.max_tokens,6000);assert.equal(body.max_completion_tokens,undefined);}if(id==='minimax')assert.equal(body.reasoning_split,true);
  return Response.json({choices:[{finish_reason:'stop',message:{reasoning_content:'private reasoning',content:'{"ok":true}'}}]});
  }});
@@ -55,7 +73,7 @@ for(const id of ['deepseek','doubao','kimi','openai','gemini','qwen','glm','huny
 for(const id of ['deepseek','gemini'])test('adding, editing and removing Claude preserves existing '+id+' configuration and default routing',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'geo-existing-')),path=join(dir,'models.json');let calls=0;
  try{
-  const preset=providers.find(p=>p.id===id),original={id:'keep-'+id,provider:id,name:'TEST existing '+id,base_url:preset.base_url,model:preset.model||'TEST-gemini-model',api_key:'TEST-existing-secret'};
+  const preset=providers.find(p=>p.id===id),original={id:'keep-'+id,provider:id,name:'TEST existing '+id,base_url:preset.base_url,model:preset.model||'TEST-gemini-model',api_key:'TEST-old-key'};
   writeFileSync(path,JSON.stringify({default_id:original.id,configs:[original]}));
   const config={path,env:{},fetchImpl:async(url,o)=>{calls++;assert.equal(url,original.base_url+'/chat/completions');assert.equal(o.headers.Authorization,'Bearer '+original.api_key);assert.equal(JSON.parse(o.body).model,original.model);return Response.json({choices:[{finish_reason:'stop',message:{content:'{"ok":true}'}}]});}};
   const c=createModelSettings(config),claude=providers.find(p=>p.id==='anthropic');
@@ -118,6 +136,14 @@ test('connection test uses draft configuration without saving, changing default 
   for(const [code,message] of [[401,/认证失败/],[404,/模型 ID/],[429,/额度/],[503,/暂时不可用/]]){
    status=code;await assert.rejects(c.testConnection(draft),e=>message.test(e.message)&&!e.message.includes('TEST-secret'));
   }
+  const hunyuan={provider:'hunyuan',base_url:'https://tokenhub.tencentmaas.com/v1',model:'hy4-flash',api_key:'TEST-secret'};
+  assert.equal(providers.find(p=>p.id==='hunyuan').base_url,hunyuan.base_url);
+  assert.equal(providers.find(p=>p.id==='hunyuan').model,hunyuan.model);
+  for(const [code,message] of [[401,/密钥状态和开通地域/],[402,/可用额度、后付费/],[403,/模型访问权限/]]){
+   status=code;await assert.rejects(c.testConnection(hunyuan),e=>message.test(e.message)&&!e.message.includes('TEST-secret'));
+  }
+  status=401;
+  await assert.rejects(c.testConnection({...hunyuan,base_url:'https://api.hunyuan.cloud.tencent.com/v1',model:'hunyuan-turbos-latest'}),/原混元接口/);
   assert.equal(readFileSync(path,'utf8'),before);
   const disabled=createModelSettings({path,env:{GEO_NO_EXTERNAL_MODELS:'1'},fetchImpl:()=>assert.fail('must not fetch')});
   await assert.rejects(disabled.testConnection(draft),/禁用外部模型/);
@@ -200,6 +226,6 @@ for(const preset of providers)test(preset.id+' connection probe handles compatib
   payload={error:{message:'TEST-key'},choices:[{finish_reason:'stop',message:{content:'OK'}}]};
   await assert.rejects(c.testConnection(draft),/连接失败/);
   status=401;
-  await assert.rejects(c.testConnection(draft),/认证失败/);
+  await assert.rejects(c.testConnection(draft),preset.id==='hunyuan'?/密钥状态和开通地域/:/认证失败/);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

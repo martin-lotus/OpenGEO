@@ -86,6 +86,7 @@ export function createApp(store,{mediaSync=null,secureCookies=false,environment=
     return result instanceof Response?result:json(result);
    }
    if(p==='/api/model-settings/test'&&m==='POST'){C.role(actor,'admin');C.need(modelClient?.testConnection,'当前环境不支持模型配置',503);return json(await modelClient.testConnection(body));}
+   if(p==='/api/model-settings/yuanbao-search/test'&&m==='POST'){C.role(actor,'admin');C.need(modelClient?.testYuanbaoSearch,'当前环境不支持模型配置',503);return json(await modelClient.testYuanbaoSearch(body));}
    if(mediaSync&&/^\/api\/mediasync(?:\/\w+)?$/.test(p))return json(await mediaSync.route(actor,p.split('/')[3],m,body,u.searchParams.get('brand_id')||''));
    if(p==='/api/model-settings'){C.role(actor,'admin');if(m==='GET')return json(modelClient?.list?.()??null);C.need(modelClient?.list,'当前环境不支持模型配置',503);if(m==='POST')return json(modelClient.update(body));}
    if(p==='/api/me'&&m==='GET')return json({user:actor,environment});

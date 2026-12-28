@@ -1,6 +1,30 @@
 import {rateError} from './scheduler.mjs';
 import {Problem} from './core.mjs';
 const hasText=value=>typeof value==='string'&&value.trim().length>0;
+const legacyHunyuanHost='api.hunyuan.cloud.tencent.com';
+const tokenHubHosts=new Set(['tokenhub.tencentmaas.com','tokenhub-intl.tencentmaas.com']);
+
+export function hunyuanTextOptions(host,model,mode){
+ if(host===legacyHunyuanHost)return {
+  enable_enhancement:false,...(mode==='default'?{}:{enable_thinking:mode==='thinking'})
+ };
+ if(mode!=='default'&&tokenHubHosts.has(host)&&['hy4-flash','hy4','hy4-preview','hy3'].includes(model)){
+  return {thinking:{type:mode==='thinking'?'enabled':'disabled'}};
+ }
+ return {};
+}
+
+function hunyuanConnectionFailure(host,status){
+ if(!tokenHubHosts.has(host)&&host!==legacyHunyuanHost)return null;
+ if(status===401){
+  return host===legacyHunyuanHost
+   ?'原混元接口拒绝了此 API Key。TokenHub 密钥请搭配 TokenHub 地址和模型。'
+   :'TokenHub 拒绝了此 API Key，请检查密钥状态和开通地域。';
+ }
+ if(status===403)return '腾讯云拒绝了模型调用，请检查此 API Key 的模型访问权限。';
+ if(status===402)return '腾讯云暂未允许计费，请检查该模型的可用额度、后付费和服务状态。';
+ return null;
+}
 
 function validProbe(choice,usage){
  const message=choice.message,reason=choice.finish_reason;
@@ -26,7 +50,7 @@ function generationOptions({provider,model,endpoint,portable,deepseek,connection
   options.enable_search=false;
   if(/^(qwen-plus|qwen-turbo)(-|$)/.test(model))options.enable_thinking=false;
  }
- if(portable&&provider==='hunyuan'&&host==='api.hunyuan.cloud.tencent.com')options.enable_enhancement=false;
+ if(portable&&provider==='hunyuan')Object.assign(options,hunyuanTextOptions(host,model,host===legacyHunyuanHost?'default':'fast'));
  // Sonar searches by default, so omission of web_search_options is not enough.
  if(portable&&provider==='perplexity')options.disable_search=true;
  if(portable&&provider==='minimax')options.reasoning_split=true;
@@ -66,11 +90,12 @@ export function createChatClient({scheduler,provider,label,model,endpoint,key,en
   try{
    const response=await fetchImpl(endpoint,{method:'POST',redirect:'error',signal:AbortSignal.timeout(120000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages,stream:false,...(portable?(['openai','minimax','grok'].includes(provider)?{max_completion_tokens:tokenLimit}:{max_tokens:tokenLimit}):{max_tokens:tokenLimit,temperature:0.6}),...generationOptions({provider,model,endpoint,portable,deepseek,connectionTest})})});
    if(!response.ok){await response.body?.cancel();
-    if(connectionTest)throw new Problem(response.status===429?429:502,
+    const hunyuanFailure=connectionTest&&provider==='hunyuan'&&hunyuanConnectionFailure(new URL(endpoint).hostname,response.status);
+    if(connectionTest)throw new Problem(response.status===429?429:502,hunyuanFailure||(
      [401,403].includes(response.status)?'认证失败，请检查 API Key 和模型权限。':
      response.status===429?'额度或频率受限，请检查账户余额或稍后重试。':
      [400,404,422].includes(response.status)?'请求被拒绝，请检查 Base URL、模型 ID 和接口兼容性。':
-     '模型服务暂时不可用，请稍后重试。');
+     '模型服务暂时不可用，请稍后重试。'));
     if(response.status===429)throw rateError(label+'额度或频率受限',response);
     throw new Problem(502,label+(response.status===401||response.status===403?'认证或权限未通过':'服务返回错误'));}
    if(!response.body)throw Error('empty');

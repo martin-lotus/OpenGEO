@@ -8,11 +8,15 @@ function knowledgeRoot(){
  return process.env.NODE_TEST_CONTEXT||!existsSync(localRoot)?exampleRoot:localRoot;
 }
 export function knowledgeCatalog(){const root=knowledgeRoot();return files.map(([id,name,file])=>{try{const content=readFileSync(new URL(file,root),'utf8');return {id,name,file,available:true,hash:C.hash(content)};}catch(e){if(e.code==='ENOENT')return {id,name,file,available:false,hash:null};throw e;}});}
-export function knowledgeSnapshot(ids){
+export function knowledgeSnapshot(ids,{optionalExampleIds=[]}={}){
  const root=knowledgeRoot();
- return ids.map(id=>{const f=files.find(f=>f[0]===id);C.need(f,'知识库不存在');let content;
- try{content=readFileSync(new URL(f[2],root),'utf8');}catch(e){if(e.code==='ENOENT')throw new C.Problem(409,'知识库文件缺失：'+f[2]+'，请恢复PPT文件或调整该类绑定');throw e;}
- C.need(content.length<=50000,'知识库文件过大，请整理后重试');return {id,name:f[1],file:f[2],...(root===exampleRoot?{example:true}:{}),hash:C.hash(content),content};
+ return ids.flatMap(id=>{const f=files.find(f=>f[0]===id);C.need(f,'知识库不存在');let content;
+ try{content=readFileSync(new URL(f[2],root),'utf8');}catch(e){
+  if(e.code!=='ENOENT')throw e;
+  if(root===exampleRoot&&optionalExampleIds.includes(id))return [];
+  throw new C.Problem(409,'知识库文件缺失：'+f[2]+'，请恢复PPT文件或调整该类绑定');
+ }
+ C.need(content.length<=50000,'知识库文件过大，请整理后重试');return [{id,name:f[1],file:f[2],...(root===exampleRoot?{example:true}:{}),hash:C.hash(content),content}];
  });
 }
 export function validateKnowledgeIds(ids){C.need(Array.isArray(ids)&&ids.length<=files.length&&new Set(ids).size===ids.length&&ids.every(id=>files.some(f=>f[0]===id)),'知识库绑定无效');return ids;}

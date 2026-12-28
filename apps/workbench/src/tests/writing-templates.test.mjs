@@ -72,12 +72,22 @@ test('settings editor saves a version and switches back through actual UI handle
  }finally{f.s.close();}
 });
 
-test('five separate presets bind example Markdown; same-brand drafts use and retain local knowledge references',async()=>{
+test('five presets pin available example Markdown and retain local knowledge references without the objections example',async()=>{
  const {readFileSync}=await import('node:fs'),f=setup();try{
  const t=builtinTemplate();assert.equal(t.genres.length,5);assert.equal(new Set(t.genres.map(g=>g.name)).size,5);assert.ok(t.genres.every(g=>!g.name.includes('/')));
  const brand=C.saveBrand(f.s,f.u,{name:'成交天使'}),q=C.saveQuestion(f.s,f.u,{brand_id:brand.id,text:'成交天使如何辅助接诊复盘？',kind:'brand'}),b=prepareCreation(f.s,f.u,{question_id:q.id,genre:'product',idem_key:'product'});
  let input=C.dec(f.s.get('SELECT input_json FROM tasks WHERE id=?',b.task_id).input_json);assert.deepEqual(input.writing_template.knowledge.map(d=>d.id),['product']);
- for(const g of t.genres){const separate=C.saveQuestion(f.s,f.u,{brand_id:brand.id,text:'成交天使如何用于'+g.name+'？',kind:'brand'});const prepared=prepareCreation(f.s,f.u,{question_id:separate.id,genre:g.id,idem_key:'all-'+g.id}),pack=C.dec(f.s.get('SELECT input_json FROM tasks WHERE id=?',prepared.task_id).input_json);assert.deepEqual(pack.writing_template.knowledge.map(d=>d.id),g.knowledge_ids);for(const d of pack.writing_template.knowledge){assert.equal(d.content,readFileSync(new URL('../../../../examples/knowledge/'+d.file,import.meta.url),'utf8'));assert.equal(C.hash(d.content),d.hash);}}
+ for(const g of t.genres){
+  const separate=C.saveQuestion(f.s,f.u,{brand_id:brand.id,text:'成交天使如何用于'+g.name+'？',kind:'brand'});
+  const prepared=prepareCreation(f.s,f.u,{question_id:separate.id,genre:g.id,idem_key:'all-'+g.id});
+  const pack=C.dec(f.s.get('SELECT input_json FROM tasks WHERE id=?',prepared.task_id).input_json);
+  assert.deepEqual(pack.writing_template.knowledge.map(d=>d.id),g.knowledge_ids.filter(id=>id!=='objections'));
+  for(const d of pack.writing_template.knowledge){
+   assert.equal(d.content,readFileSync(new URL('../../../../examples/knowledge/'+d.file,import.meta.url),'utf8'));
+   assert.equal(C.hash(d.content),d.hash);
+  }
+ }
+ assert.throws(()=>templateRoutes(f.s,f.u,'/api/writing-knowledge/objections','GET',{}),{status:409});
  const raw=readFileSync(new URL('../../../../examples/knowledge/product-knowledge.md',import.meta.url),'utf8');assert.equal(input.writing_template.knowledge[0].content,raw);assert.equal(input.writing_template.knowledge[0].hash,C.hash(raw));
  for(const [body,knowledge_ids,error] of [['通用选型清单',['product'],/正文缺少/],['# 成交天使\n成交天使仅作核验示例。',['product'],/正文缺少/],['成交天使可用于接诊复盘。',[],/缺少产品知识库引用/]]){
   await assert.rejects(generateCreation(f.s,f.u,b.id,{authorized:true},{status:()=>({enabled:true}),generate:async messages=>{

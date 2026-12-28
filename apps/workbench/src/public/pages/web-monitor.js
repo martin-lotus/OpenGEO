@@ -4,6 +4,7 @@ const webStateLabels={queued:'排队中',running:'正在采集',completed:'采�
 const monitorSourceLabels={client:'网页或客户端',api:'API',import:'导入'};
 const monitorChannelLabels={web:'真实网页端',api:'官方联网 API'};
 const monitorAnswerModeLabels={default:'平台默认',fast:'快速模式',thinking:'专家思考模式'};
+const yuanbaoSearchVersionLabels={flagship:'旗舰版',general:'通用版'};
 const monitorSource=value=>monitorSourceLabels[value]||value||'来源未知';
 const monitorTag=(label,tone='')=>'<span class="tag '+tone+'">'+text(label)+'</span>';
 const webTag=state=>monitorTag(webStateLabels[state]||state,statusTone(state));
@@ -76,6 +77,7 @@ function refreshWebMonitorList(node){
 async function webMonitorStart(selected=[]){
  const w=data.webMonitor||await api('/web-monitor/status');
  const platforms=w.platforms.filter(p=>p.enabled);
+ const yuanbao=platforms.find(p=>p.id==='yuanbao');
  const defaults=w.default_platforms.filter(id=>platforms.some(p=>p.id===id));
  const p=await post('/web-monitor/preview',{platforms:defaults});
  const items=p.items.filter(q=>!brand||q.brand_id===brand);
@@ -89,6 +91,7 @@ async function webMonitorStart(selected=[]){
   S('channel','采集方式',[['web','真实网页端（Chrome）'],['api','官方联网 API']],'web'),
   S('answer_mode','回答模式',[['default','平台默认'],['fast','快速模式'],['thinking','专家思考模式']],'default'),
   F('platforms','选择 AI 平台','checks',defaults,platforms.map(p=>[p.id,webPlatformLabels[p.id]||p.name])),
+  ...(yuanbao?.api_search_versions?[F('yuanbao_search_version','元宝搜索版本','select',yuanbao.api_search_default,Object.entries(yuanbao.api_search_versions),'使用元宝搜索检索，混元根据检索结果生成回答。')]:[]),
   K('all_questions',brand?'使用该品牌全部已启用问题':'使用全部品牌的已启用问题'),
   ...(items.length>8?[F('','','display','<div class="monitor-question-search">'+searchField('搜索要监测的问题','data-question-picker-search')+
    '<p class="field-hint" data-question-picker-empty hidden>没有匹配的问题。</p></div>')]:[]),
@@ -101,6 +104,7 @@ async function webMonitorStart(selected=[]){
   if(!v.platforms.length)throw Error('请至少勾选一个 AI 平台。');
   if(!v.question_ids.length)throw Error('请选择至少一个问题。');
   const request={platforms:v.platforms,question_ids:v.question_ids,rounds:Number(v.rounds),channel,answer_mode};
+  if(channel==='api'&&v.platforms.includes('yuanbao')&&v.yuanbao_search_version)request.yuanbao_search_version=v.yuanbao_search_version;
   const plan=await post('/web-monitor/preview',request);
   const run=await post('/web-monitor/runs',{...request,snapshot_hash:plan.hash,idem_key:nonce});
   return async()=>{await navigate('monitor/answers');await webRunDetail(run.id);};
@@ -111,6 +115,8 @@ async function webMonitorStart(selected=[]){
  const rounds=form.querySelector?.('[name="rounds"]');
  const channelSelect=form.querySelector?.('[name="channel"]');
  const modeSelect=form.querySelector?.('[name="answer_mode"]');
+ const yuanbaoVersionSelect=form.querySelector?.('[name="yuanbao_search_version"]');
+ const yuanbaoVersionHint=form.querySelector?.('#dialog-hint-yuanbao_search_version');
  const platformPicker=form.querySelector?.('[data-picker="platforms"]');
  const search=form.querySelector?.('[data-question-picker-search]');
  if(picker&&brand&&!selected.length)all.checked=true;
@@ -144,10 +150,11 @@ async function webMonitorStart(selected=[]){
   const hintNode=form.querySelector?.('#web-mode-hint');
   if(!hintNode)return;
   if(ch==='api'){
-   if(!apiReady.size){hintNode.textContent='尚未配置任何官方 API 密钥，请先前往「工作区设置 → 系统设置」添加模型 API。';return;}
+   const yuanbaoNote=yuanbao?.api_setup_hint&&!apiReady.has('yuanbao')?' '+uiText(yuanbao.api_setup_hint):'';
+   if(!apiReady.size){hintNode.textContent=(yuanbaoNote||'尚未配置任何官方 API 密钥，请先前往「工作区设置 → 系统设置」添加模型 API。').trim();return;}
    const modeNote=mode==='thinking'?'当前将使用专家思考模式并提升搜索深度。':mode==='fast'?'当前将使用快速模式，优先低延迟返回。':'当前使用各平台 API 默认配置。';
    const dsNote=checkedPlatforms.includes('deepseek')?' DeepSeek 监测使用 Flash。':'';
-   hintNode.textContent='API 并发采集无需 Chrome。未确认联网搜索的回答会标为失败，不计入监测。'+modeNote+dsNote;
+   hintNode.textContent='API 并发采集无需 Chrome。未确认联网搜索的回答会标为失败，不计入监测。'+modeNote+dsNote+yuanbaoNote;
   }else{
    const base=w.enabled&&w.installed?'单 Chrome 单用户模式，不同平台并发、同平台按间隔串行。请先在 Chrome 登录所选平台。':browserStatus(w)[1];
    const modeNote=mode==='default'?'':' 已选「'+monitorAnswerModeLabels[mode]+'」，将优先切换网页开关，未适配开关的平台按默认采集并留痕。';
@@ -179,6 +186,11 @@ async function webMonitorStart(selected=[]){
   }
   const ch=channelSelect?.value||'web',mode=modeSelect?.value||'default';
   const checkedPlatforms=[...(form.querySelectorAll?.('[name="platforms"]:checked')||[])].map(el=>el.value);
+  if(yuanbaoVersionSelect){
+   const visible=ch==='api'&&checkedPlatforms.includes('yuanbao');
+   yuanbaoVersionSelect.closest('.form-field').hidden=yuanbaoVersionSelect.disabled=!visible;
+   if(yuanbaoVersionHint)yuanbaoVersionHint.hidden=!visible;
+  }
   updateModeHint(ch,mode,checkedPlatforms);
   const count=all.checked?items.length:picker.querySelectorAll('input:checked').length;
   showCount(count,checkedPlatforms.length,Number(rounds.value),ch);
@@ -199,7 +211,8 @@ function webRunContent(r){
    u.has_screenshot&&'<a target="_blank" rel="noopener noreferrer" href="/api/web-monitor/units/'+esc(u.id)+'/screenshot">截图</a>',
    u.has_raw&&'<a target="_blank" rel="noopener noreferrer" href="/api/web-monitor/units/'+esc(u.id)+'/raw">原始记录</a>')
  ]);
- return '<div class="monitor-run-summary"><p class="monitor-run-mode muted">'+text(uiText(chLabel))+' · '+text(uiText(modeLabel))+'</p>'+webRunProgress(r)+'</div>'+table(['问题与平台','状态','异常原因','回答与链接'],rows);
+ const version=yuanbaoSearchVersionLabels[r.config.yuanbao_search_version];
+ return '<div class="monitor-run-summary"><p class="monitor-run-mode muted">'+text(uiText(chLabel))+' · '+text(uiText(modeLabel))+(version?' · '+text(uiText('元宝搜索版本'))+' '+text(uiText(version)):'')+'</p>'+webRunProgress(r)+'</div>'+table(['问题与平台','状态','异常原因','回答与链接'],rows);
 }
 async function webRunDetail(id){const r=await api('/web-monitor/runs/'+id),content=webRunContent(r);webDetailId=id;view('监测进度与回答','<div id="web-run-live">'+content+'</div>');$('#web-run-live').monitorContent=content;}
 async function retryWebMonitor(path){

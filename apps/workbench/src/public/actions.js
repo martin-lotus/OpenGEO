@@ -3,6 +3,7 @@ const handlers={
  'website-retest':async id=>websiteForm(await api(websitePath+'/'+encodeURIComponent(id))),
  'reload-page':async()=>{await render(); $('#root').focus?.();},
  'model-new':()=>modelForm(),
+ 'yuanbao-search-settings':()=>yuanbaoSearchForm(),
  'model-edit':id=>modelForm(id),
  'model-default':id=>stateAction('/model-settings',{action:'default',id})(),
  'model-delete':id=>{

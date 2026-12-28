@@ -11,6 +11,18 @@ function workbench(){
  return run;
 }
 
+test('model configuration uses the same row layout and offers Yuanbao Search directly after Hunyuan',()=>{
+ const run=workbench();
+ run("data.modelSettings={configs:[{id:'sonar',name:'Perplexity',provider:'perplexity',model:'sonar'}],default_id:'sonar',providers:[{id:'hunyuan',name:'腾讯混元'},{id:'perplexity',name:'Perplexity'}],yuanbao_search:{has_key:true}}");
+ const markup=run('modelPanel()');
+ assert.match(markup,/<ul class="model-list"[^>]*>.*Perplexity.*元宝搜索 API.*SearchPro.*data-act="yuanbao-search-settings".*<\/ul>/s);
+ assert.doesNotMatch(markup,/<small>(?:已配置|未配置)<\/small>/);
+ assert.deepEqual(JSON.parse(run('JSON.stringify(modelProviderOptions(true))')).map(([id])=>id),['hunyuan','yuanbao-search','perplexity']);
+ assert.doesNotMatch(run('JSON.stringify(modelProviderOptions(false))'),/yuanbao-search/);
+ run('data.modelSettings.yuanbao_search.has_key=false');
+ assert.match(run('modelPanel()'),/元宝搜索 API.*配置元宝搜索/s);
+});
+
 test('daily metric changes chart and accessible data with the same denominator',()=>{
  const run=workbench();
  run("data.trend={points:[['2026-12-11',{n:4,mentions:3,recommendations:1}]],all_points:[['2026-12-11',{valid:8,own_citations:2}]]}");

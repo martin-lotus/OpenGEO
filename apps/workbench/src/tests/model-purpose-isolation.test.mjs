@@ -17,8 +17,14 @@ const cases=[
  ['doubao',output,b=>assert.deepEqual(b.tools,[{type:'web_search',sources:['doubao']}])],
  ['chatgpt',output,b=>assert.equal(b.tools[0].type,'web_search')],
  ['deepseek',{choices:[{finish_reason:'stop',message:{content:'TEST 答案',server_tool_calls:[{calls:[{type:'deepseek_web_search',status:'completed'}]}]}}]},b=>assert.equal(b.tools[0].type,'deepseek_web_search')],
- ['qwen',chatSearch,b=>assert.equal(b.enable_search,true)],
- ['yuanbao',chatSearch,b=>assert.equal(b.enable_enhancement,true)],
+ ['qwen',{output:{choices:chatSearch.choices,search_info:{search_results:[{url}]}}},b=>{
+  assert.equal(b.parameters.enable_search,true);
+  assert.equal(b.parameters.enable_thinking,true);
+ }],
+ ['yuanbao',chatSearch,b=>{
+  assert.equal(b.enable_enhancement,undefined);
+  assert.deepEqual(b.thinking,{type:'enabled'});
+ }],
  ['gemini',{candidates:[{content:{parts:[{text:'TEST 答案'}]},groundingMetadata:{webSearchQueries:['TEST']}}]},b=>assert.deepEqual(b.tools,[{google_search:{}}])],
  ['claude',{content:[{type:'text',text:'TEST 答案',citations:[{url}]}]},b=>assert.equal(b.tools[0].type,'web_search_20250305')],
  ['grok',chatSearch,b=>assert.equal(b.search_parameters.mode,'on')],
@@ -32,7 +38,7 @@ function assertOrdinary(body,provider){
  assert.notEqual(body.thinking?.type,'enabled');
  assert.notEqual(body.enable_thinking,true);
  if(provider==='qwen')assert.equal(body.enable_search,false);
- if(provider==='hunyuan')assert.equal(body.enable_enhancement,false);
+ if(provider==='hunyuan')assert.deepEqual(body.thinking,{type:'disabled'});
  if(provider==='perplexity')assert.equal(body.disable_search,true);
  if(['doubao','deepseek'].includes(provider))assert.deepEqual(body.thinking,{type:'disabled'});
 }
@@ -56,8 +62,13 @@ for(const [platform,fixture,verifySearch] of cases)test(platform+' same saved ke
   assert.deepEqual((await ms.generate(messages,{answerMode:'thinking',tools:[{type:'web_search'}]})).content,ordinary.choices[0].message.content);
   const config=ms.resolveMonitorProvider(provider);
   assert.equal(config.api_key,key);
-  const receipt=await executeApiSample({platform,config,question:'TEST 自然问题？',answerMode:'thinking',fetchImpl:async(endpoint,options)=>{
+  const receipt=await executeApiSample({platform,config,question:'TEST 自然问题？',answerMode:'thinking',yuanbaoSearchKey:'TEST-wsa',fetchImpl:async(endpoint,options)=>{
    const body=JSON.parse(options.body);
+   if(platform==='yuanbao'&&endpoint==='https://api.wsa.cloud.tencent.com/SearchPro'){
+    assert.equal(options.headers.Authorization,'Bearer TEST-wsa');
+    assert.equal(body.VersionID,'flagship');
+    return Response.json({Response:{Pages:[JSON.stringify({url,passage:'摘要'})]}});
+   }
    assert.equal(options.headers.Authorization||options.headers['x-api-key']&&'Bearer '+options.headers['x-api-key']||options.headers['x-goog-api-key']&&'Bearer '+options.headers['x-goog-api-key'],'Bearer '+key);
    verifySearch(body);
    return Response.json(fixture);

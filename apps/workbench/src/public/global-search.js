@@ -22,6 +22,7 @@ function commandFeatures(){
  group('settings/system',[
   ['模型配置','模型设置 配置模型 默认模型 大模型 模型管理 模型厂商 模型服务 切换模型 API 配置 API Key 密钥 接口地址 Base URL 模型 ID 连接测试 LLM OpenAI GPT DeepSeek 豆包 火山方舟 Kimi Claude Anthropic 通义千问 Qwen 智谱 GLM 混元 MiniMax Perplexity Grok Gemini 自定义 API model settings'],
   ['添加模型 API','新增模型 添加模型 配置 API key 接口密钥 测试连接','@model-new',admin],
+  ['配置元宝搜索','元宝搜索 API WSA SearchPro 密钥 旗舰版 通用版','@yuanbao-search-settings',admin],
   ['初始化与权限','用户管理 成员管理 角色权限 账号权限 导入交接备份', '',admin],
   ['添加用户','新增内部成员 新建用户','@user-new',admin]
  ]);
