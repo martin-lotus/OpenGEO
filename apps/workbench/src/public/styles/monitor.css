@@ -387,8 +387,8 @@
 #source-evidence li + li { margin-top: 6px; }
 @media (min-width: 601px) {
   #source-results table { table-layout: fixed; }
-  #source-results th:first-child { width: 35%; }
-  #source-results th:last-child { width: 100px; }
+  #source-results th:first-child { width: 34%; }
+  #source-results th:last-child { width: 132px; }
 }
 @media (max-width: 600px) {
   #source-analysis .list-toolbar .search-field { flex: 1 0 100%; }

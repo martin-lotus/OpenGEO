@@ -29,110 +29,7 @@
 
 **OpenGEO 🐙** — **бесплатная локальная** рабочая область с открытым исходным кодом для оптимизации видимости в генеративных системах (GEO). Как осьминог, который сразу дотягивается до всех ИИ-платформ: без подписок на закрытые SaaS и «чёрных ящиков», используйте уже имеющиеся у вас ИИ-сервисы, чтобы прозрачно превращать реальные знания о бренде в контент, на который ИИ захочет ссылаться, и отслеживать результат.
 
-[Как выглядит интерфейс](#как-выглядит-интерфейс) · [Зачем нужен OpenGEO](#зачем-нужен-opengeo) · [Быстрый старт](#быстрый-старт) · [Первый сеанс GEO](#первый-сеанс-geo) · [Мониторинг ИИ](#мониторинг-ии) · [Участие в проекте](#участие-в-проекте)
-
-## Как выглядит интерфейс
-
-Выберите **светлую**, **тёмную** или системную тему в разделе **Оформление** в меню аккаунта внизу боковой панели. Большинство снимков сделано в интерфейсе на упрощённом китайском языке. Нажмите на снимок, чтобы увеличить его.
-
-В **профиле бренда** хранятся факты, подтверждающие материалы и база знаний. В **студии контента** можно готовить и редактировать черновики на основе этих материалов и вопросов клиентов.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Обзор</strong><br />
-      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Обзор" width="100%" /></a><br />
-      Отслеживайте динамику упоминаний, рекомендаций и цитирований бренда
-    </td>
-    <td width="50%" valign="top">
-      <strong>Вопросы клиентов</strong><br />
-      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Вопросы клиентов" width="100%" /></a><br />
-      Собирайте и систематизируйте вопросы, которые клиенты задают ИИ
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Мониторинг ИИ (светлая тема)</strong><br />
-      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Мониторинг ИИ (светлая тема)" width="100%" /></a><br />
-      Смотрите показатели бренда и источники цитат по платформам
-    </td>
-    <td width="50%" valign="top">
-      <strong>Мониторинг ИИ (тёмная тема)</strong><br />
-      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Мониторинг ИИ (тёмная тема)" width="100%" /></a><br />
-      Та же страница показателей бренда в тёмном оформлении
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Аудит сайта</strong><br />
-      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Аудит сайта" width="100%" /></a><br />
-      Проверяйте основы GEO, сигналы обхода и индексации страниц
-    </td>
-    <td width="50%" valign="top">
-      <strong>Публикация</strong><br />
-      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Публикация" width="100%" /></a><br />
-      Управляйте черновиками, следите за публикациями и отправляйте черновики пакетами
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Задачи</strong><br />
-      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Задачи" width="100%" /></a><br />
-      Подключайте локального помощника, планируйте работу на неделю и следите за очередью
-    </td>
-    <td width="50%" valign="top">
-      <strong>Настройки</strong><br />
-      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Настройки" width="100%" /></a><br />
-      Добавляйте API моделей, проверяйте подключение и управляйте правами доступа
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Сбор и ответы (светлая тема)</strong><br />
-      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Сбор и ответы (светлая тема)" width="100%" /></a><br />
-      Проверяйте ход сбора, результаты и ошибки по каждой партии
-    </td>
-    <td width="50%" valign="top">
-      <strong>Видимость конкурентов</strong><br />
-      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Видимость конкурентов" width="100%" /></a><br />
-      Сравнивайте упоминания и рекомендации своего бренда и конкурентов
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary>Больше снимков с настройками мониторинга, сбором ответов, сравнением конкурентов и задачами</summary>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Запуск мониторинга (интерфейс на английском)</strong><br />
-      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Запуск мониторинга (интерфейс на английском)" width="100%" /></a><br />
-      Выбирайте способ сбора, платформы ИИ и вопросы для мониторинга
-    </td>
-    <td width="50%" valign="top">
-      <strong>Вопросы без рекомендации</strong><br />
-      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Вопросы без рекомендации" width="100%" /></a><br />
-      Находите вопросы, где ИИ не рекомендовал ваш бренд, и проверяйте ответы
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Сбор и ответы (тёмная тема)</strong><br />
-      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Сбор и ответы (тёмная тема)" width="100%" /></a><br />
-      Просматривайте историю мониторинга в тёмном оформлении
-    </td>
-    <td width="50%" valign="top">
-      <strong>Задачи (светлая тема)</strong><br />
-      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Задачи (светлая тема)" width="100%" /></a><br />
-      Смотрите локального помощника, расписание и очередь задач
-    </td>
-  </tr>
-</table>
-
-</details>
-
-[Все снимки экрана](assets/screenshots)
+[Зачем нужен OpenGEO](#зачем-нужен-opengeo) · [Возможности и интерфейс](#возможности-и-интерфейс) · [Быстрый старт](#быстрый-старт) · [Первый сеанс GEO](#первый-сеанс-geo) · [Мониторинг ИИ](#мониторинг-ии) · [Участие в проекте](#участие-в-проекте)
 
 ## Зачем нужен OpenGEO
 
@@ -153,20 +50,125 @@
 
 Рабочая область работает на вашем компьютере и открывается в браузере. Для запуска нужны Node.js и npm. SQLite входит в состав Node.js. Интерфейс доступен на упрощённом китайском, английском, русском и испанском языках.
 
-## Возможности
+## Возможности и интерфейс
 
-Не нужно переключаться между десятком вкладок, таблиц и документов. Весь цикл — от вопросов клиентов до цитирования в ответах ИИ — собран в одном месте:
+Весь цикл — от **вопросов клиентов и часто цитируемых источников** до подготовки материалов, публикации и отслеживания упоминаний — собран в одном месте. Нажмите на снимок, чтобы увеличить его.
 
 | Раздел | Что вы получаете |
 | --- | --- |
-| Обзор | Прозрачная картина упоминаний, рекомендаций, цитирования и прогресса |
-| Вопросы клиентов | База реальных вопросов, поиск новых формулировок и приоритеты для роста |
-| Аудит сайта | Проверка публичных страниц, обхода и индексации с повторным сравнением |
-| Студия контента | Статьи на основе реальных вопросов и знаний бренда, без пустой «воды» |
-| Мониторинг ИИ | Сбор реальных ответов по вопросам, платформам и раундам с проверкой источников |
-| Публикации | Передача черновиков через MediaSync сразу или по расписанию и учёт ссылок |
-| Брендовый профиль | Данные бренда, факты, доказательства, база знаний и шаблоны |
-| Задачи и настройки | Задачи, локальные ассистенты, еженедельное планирование, каналы, аккаунты, модели и права |
+| [Обзор](#1-обзор-видимость-и-динамика-на-одном-экране) | Упоминания, органические рекомендации, собственные цитаты и сравнение платформ |
+| [Мониторинг ИИ и источники](#2-мониторинг-ии-и-источники-поиск-источников-лучше-слепой-публикации) | **Сначала находите домены и страницы, которым доверяет ИИ**, и размещайтесь там точечно |
+| [Вопросы клиентов](#3-вопросы-клиентов-отправная-точка-для-роста) | База реальных вопросов, поиск новых формулировок и запуск сбора |
+| [Аудит сайта](#4-аудит-сайта-сначала-проверьте-собственный-фундамент) | Проверка `robots.txt`, `sitemap.xml`, `llms.txt` и структуры страниц с повторным сравнением |
+| [Брендовый профиль и студия контента](#5-брендовый-профиль-и-студия-контента-реальные-факты-вместо-воды) | Хранение фактов, базы знаний и подготовка статей с проверкой человеком |
+| [Публикации и задачи](#6-публикации-задачи-и-настройки) | Отправка черновиков через MediaSync, локальные ассистенты, еженедельное планирование и API моделей |
+
+### 1. Обзор: видимость и динамика на одном экране
+
+Следите за долей упоминаний, рекомендаций, собственных цитат, трендами по дням и показателями каждой платформы ИИ в одном окне.
+
+<a href="assets/screenshots/ru-day-dashboard.png"><img src="assets/screenshots/ru-day-dashboard.png" alt="Обзор (интерфейс на русском)" width="100%" /></a>
+
+### 2. Мониторинг ИИ и источники: поиск источников лучше слепой публикации
+
+> **Главная ошибка в GEO — публиковать везде наугад.** Прежде чем тратить ресурсы на десятки площадок, выясните, **какие именно домены и страницы ИИ цитирует чаще всего**. Точечное размещение проверенной информации о продукте на часто цитируемых источниках гораздо эффективнее слепых публикаций.
+
+Раздел **Источники ответов ИИ** показывает охват по доменам и страницам, упоминания бренда, рекомендации конкурентов и собственные цитаты — и позволяет открыть каждый образец ответа.
+
+<a href="assets/screenshots/ru-day-source-analysis.png"><img src="assets/screenshots/ru-day-source-analysis.png" alt="Источники ответов ИИ (интерфейс на русском)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Запуск мониторинга (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-start-monitor.png"><img src="assets/screenshots/cn-night-start-monitor.png" alt="Запуск мониторинга" width="100%" /></a><br />
+      Выбирайте способ сбора, платформы ИИ и вопросы.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Видимость конкурентов (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-competitors.png"><img src="assets/screenshots/cn-night-competitors.png" alt="Видимость конкурентов" width="100%" /></a><br />
+      Сравнивайте упоминания, рекомендации и разрыв с конкурентами.
+    </td>
+  </tr>
+</table>
+
+### 3. Вопросы клиентов: отправная точка для роста
+
+Систематизируйте реальные вопросы покупателей, фильтруйте по группам и статусу и сразу запускайте мониторинг или создание статей.
+
+<a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Вопросы клиентов (китайский интерфейс)" width="100%" /></a>
+
+### 4. Аудит сайта: сначала проверьте собственный фундамент
+
+Проверяйте публичные страницы по ключевым сигналам GEO (`robots.txt`, `sitemap.xml`, `llms.txt`, структура и метаданные) — с правилами или дополнительными рекомендациями ИИ.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Аудит и история (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Аудит сайта" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Подробный отчёт (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-website-report.png"><img src="assets/screenshots/cn-night-website-report.png" alt="Отчёт аудита сайта" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 5. Брендовый профиль и студия контента: реальные факты вместо воды
+
+Сохраняйте факты, доказательства, базу знаний и шаблоны в профиле бренда, затем готовьте и проверяйте черновики статей в студии контента.
+
+<a href="assets/screenshots/cn-night-brand-profile.png"><img src="assets/screenshots/cn-night-brand-profile.png" alt="Брендовый профиль (китайский интерфейс)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Студия контента (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-content-studio.png"><img src="assets/screenshots/cn-night-content-studio.png" alt="Студия контента" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Просмотр и проверка статьи (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-article-detail.png"><img src="assets/screenshots/cn-night-article-detail.png" alt="Просмотр статьи" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 6. Публикации, задачи и настройки
+
+Управляйте очередью публикаций и черновиками через MediaSync, подключайте локальных ассистентов, планируйте еженедельный выпуск статей и добавляйте собственные API моделей — ключи всегда остаются на вашем компьютере.
+
+<a href="assets/screenshots/ru-day-settings.png"><img src="assets/screenshots/ru-day-settings.png" alt="Настройки моделей и доступа (интерфейс на русском)" width="100%" /></a>
+
+<details>
+<summary>Ещё снимки: публикации, задачи и тёмная тема</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Публикации (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-night-publish.png"><img src="assets/screenshots/cn-night-publish.png" alt="Публикации" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Задачи и ассистент (китайский интерфейс)</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Задачи" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Источники ответов ИИ (тёмная тема, китайский)</strong><br />
+      <a href="assets/screenshots/cn-night-source-analysis.png"><img src="assets/screenshots/cn-night-source-analysis.png" alt="Источники (тёмная тема)" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Образцы цитирований (тёмная тема, китайский)</strong><br />
+      <a href="assets/screenshots/cn-night-source-samples.png"><img src="assets/screenshots/cn-night-source-samples.png" alt="Образцы цитирований" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+[Все снимки экрана](assets/screenshots)
+
+</details>
 
 ## Быстрый старт
 

@@ -29,110 +29,7 @@ Cuando tus clientes preguntan a ChatGPT, Gemini, Claude, Perplexity, Grok o Goog
 
 **OpenGEO 🐙** es un espacio de trabajo **gratuito, de código abierto y local** para la optimización en motores generativos (GEO). Como un pulpo que alcanza todas las plataformas de IA a la vez: sin suscripciones SaaS ni cajas negras, usa los servicios de IA que ya tienes para convertir tu conocimiento real en contenido que la IA quiera citar, y mide cada resultado con total transparencia.
 
-[Vista previa](#vista-previa-del-espacio-de-trabajo) · [Por qué OpenGEO](#por-qué-opengeo) · [Inicio rápido](#inicio-rápido) · [Tu primer flujo GEO](#tu-primer-flujo-geo) · [Monitoreo de IA](#monitoreo-de-ia) · [Cómo contribuir](#cómo-contribuir)
-
-## Vista previa del espacio de trabajo
-
-Elige el **tema claro**, el **tema oscuro** o el del sistema en **Apariencia**, en el menú de tu cuenta al pie de la barra lateral. La mayoría de las capturas están en chino simplificado. Selecciona una para ampliarla.
-
-En **Perfil de marca** puedes organizar datos, evidencias y conocimientos de tu marca. En **Estudio de contenidos** puedes usar ese material y las preguntas de tus clientes para redactar y revisar borradores.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Resumen</strong><br />
-      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Resumen de resultados" width="100%" /></a><br />
-      Sigue la evolución de las menciones, recomendaciones y citas de tu marca
-    </td>
-    <td width="50%" valign="top">
-      <strong>Preguntas</strong><br />
-      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Preguntas" width="100%" /></a><br />
-      Organiza las preguntas que tus clientes hacen a la IA
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Monitoreo de IA (tema claro)</strong><br />
-      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="Monitoreo de IA (tema claro)" width="100%" /></a><br />
-      Consulta el rendimiento de tu marca y las fuentes citadas por plataforma
-    </td>
-    <td width="50%" valign="top">
-      <strong>Monitoreo de IA (tema oscuro)</strong><br />
-      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="Monitoreo de IA (tema oscuro)" width="100%" /></a><br />
-      La misma página de rendimiento de marca con el tema oscuro
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Auditoría web</strong><br />
-      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Auditoría web" width="100%" /></a><br />
-      Revisa los aspectos básicos de GEO y las señales de rastreo e indexación
-    </td>
-    <td width="50%" valign="top">
-      <strong>Publicación</strong><br />
-      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Publicación" width="100%" /></a><br />
-      Gestiona borradores, sigue su publicación y envíalos en lote a las plataformas
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Tareas</strong><br />
-      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Tareas" width="100%" /></a><br />
-      Conecta un asistente local de redacción, programa el trabajo semanal y sigue la cola
-    </td>
-    <td width="50%" valign="top">
-      <strong>Configuración</strong><br />
-      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Configuración" width="100%" /></a><br />
-      Añade API de modelos, prueba conexiones y gestiona los permisos
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Recopilación y respuestas (tema claro)</strong><br />
-      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Recopilación y respuestas (tema claro)" width="100%" /></a><br />
-      Consulta el progreso, los resultados y los errores de cada lote
-    </td>
-    <td width="50%" valign="top">
-      <strong>Visibilidad de la competencia</strong><br />
-      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Visibilidad de la competencia" width="100%" /></a><br />
-      Compara las menciones y recomendaciones de tu marca y las de la competencia
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary>Más capturas de la configuración del monitoreo, la recopilación, la competencia y las tareas de redacción</summary>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Iniciar monitoreo (interfaz en inglés)</strong><br />
-      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Iniciar monitoreo (interfaz en inglés)" width="100%" /></a><br />
-      Elige el método de recopilación, las plataformas de IA y las preguntas
-    </td>
-    <td width="50%" valign="top">
-      <strong>Preguntas sin recomendación</strong><br />
-      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Preguntas sin recomendación" width="100%" /></a><br />
-      Encuentra preguntas donde la IA no recomendó tu marca y revisa las respuestas
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Recopilación y respuestas (tema oscuro)</strong><br />
-      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Recopilación y respuestas (tema oscuro)" width="100%" /></a><br />
-      Consulta el historial de monitoreo con el tema oscuro
-    </td>
-    <td width="50%" valign="top">
-      <strong>Tareas (tema claro)</strong><br />
-      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tareas (tema claro)" width="100%" /></a><br />
-      Consulta el asistente local, el calendario semanal y la cola de tareas
-    </td>
-  </tr>
-</table>
-
-</details>
-
-[Todas las capturas](assets/screenshots)
+[Por qué OpenGEO](#por-qué-opengeo) · [Funciones e interfaz](#funciones-e-interfaz) · [Inicio rápido](#inicio-rápido) · [Tu primer flujo GEO](#tu-primer-flujo-geo) · [Monitoreo de IA](#monitoreo-de-ia) · [Cómo contribuir](#cómo-contribuir)
 
 ## Por qué OpenGEO
 
@@ -153,20 +50,125 @@ La forma de descubrir marcas cambió: hoy la gente le pide respuestas directas a
 
 El espacio de trabajo se ejecuta en tu equipo y se usa desde el navegador. Para iniciarlo necesitas Node.js y npm. SQLite viene incluido con Node.js. La interfaz está disponible en chino simplificado, inglés, ruso y español.
 
-## Qué puedes hacer
+## Funciones e interfaz
 
-Deja de saltar entre pestañas, hojas de cálculo y documentos. Gestiona todo el ciclo desde un solo lugar:
+Gestiona todo el ciclo desde un solo lugar: desde **las preguntas reales y las fuentes que la IA cita** hasta la redacción verificada, la publicación y el seguimiento. Selecciona cualquier captura para ampliarla.
 
 | Área | Qué obtienes |
 | --- | --- |
-| Resumen | Visibilidad clara de menciones, recomendaciones, citas y progreso real |
-| Preguntas de clientes | Organiza preguntas reales, detecta nuevas oportunidades y prioriza las clave |
-| Auditoría del sitio web | Revisa páginas públicas, rastreo e indexación, corrige y vuelve a medir |
-| Estudio de contenidos | Redacta a partir de preguntas reales y datos de marca, no de relleno genérico |
-| Monitoreo de IA | Captura respuestas por pregunta, plataforma y ronda, y verifica fuentes y citas |
-| Publicaciones | Envía borradores con MediaSync de inmediato o programados y registra enlaces públicos |
-| Perfil de marca | Gestiona los datos de marca, las evidencias, la base de conocimiento y las plantillas |
-| Tareas y configuración | Coordina tareas, asistentes locales y redacción semanal, y gestiona canales, cuentas, modelos y permisos |
+| [Resumen](#1-resumen-visibilidad-y-progreso-en-una-pantalla) | Menciones, recomendaciones orgánicas, citas propias y comparativa por plataforma |
+| [Monitoreo y fuentes de IA](#2-monitoreo-y-fuentes-de-ia-investigar-fuentes-supera-a-publicar-a-ciegas) | **Identifica primero los dominios y páginas que la IA más cita** antes de publicar |
+| [Preguntas de clientes](#3-preguntas-de-clientes-el-punto-de-partida) | Organiza preguntas reales, detecta oportunidades y lanza monitoreo o borradores |
+| [Auditoría del sitio web](#4-auditoría-del-sitio-web-arregla-primero-tu-base) | Revisa `robots.txt`, `sitemap.xml`, `llms.txt` y la estructura web |
+| [Perfil de marca y estudio](#5-perfil-de-marca-y-estudio-de-contenidos-hechos-reales-sin-relleno) | Organiza hechos, bases de conocimiento y borradores revisados por humanos |
+| [Publicación, tareas y configuración](#6-publicación-tareas-y-configuración) | Envía borradores con MediaSync, conecta asistentes locales y gestiona tus API |
+
+### 1. Resumen: visibilidad y progreso en una pantalla
+
+Consulta la tasa de mención, recomendación orgánica, citación de fuentes propias, evolución diaria y resultados por plataforma de IA en un solo vistazo.
+
+<a href="assets/screenshots/es-day-dashboard.png"><img src="assets/screenshots/es-day-dashboard.png" alt="Resumen (interfaz en español)" width="100%" /></a>
+
+### 2. Monitoreo y fuentes de IA: investigar fuentes supera a publicar a ciegas
+
+> **El error más común en GEO es publicar en todas partes sin criterio.** Antes de repartir artículos por decenas de sitios, averigua **qué dominios y páginas cita realmente la IA**. Priorizar información real de tu producto en las fuentes más citadas rinde mucho más que publicar a ciegas.
+
+En **Fuentes de las respuestas de IA**, ves la cobertura por dominio y página, menciones de marca, **recomendaciones de competidores** y citas propias, además de revisar cada respuesta de origen.
+
+<a href="assets/screenshots/es-day-source-analysis.png"><img src="assets/screenshots/es-day-source-analysis.png" alt="Fuentes de las respuestas de IA (interfaz en español)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Muestras y creación desde fuentes (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-source-samples.png"><img src="assets/screenshots/cn-night-source-samples.png" alt="Muestras de fuentes" width="100%" /></a><br />
+      Verifica las respuestas reales que citan una página y crea un borrador desde la brecha.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Visibilidad de la competencia (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-competitors.png"><img src="assets/screenshots/cn-night-competitors.png" alt="Visibilidad de la competencia" width="100%" /></a><br />
+      Compara menciones, recomendaciones y brechas frente a cada competidor.
+    </td>
+  </tr>
+</table>
+
+### 3. Preguntas de clientes: el punto de partida
+
+Centraliza las preguntas reales de compra, organízalas por grupo y estado, e inicia borradores o lotes de monitoreo en un clic.
+
+<a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Preguntas de clientes (interfaz en chino)" width="100%" /></a>
+
+### 4. Auditoría del sitio web: arregla primero tu base
+
+Comprueba señales esenciales de GEO (`robots.txt`, `sitemap.xml`, `llms.txt`, estructura y metadatos) con reglas automáticas o sugerencias opcionales de IA.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Entrada e historial (chino)</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Auditoría web" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Informe detallado (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-website-report.png"><img src="assets/screenshots/cn-night-website-report.png" alt="Informe de auditoría web" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 5. Perfil de marca y estudio de contenidos: hechos reales, sin relleno
+
+Guarda hechos verificados, base de conocimiento y plantillas en el perfil de marca, y redacta y revisa borradores en el estudio de contenidos.
+
+<a href="assets/screenshots/cn-night-brand-profile.png"><img src="assets/screenshots/cn-night-brand-profile.png" alt="Perfil de marca (interfaz en chino)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Estudio de contenidos (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-content-studio.png"><img src="assets/screenshots/cn-night-content-studio.png" alt="Estudio de contenidos" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Revisión y vista previa (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-article-detail.png"><img src="assets/screenshots/cn-night-article-detail.png" alt="Vista previa de artículo" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 6. Publicación, tareas y configuración
+
+Envía borradores con MediaSync, conecta asistentes locales para redacción semanal y configura tus propias API de modelos: las claves permanecen siempre en tu equipo.
+
+<a href="assets/screenshots/es-day-settings.png"><img src="assets/screenshots/es-day-settings.png" alt="Configuración de modelos y permisos (interfaz en español)" width="100%" /></a>
+
+<details>
+<summary>Más capturas: publicación, tareas y tema oscuro</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Centro de publicación (chino)</strong><br />
+      <a href="assets/screenshots/cn-night-publish.png"><img src="assets/screenshots/cn-night-publish.png" alt="Publicación" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Tareas y asistente local (chino)</strong><br />
+      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tareas" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Fuentes de IA (tema oscuro, chino)</strong><br />
+      <a href="assets/screenshots/cn-night-source-analysis.png"><img src="assets/screenshots/cn-night-source-analysis.png" alt="Fuentes (tema oscuro)" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Iniciar monitoreo (inglés)</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Iniciar monitoreo (inglés)" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+[Todas las capturas](assets/screenshots)
+
+</details>
 
 ## Inicio rápido
 

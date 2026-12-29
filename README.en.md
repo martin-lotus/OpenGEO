@@ -29,110 +29,7 @@ When buyers ask ChatGPT, Google AI Overview, Gemini, Claude, Perplexity, or Grok
 
 **OpenGEO 🐙** is a **free, open-source, local-first** workbench for Generative Engine Optimization (GEO). Like an octopus reaching across every AI platform at once—no SaaS subscriptions, no black-box retainers. Use the AI services you already have to turn real brand knowledge into content AI models actually want to cite, and track every result transparently.
 
-[Workbench preview](#workbench-preview) · [Why OpenGEO](#why-opengeo) · [Installation](#installation-and-startup) · [First workflow](#your-first-geo-workflow) · [Send your first draft](docs/mediasync.en.md) · [Troubleshooting](#troubleshooting) · [Contribute](#development-and-contributions)
-
-## Workbench preview
-
-Choose **Light mode**, **Dark mode**, or the system preference under **Appearance** in the account menu at the bottom of the sidebar. Most screenshots use the Simplified Chinese interface. Select any screenshot to enlarge it.
-
-Use **Brand profile** to organize brand facts, evidence, and knowledge. In **Content studio**, turn that material and real customer questions into drafts you can refine and review.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Overview</strong><br />
-      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="Overview" width="100%" /></a><br />
-      Track trends in brand mentions, recommendations, and citations
-    </td>
-    <td width="50%" valign="top">
-      <strong>Questions</strong><br />
-      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Questions" width="100%" /></a><br />
-      Organize the questions customers actually ask AI
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>AI monitoring (light mode)</strong><br />
-      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI monitoring (light mode)" width="100%" /></a><br />
-      Inspect brand performance and citation sources by platform
-    </td>
-    <td width="50%" valign="top">
-      <strong>AI monitoring (dark mode)</strong><br />
-      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI monitoring (dark mode)" width="100%" /></a><br />
-      See the same brand performance page in the dark theme
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Website audit</strong><br />
-      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Website audit" width="100%" /></a><br />
-      Check pages for GEO fundamentals, crawling, and indexing signals
-    </td>
-    <td width="50%" valign="top">
-      <strong>Publishing</strong><br />
-      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="Publishing" width="100%" /></a><br />
-      Manage drafts, track publishing progress, and send drafts to platform accounts in batches
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Tasks</strong><br />
-      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="Tasks" width="100%" /></a><br />
-      Connect a local writing assistant, schedule weekly writing, and track the queue
-    </td>
-    <td width="50%" valign="top">
-      <strong>Settings</strong><br />
-      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Settings" width="100%" /></a><br />
-      Add model APIs, test connections, and manage workspace permissions
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Collection and answers (light mode)</strong><br />
-      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Collection and answers (light mode)" width="100%" /></a><br />
-      Check collection progress, results, and failed items for each batch
-    </td>
-    <td width="50%" valign="top">
-      <strong>Competitor visibility</strong><br />
-      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="Competitor visibility" width="100%" /></a><br />
-      Compare mentions and recommendations for your brand and competitors
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary>More screenshots of monitoring setup, collection, competitor comparisons, and writing tasks</summary>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Start monitoring (English interface)</strong><br />
-      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Start monitoring (English interface)" width="100%" /></a><br />
-      Choose a collection method, AI platforms, and questions to monitor
-    </td>
-    <td width="50%" valign="top">
-      <strong>Questions without a recommendation</strong><br />
-      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="Questions without a recommendation" width="100%" /></a><br />
-      Find questions where your brand went unrecommended and inspect the answers
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Collection and answers (dark mode)</strong><br />
-      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="Collection and answers (dark mode)" width="100%" /></a><br />
-      Review monitoring records in the dark theme
-    </td>
-    <td width="50%" valign="top">
-      <strong>Tasks (light mode)</strong><br />
-      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tasks (light mode)" width="100%" /></a><br />
-      See the local writing assistant, weekly schedule, and task queue
-    </td>
-  </tr>
-</table>
-
-</details>
-
-[AI monitoring in English](assets/screenshots/en-ai-monitor.png) · [All screenshots](assets/screenshots)
+[Why OpenGEO](#why-opengeo) · [Features & screenshots](#features--screenshots) · [Installation](#installation-and-startup) · [First workflow](#your-first-geo-workflow) · [Send your first draft](docs/mediasync.en.md) · [Troubleshooting](#troubleshooting) · [Contribute](#development-and-contributions)
 
 ## Why OpenGEO
 
@@ -153,21 +50,146 @@ Discovery has changed: customers don’t just scroll search links anymore—they
 
 Run the workspace on your own computer and use it in a browser. Built with Node.js, SQLite, and a native web frontend, it supports Simplified Chinese, English, Russian, and Spanish. No separate database server or web hosting is required.
 
-## What you can do
+## Features & screenshots
 
-Stop juggling a dozen tabs, spreadsheets, and docs. Go from discovering what customers actually ask to getting cited—all inside one local workbench:
+Stop juggling a dozen tabs, spreadsheets, and docs. Go from discovering **what customers ask and which sources AI actually cites** to publishing verified content and tracking results—all inside one local workbench. Select any screenshot to enlarge it.
 
-| Feature | What you get |
-| --- | --- |
-| Overview | See brand mentions, recommendations, citations, and progress at a glance—no guessing |
-| Questions | Capture real customer questions, uncover new angles, and prioritize what’s worth winning |
-| Website audit | Check public pages for GEO fundamentals, crawling, and indexing signals, then fix and retest |
-| Content studio | Draft articles from real questions and verified brand knowledge—never empty filler |
-| AI monitoring | Collect real answers by question, platform, and round, and inspect sources and competitors |
-| Publishing | Send or schedule drafts to signed-in accounts with MediaSync and track public links |
-| Tasks | Coordinate writing, sampling, and publishing, connect local assistants, and schedule weekly output |
-| Brand profiles | Maintain brand details, facts, evidence, knowledge bases, and writing templates |
-| Settings | Manage channels, accounts, model APIs, and workspace permissions |
+| Stage | Feature | What you get |
+| --- | --- | --- |
+| Big picture | [Overview](#1-overview-see-visibility-and-progress-at-a-glance) | Track mention rate, organic recommendation rate, owned citation rate, trends, and platform breakdown |
+| Intelligence | [AI monitoring & citation sources](#2-ai-monitoring--citation-sources-research-beats-blind-posting) | **Find the high-frequency sources AI trusts first**, then prioritize placements and close competitor gaps |
+| Starting point | [Questions](#3-questions-start-from-real-buyer-prompts) | Capture real customer questions, uncover new angles, and launch monitoring or drafts |
+| Foundation | [Website audit](#4-website-audit-fix-your-own-site-first) | Check GEO fundamentals, `robots.txt`, `sitemap.xml`, `llms.txt`, and retest |
+| Production | [Brand profile & Content studio](#5-brand-profile--content-studio-write-from-real-facts-not-filler) | Draft, fact-check, illustrate, and review articles from verified brand knowledge |
+| Distribution | [Publishing](#6-publishing-queue-drafts-safely-before-going-live) | Import Markdown folders, sync browser accounts, check duplicates, and save drafts |
+| Automation | [Tasks](#7-tasks-local-writing-assistants--weekly-schedules) | Coordinate writing, sampling, and publishing with local assistants and smart scheduling |
+| Control | [Settings](#8-settings-your-own-model-apis--permissions) | Bring your own API keys, test connections, and keep credentials on your machine |
+
+### 1. Overview: see visibility and progress at a glance
+
+See mention rate, organic recommendation rate, owned citation rate, overall recommendation rate, daily trends, and per-platform performance on a single screen—no spreadsheet juggling.
+
+<a href="assets/screenshots/en-day-dashboard.png"><img src="assets/screenshots/en-day-dashboard.png" alt="Overview dashboard (English interface)" width="100%" /></a>
+
+### 2. AI monitoring & citation sources: research beats blind posting
+
+> **The biggest GEO mistake is posting everywhere blindly.** Before scattering articles across dozens of platforms, check **which domains and exact pages AI models actually cite**. Prioritizing placements on high-frequency citation sources outperforms guesswork every time.
+
+Inside **AI monitoring → Brand performance**, **AI citation sources** reveals:
+
+- **By domain**: answers citing each domain, brand mentions, positive recommendations, **competitor picks**, and owned citations—spot high-traffic sources where competitors dominate and you are missing.
+- **By page & samples**: drill down to the exact cited URLs, inspect the live AI answers across platforms, and jump straight to drafting content from any sample.
+
+<a href="assets/screenshots/en-day-source-analysis.png"><img src="assets/screenshots/en-day-source-analysis.png" alt="AI citation sources (English interface)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Start monitoring (English interface)</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="Start monitoring (English interface)" width="100%" /></a><br />
+      Choose Website (Chrome) or official networked APIs across ChatGPT, Claude, Google AI Overview, Gemini, Perplexity, Grok, DeepSeek, Qwen, and more.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Competitor visibility (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-competitors.png"><img src="assets/screenshots/cn-night-competitors.png" alt="Competitor visibility" width="100%" /></a><br />
+      Compare mentions, recommendations, and recommendation gaps side by side on the same unbranded answers.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Citation samples &amp; draft trigger (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-source-samples.png"><img src="assets/screenshots/cn-night-source-samples.png" alt="AI citation source samples" width="100%" /></a><br />
+      Verify every answer citing a page and kick off a new draft directly from the gap.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Collection &amp; answers (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="Collection and answers" width="100%" /></a><br />
+      Track progress, retry failed items, and review uncertain answers manually.
+    </td>
+  </tr>
+</table>
+
+### 3. Questions: start from real buyer prompts
+
+Collect buyer questions, organize them by group and status, import/export lists, and turn any question straight into a draft or a monitoring batch.
+
+<a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="Questions (Chinese UI)" width="100%" /></a>
+
+### 4. Website audit: fix your own site first
+
+Audit any public URL for GEO fundamentals, structured data, content structure, meta signals, `robots.txt`, `sitemap.xml`, and `llms.txt`—with rule-only checks or optional AI recommendations.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Audit input &amp; history (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="Website audit" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Detailed audit report (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-website-report.png"><img src="assets/screenshots/cn-night-website-report.png" alt="Website audit report" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 5. Brand profile & Content studio: write from real facts, not filler
+
+Maintain brand facts, local knowledge bases, writing templates, and authorized image assets in **Brand profile**, then draft, review, verify, and illustrate articles in **Content studio**.
+
+<a href="assets/screenshots/cn-night-brand-profile.png"><img src="assets/screenshots/cn-night-brand-profile.png" alt="Brand profile (Chinese UI)" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Article queue (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-content-studio.png"><img src="assets/screenshots/cn-night-content-studio.png" alt="Content studio" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Article review &amp; preview (Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-article-detail.png"><img src="assets/screenshots/cn-night-article-detail.png" alt="Article detail" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+### 6. Publishing: queue drafts safely before going live
+
+Import Markdown folders, sync signed-in platform accounts via MediaSync, flag near-duplicate content within 90 days, and send drafts to platform draft boxes—never skipping human review.
+
+<a href="assets/screenshots/cn-night-publish.png"><img src="assets/screenshots/cn-night-publish.png" alt="Publishing center (Chinese UI)" width="100%" /></a>
+
+### 7. Tasks: local writing assistants & weekly schedules
+
+Connect local clients (WorkBuddy, TRAE, Kimi Code, Claude Code, Antigravity, OpenCode), schedule weekly writing batches, and control concurrency and daily API quotas with smart scheduling.
+
+<a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="Tasks (Chinese UI)" width="100%" /></a>
+
+### 8. Settings: your own model APIs & permissions
+
+Configure OpenAI, Gemini, Claude, Grok, Perplexity, DeepSeek, Qwen, Doubao, GLM, Hunyuan, MiniMax, or any OpenAI-compatible HTTPS endpoint, test connections live, and manage workspace roles. Keys stay strictly on your machine.
+
+<a href="assets/screenshots/en-day-settings.png"><img src="assets/screenshots/en-day-settings.png" alt="Settings (English interface)" width="100%" /></a>
+
+<details>
+<summary>Dark mode &amp; more views</summary>
+
+Choose **Light mode**, **Dark mode**, or the system preference under **Appearance** in the account menu at the bottom of the sidebar.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Overview (dark mode, Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-dashboard.png"><img src="assets/screenshots/cn-night-dashboard.png" alt="Overview (dark mode)" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Add model API (dark mode, Chinese UI)</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="Add model API (dark mode)" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+[All screenshots](assets/screenshots)
+
+</details>
 
 ## Installation and startup
 

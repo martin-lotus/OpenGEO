@@ -67,40 +67,67 @@
 
 ### 1. 效果总看板：一眼看清进度与结果
 
-不用再翻 Excel 汇总各个 AI 平台的表现。总看板把品牌提及率、自然推荐率、自有来源引用率、单日趋势、各平台对比和自动采样结果放在同一屏，**发没发对内容、有没有被 AI 记住，一目了然**。
+不用再翻 Excel 汇总各个 AI 平台的表现。总看板把品牌提及率、自然推荐率、自有来源引用率、全部推荐率、单日趋势和各平台对比放在同一屏，**发没发对内容、有没有被 AI 记住，一目了然**。
 
-<a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="效果总看板：查看品牌提及率、自然推荐率、趋势和各 AI 平台表现" width="100%" /></a>
+<a href="assets/screenshots/cn-night-dashboard.png"><img src="assets/screenshots/cn-night-dashboard.png" alt="效果总看板：查看品牌提及率、自然推荐率、自有来源引用率和各 AI 平台表现" width="100%" /></a>
 
 ### 2. AI 监测与信源分析：查找胜于盲目投放
 
 > **做 GEO 最怕「埋头乱发」。** 与其把稿件撒向几十个不知道 AI 会不会看的平台，不如先查清楚：**AI 回答客户问题时，到底高频引用哪些信源？** 优先在这些高频信源地投放真实的产品与品牌信息，投入产出比远胜盲目铺量。
 
-在 **AI 监测 → 品牌表现** 中，除了各平台的提及率与推荐率，你可以直接进入 **AI 信源分析**：
+在 **AI 监测 → 品牌表现** 中，除了各平台的提及率与推荐率，最值得先看的就是 **AI 信源分析**：
 
-- 按 **域名** 或 **具体页面** 查看被引用频次和覆盖回答数，精准锁定 AI 真正信任的高权重渠道。
-- 按平台、问题版本、是否提及品牌、自有/外部信源筛选，快速区分「已经被我们占住的阵地」和「还没覆盖的高频信源地」。
-- 点击「查看样本」核对原始链接与完整 AI 回答，看清信源是怎么介绍行业和竞品的，再决定下一步往哪投、怎么写。
+- 按 **域名** 查看覆盖回答数、品牌提及、正向推荐、**推荐竞品数**和自有引用，一眼找出「高频但自己还没占位」的外部信源地。
+- 切换到 **按页面** 精准定位 AI 反复引用的具体文章、App Store 页面或专栏，直接看清高权重内容长什么样。
+- 点击「**查看样本**」核对完整引用 URL、关联问题和竞品推荐情况，一键点击 **「据此创作」** 补齐内容缺口。
 
-<a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测与信源分析：查看各平台表现和高频引用域名与页面" width="100%" /></a>
-
-同一模块还提供 **竞品曝光对比** 和 **未获推荐的问题**，帮你把有限精力花在最容易翻盘的缺口上：
+<a href="assets/screenshots/cn-night-source-analysis.png"><img src="assets/screenshots/cn-night-source-analysis.png" alt="AI 信源分析（按域名）：锁定高频引用域名、竞品占位和自有引用" width="100%" /></a>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>竞品曝光对比</strong><br />
-      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="竞品曝光对比" width="100%" /></a><br />
-      在同一批自然回答里对比自家品牌与竞品的提及率、推荐率和推荐缺口，看清对手赢在哪里。
+      <strong>按页面查看高频引用</strong><br />
+      <a href="assets/screenshots/cn-night-source-pages.png"><img src="assets/screenshots/cn-night-source-pages.png" alt="AI 信源分析（按页面）" width="100%" /></a><br />
+      定位被 AI 反复引用的具体页面与标题，看清竞品在哪些页面获得推荐。
     </td>
     <td width="50%" valign="top">
-      <strong>未获推荐的问题</strong><br />
-      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="未获推荐的问题" width="100%" /></a><br />
-      按问题版本、平台和采集来源筛出尚未推荐你的问题，直接核对样本并据此发起内容创作。
+      <strong>信源样本与「据此创作」</strong><br />
+      <a href="assets/screenshots/cn-night-source-samples.png"><img src="assets/screenshots/cn-night-source-samples.png" alt="AI 信源样本抽屉" width="100%" /></a><br />
+      核对引用该链接的各平台 AI 原回答与竞品名单，直接从样本发起创作。
     </td>
   </tr>
 </table>
 
-在 **采集与回答** 标签页，你可以同时管理 **官方联网 API** 和 **真实网页端（Chrome）** 两种采集方式，随时检查浏览器连接、追踪每批任务进度、重试失败项，并对存疑结果做人工复核。
+同一模块还提供 **各平台品牌表现**、**竞品曝光对比** 和 **未获推荐的问题**，帮你把有限精力花在最容易翻盘的缺口上：
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>各平台品牌表现</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="各平台品牌表现" width="100%" /></a><br />
+      横向对比豆包、DeepSeek、千问、腾讯元宝等平台的提及率与推荐率。
+    </td>
+    <td width="50%" valign="top">
+      <strong>竞品曝光对比</strong><br />
+      <a href="assets/screenshots/cn-night-competitors.png"><img src="assets/screenshots/cn-night-competitors.png" alt="竞品曝光对比" width="100%" /></a><br />
+      在同一批自然回答里对比自家品牌与竞品的提及率、推荐率和推荐缺口。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>开始监测（支持 10 大平台）</strong><br />
+      <a href="assets/screenshots/cn-night-start-monitor.png"><img src="assets/screenshots/cn-night-start-monitor.png" alt="开始监测抽屉" width="100%" /></a><br />
+      支持官方联网 API 与真实网页端（Chrome）双模式，按平台和问题发起采样。
+    </td>
+    <td width="50%" valign="top">
+      <strong>未获推荐的问题</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="未获推荐的问题" width="100%" /></a><br />
+      按问题版本、平台和来源筛出尚未推荐你的问题，直接核对样本并补写内容。
+    </td>
+  </tr>
+</table>
+
+在 **采集与回答** 标签页，你可以随时检查浏览器连接、追踪每批任务进度、重试失败项，并对存疑结果做人工复核。
 
 <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="采集与回答：查看每批监测的进度、结果与失败项" width="100%" /></a>
 
@@ -112,22 +139,48 @@ AI 时代的入口是一个个具体问题。在「客户问题」里集中管�
 
 ### 4. 官网诊断：先修好自家网页地基
 
-如果官网本身结构不清、抓不到正文或缺少索引信号，外面发再多内容也难形成闭环。输入任意公开网页 URL，即可检查 GEO 基础评分、网页结构与抓取信号，对照建议逐项修复并留存复测历史；也可以关闭 AI 建议，直接使用纯规则检测。
+如果官网本身结构不清、抓不到正文或缺少索引信号，外面发再多内容也难形成闭环。输入任意公开网页 URL，即可检查 GEO 基础评分、四大权重维度与 `robots.txt`、`sitemap.xml`、`llms.txt` 等抓取信号，对照建议修复并留存复测历史；也可关闭 AI 建议，直接使用纯规则检测。
 
-<a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="官网诊断：检查网页的 GEO 基础评分与诊断历史" width="100%" /></a>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>诊断入口与历史</strong><br />
+      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="官网诊断入口与历史" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>诊断详情报告</strong><br />
+      <a href="assets/screenshots/cn-night-website-report.png"><img src="assets/screenshots/cn-night-website-report.png" alt="官网诊断详情报告" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 ### 5. 品牌资料与内容工作室：用真实事实写稿，拒绝水文
 
 这两个模块是保证内容「经得起 AI 引用、也经得起客户查验」的核心：
 
-- **品牌资料**：维护品牌档案、真实事实与证据、FAQ、本地知识文件、写作模板以及**图片素材库**（支持上传 PNG/JPEG、填写匹配标签与授权来源），并支持在编辑写作模板时先用真实问题做试写对比。
-- **内容工作室**：基于客户问题和品牌知识库撰写、审校与管理版本；支持核对事实、**本地智能配图**（仅匹配同品牌已授权图片），并可导出嵌入图片的 Markdown，审核通过后再流转到发布中心。
+- **品牌资料**：维护品牌档案、真实事实与证据、本地知识文件（支持连接飞书资料）、多版本写作模板以及**图片素材库**（支持上传 PNG/JPEG、填写匹配标签与授权来源），并支持在编辑写作模板时先用真实问题做试写对比。
+- **内容工作室**：围绕客户问题和品牌知识库撰写、审校与管理版本；支持核对事实、**本地智能配图**（仅匹配同品牌已授权图片），并可导出嵌入图片的 Markdown，审核通过后再流转到发布中心。
+
+<a href="assets/screenshots/cn-night-brand-profile.png"><img src="assets/screenshots/cn-night-brand-profile.png" alt="品牌资料：维护品牌档案、知识库与多版本写作模板" width="100%" /></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>内容工作室 · 稿件列表</strong><br />
+      <a href="assets/screenshots/cn-night-content-studio.png"><img src="assets/screenshots/cn-night-content-studio.png" alt="内容工作室稿件列表" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>稿件审校与章节预览</strong><br />
+      <a href="assets/screenshots/cn-night-article-detail.png"><img src="assets/screenshots/cn-night-article-detail.png" alt="稿件审校与章节预览" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 ### 6. 发布中心：批量存入平台草稿箱，人工确认后发布
 
 把写好的文章管起来，而不是散落在本地文件夹和浏览器标签页里。支持导入本地 Markdown 文件夹（自动读取子目录并匹配封面）、同步浏览器登录账号、查看待发布/已存草稿状态，并在分发前自动提示同品牌同平台近 90 天的**高相似内容查重风险**。配合同步派扩展，可将稿件安全存入平台草稿箱，不会跳过人工确认直接公开发布。
 
-<a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="发布中心：管理稿件队列与同步派草稿分发" width="100%" /></a>
+<a href="assets/screenshots/cn-night-publish.png"><img src="assets/screenshots/cn-night-publish.png" alt="发布中心：插件已连接，管理稿件队列与草稿分发" width="100%" /></a>
 
 ### 7. 任务中心：连接本地写作助手与每周排期
 
@@ -139,32 +192,43 @@ AI 时代的入口是一个个具体问题。在「客户问题」里集中管�
 
 接入 DeepSeek、豆包（火山方舟）、千问（阿里云百炼）、Kimi、智谱 GLM、腾讯混元、MiniMax、OpenAI、Gemini、Claude、Grok、Perplexity 或自定义 OpenAI 兼容 HTTPS 接口。添加时可直接发送测试请求验证连通性，密钥仅保存在你的本机配置文件中。
 
-<a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="工作区设置：添加模型 API 并测试连接" width="100%" /></a>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>模型配置与权限管理</strong><br />
+      <a href="assets/screenshots/cn-night-settings.png"><img src="assets/screenshots/cn-night-settings.png" alt="工作区设置：模型配置与权限管理" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>添加模型 API 与连接测试</strong><br />
+      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="添加模型 API 并测试连接" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary>查看更多主题（深色模式）与多语言界面</summary>
+<summary>查看更多浅色（日间）主题与多语言界面</summary>
 
 工作台支持 **浅色（日间）**、**深色（夜间）** 和跟随系统，支持 **简体中文、English、Русский 和 Español**。登录后可在侧栏底部的账号菜单中随时切换。
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>AI 监测（夜间）</strong><br />
-      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测（夜间）" width="100%" /></a>
+      <strong>效果总看板（浅色主题）</strong><br />
+      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="效果总看板（浅色主题）" width="100%" /></a>
     </td>
     <td width="50%" valign="top">
-      <strong>采集与回答（夜间）</strong><br />
-      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="采集与回答（夜间）" width="100%" /></a>
+      <strong>AI 监测与信源分析（English）</strong><br />
+      <a href="assets/screenshots/en-day-source-analysis.png"><img src="assets/screenshots/en-day-source-analysis.png" alt="AI citation sources (English)" width="100%" /></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>任务中心（夜间）</strong><br />
-      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="任务中心（夜间）" width="100%" /></a>
+      <strong>Источники ответов ИИ（Русский）</strong><br />
+      <a href="assets/screenshots/ru-day-source-analysis.png"><img src="assets/screenshots/ru-day-source-analysis.png" alt="Источники ответов ИИ (Русский)" width="100%" /></a>
     </td>
     <td width="50%" valign="top">
-      <strong>启动 AI 监测（英文界面）</strong><br />
-      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="启动 AI 监测（英文界面）" width="100%" /></a>
+      <strong>Fuentes de las respuestas de IA（Español）</strong><br />
+      <a href="assets/screenshots/es-day-source-analysis.png"><img src="assets/screenshots/es-day-source-analysis.png" alt="Fuentes de las respuestas de IA (Español)" width="100%" /></a>
     </td>
   </tr>
 </table>

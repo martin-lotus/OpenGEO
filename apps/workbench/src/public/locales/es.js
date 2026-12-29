@@ -203,7 +203,7 @@ const spanishMessages={
  "条": "respuestas",
  "近 7 天": "Últimos 7 días",
  "近 30 天": "Los últimos 30 días",
- "自定义": "Aduanas",
+ "自定义": "Personalizado",
  "自定义时间范围": "Gama de fecha personalizada",
  "时间范围": "Rango de fecha",
  "开始日期": "Fecha de inicio",

@@ -120,7 +120,7 @@ td:last-child > button[data-act] {
   font-weight: 500;
   text-decoration: none;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .actions.row-actions > :is(button, a):nth-child(2),
 .actions.row-actions > button.row-more { color: var(--muted); }
