@@ -29,110 +29,7 @@
 
 **OpenGEO 🐙** 是一款**开源、免费、本地运行**的生成式引擎优化（GEO）工作台。像八爪鱼一样伸出触角，帮你同时覆盖主流 AI 平台：不收软件订阅费，不卖黑盒套餐——用你现成的 AI 服务，透明地把真实品牌知识整理成 AI 愿意引用的好内容，并持续追踪效果。
 
-[工作台预览](#工作台预览) · [为什么做 OpenGEO](#为什么做-opengeo) · [安装与启动](#安装与启动) · [第一次使用工作台](#第一次使用工作台) · [把第一篇文章存入平台草稿箱](docs/mediasync.md) · [常见问题](#常见问题) · [加入贡献](#开发与贡献)
-
-## 工作台预览
-
-工作台支持 **浅色（日间）**、**深色（夜间）** 和跟随系统。登录后可在侧栏底部的账号菜单中打开 **外观** 切换。点击任意截图可查看大图。
-
-**品牌资料** 用于整理品牌事实、证据和知识库，**内容工作室** 则用这些资料和客户问题来撰写、优化和审核稿件。
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>效果总看板</strong><br />
-      <a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="效果总看板" width="100%" /></a><br />
-      查看品牌提及、推荐和引用的趋势
-    </td>
-    <td width="50%" valign="top">
-      <strong>客户问题</strong><br />
-      <a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="客户问题" width="100%" /></a><br />
-      整理和管理客户实际会问 AI 的问题
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>AI 监测（日间）</strong><br />
-      <a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测（日间）" width="100%" /></a><br />
-      查看各平台的品牌表现和引用来源
-    </td>
-    <td width="50%" valign="top">
-      <strong>AI 监测（夜间）</strong><br />
-      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测（夜间）" width="100%" /></a><br />
-      同一品牌表现页的深色主题
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>官网诊断</strong><br />
-      <a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="官网诊断" width="100%" /></a><br />
-      检查网页的 GEO 基础、抓取和索引信号
-    </td>
-    <td width="50%" valign="top">
-      <strong>发布中心</strong><br />
-      <a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="发布中心" width="100%" /></a><br />
-      管理稿件与发布进度，批量分发到平台草稿箱
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>任务中心</strong><br />
-      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="任务中心" width="100%" /></a><br />
-      连接本地写作助手，安排每周写稿并追踪任务队列
-    </td>
-    <td width="50%" valign="top">
-      <strong>工作区设置</strong><br />
-      <a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="工作区设置" width="100%" /></a><br />
-      添加模型 API、测试连接并管理工作区权限
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>采集与回答（日间）</strong><br />
-      <a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="采集与回答（日间）" width="100%" /></a><br />
-      查看每批监测的进度、结果与失败项
-    </td>
-    <td width="50%" valign="top">
-      <strong>竞品曝光对比</strong><br />
-      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="竞品曝光对比" width="100%" /></a><br />
-      比较自家品牌和竞品的提及与推荐情况
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary>展开监测设置、采集记录、竞品对比和写作任务截图</summary>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>启动 AI 监测（英文界面）</strong><br />
-      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="启动 AI 监测（英文界面）" width="100%" /></a><br />
-      选择采集方式、AI 平台和要监测的客户问题
-    </td>
-    <td width="50%" valign="top">
-      <strong>未获推荐的问题</strong><br />
-      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="未获推荐的问题" width="100%" /></a><br />
-      找出品牌尚未获得推荐的问题并核对样本
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>采集与回答（夜间）</strong><br />
-      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="采集与回答（夜间）" width="100%" /></a><br />
-      在深色主题下查看监测记录
-    </td>
-    <td width="50%" valign="top">
-      <strong>任务中心（日间）</strong><br />
-      <a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="任务中心（日间）" width="100%" /></a><br />
-      查看本地写作助手、每周写稿计划和任务队列
-    </td>
-  </tr>
-</table>
-
-</details>
-
-[全部截图](assets/screenshots)
+[为什么做 OpenGEO](#为什么做-opengeo) · [核心功能与界面](#核心功能与界面) · [安装与启动](#安装与启动) · [第一次使用工作台](#第一次使用工作台) · [把第一篇文章存入平台草稿箱](docs/mediasync.md) · [常见问题](#常见问题) · [加入贡献](#开发与贡献)
 
 ## 为什么做 OpenGEO
 
@@ -153,21 +50,128 @@
 
 整个工作台运行在你的电脑上，打开浏览器就能用。基于 Node.js、SQLite 和原生 Web 前端，支持简体中文、英语、俄语和西班牙语界面，无需搭建独立数据库或部署服务器。
 
-## 可以用它做什么
+## 核心功能与界面
 
-不用再在十几个标签页、表格和文档之间来回折腾。从「弄清客户在问什么」到「被 AI 真正引用」，整条链路都在一个工作台里跑通：
+不用再在十几个标签页、表格和文档之间来回折腾。从「**找清客户问题与高频信源**」到「**基于真实资料写稿分发**」，再到「**持续追踪 AI 提及与引用**」，整条链路都在一个工作台里跑通。点击任意截图可查看大图。
 
-| 功能 | 你能拿到什么结果 |
-| --- | --- |
-| 效果总看板 | 一眼看清品牌提及率、推荐率、引用情况和运营进度，不再盲目发稿 |
-| 客户问题 | 围绕真实需求沉淀问题库、拓展候选问题，把高价值问题先占下来 |
-| 官网诊断 | 检查公开网页的 GEO 基础、抓取与索引信号，对照建议逐项修复并复测 |
-| 内容工作室 | 基于客户问题和真实知识库写稿，打磨选题、标题和正文，拒绝空洞水文 |
-| AI 监测 | 按问题、平台和轮次采集 AI 真实回答，核对原文、信源引用与竞品表现 |
-| 发布中心 | 用同步派批量或定时存入平台草稿箱，管好发布任务、账号与公开链接 |
-| 任务中心 | 统一调度写作、采样与发布任务，连接本地写作助手并安排每周写稿计划 |
-| 品牌资料 | 维护品牌档案、事实与证据、品牌知识库和写作模板 |
-| 工作区设置 | 管理渠道与账号、模型 API 和成员权限 |
+| 环节 | 功能 | 你能拿到什么结果 |
+| --- | --- | --- |
+| 全局复盘 | [效果总看板](#1-效果总看板一眼看清进度与结果) | 集中查看提及率、推荐率、自有引用率、趋势和各平台表现 |
+| 侦察与洞察 | [AI 监测与信源分析](#2-ai-监测与信源分析查找胜于盲目投放) | **先找 AI 高频引用的域名与页面，再精准投放**，同时追踪竞品缺口与未推荐问题 |
+| 问题起点 | [客户问题](#3-客户问题从真实采购提问出发) | 沉淀真实问题库、拓展候选问题，把高价值问题先占下来 |
+| 地基体检 | [官网诊断](#4-官网诊断先修好自家网页地基) | 检查公开网页的 GEO 基础、抓取与索引信号，对照建议修复复测 |
+| 内容生产 | [品牌资料与内容工作室](#5-品牌资料与内容工作室用真实事实写稿拒绝水文) | 用事实、证据、知识库和已授权图片写稿与审稿，拒绝空洞水文 |
+| 渠道分发 | [发布中心](#6-发布中心批量存入平台草稿箱人工确认后发布) | 用同步派批量或定时存入平台草稿箱，管理发布进度、查重与公开链接 |
+| 自动协作 | [任务中心](#7-任务中心连接本地写作助手与每周排期) | 调度写作、采样与发布任务，接入本地写作助手并安排每周自动写稿 |
+| 透明配置 | [工作区设置](#8-工作区设置自备模型-api-与权限管理) | 管理模型 API、渠道账号和成员权限，密钥始终留在本机 |
+
+### 1. 效果总看板：一眼看清进度与结果
+
+不用再翻 Excel 汇总各个 AI 平台的表现。总看板把品牌提及率、自然推荐率、自有来源引用率、单日趋势、各平台对比和自动采样结果放在同一屏，**发没发对内容、有没有被 AI 记住，一目了然**。
+
+<a href="assets/screenshots/cn-day-dashboard.png"><img src="assets/screenshots/cn-day-dashboard.png" alt="效果总看板：查看品牌提及率、自然推荐率、趋势和各 AI 平台表现" width="100%" /></a>
+
+### 2. AI 监测与信源分析：查找胜于盲目投放
+
+> **做 GEO 最怕「埋头乱发」。** 与其把稿件撒向几十个不知道 AI 会不会看的平台，不如先查清楚：**AI 回答客户问题时，到底高频引用哪些信源？** 优先在这些高频信源地投放真实的产品与品牌信息，投入产出比远胜盲目铺量。
+
+在 **AI 监测 → 品牌表现** 中，除了各平台的提及率与推荐率，你可以直接进入 **AI 信源分析**：
+
+- 按 **域名** 或 **具体页面** 查看被引用频次和覆盖回答数，精准锁定 AI 真正信任的高权重渠道。
+- 按平台、问题版本、是否提及品牌、自有/外部信源筛选，快速区分「已经被我们占住的阵地」和「还没覆盖的高频信源地」。
+- 点击「查看样本」核对原始链接与完整 AI 回答，看清信源是怎么介绍行业和竞品的，再决定下一步往哪投、怎么写。
+
+<a href="assets/screenshots/cn-day-ai-monitor.png"><img src="assets/screenshots/cn-day-ai-monitor.png" alt="AI 监测与信源分析：查看各平台表现和高频引用域名与页面" width="100%" /></a>
+
+同一模块还提供 **竞品曝光对比** 和 **未获推荐的问题**，帮你把有限精力花在最容易翻盘的缺口上：
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>竞品曝光对比</strong><br />
+      <a href="assets/screenshots/cn-day-monitor-2.png"><img src="assets/screenshots/cn-day-monitor-2.png" alt="竞品曝光对比" width="100%" /></a><br />
+      在同一批自然回答里对比自家品牌与竞品的提及率、推荐率和推荐缺口，看清对手赢在哪里。
+    </td>
+    <td width="50%" valign="top">
+      <strong>未获推荐的问题</strong><br />
+      <a href="assets/screenshots/cn-day-question.png"><img src="assets/screenshots/cn-day-question.png" alt="未获推荐的问题" width="100%" /></a><br />
+      按问题版本、平台和采集来源筛出尚未推荐你的问题，直接核对样本并据此发起内容创作。
+    </td>
+  </tr>
+</table>
+
+在 **采集与回答** 标签页，你可以同时管理 **官方联网 API** 和 **真实网页端（Chrome）** 两种采集方式，随时检查浏览器连接、追踪每批任务进度、重试失败项，并对存疑结果做人工复核。
+
+<a href="assets/screenshots/cn-day-monitor.png"><img src="assets/screenshots/cn-day-monitor.png" alt="采集与回答：查看每批监测的进度、结果与失败项" width="100%" /></a>
+
+### 3. 客户问题：从真实采购提问出发
+
+AI 时代的入口是一个个具体问题。在「客户问题」里集中管理采购答疑、产品对比、场景方案等真实问题，支持搜索、分组、状态切换、导入导出，也可以基于已有问题一键发起创作或批量监测。
+
+<a href="assets/screenshots/cn-questions.png"><img src="assets/screenshots/cn-questions.png" alt="客户问题：管理真实采购问题，作为内容创作与 AI 监测的共同起点" width="100%" /></a>
+
+### 4. 官网诊断：先修好自家网页地基
+
+如果官网本身结构不清、抓不到正文或缺少索引信号，外面发再多内容也难形成闭环。输入任意公开网页 URL，即可检查 GEO 基础评分、网页结构与抓取信号，对照建议逐项修复并留存复测历史；也可以关闭 AI 建议，直接使用纯规则检测。
+
+<a href="assets/screenshots/cn-day-website-check.png"><img src="assets/screenshots/cn-day-website-check.png" alt="官网诊断：检查网页的 GEO 基础评分与诊断历史" width="100%" /></a>
+
+### 5. 品牌资料与内容工作室：用真实事实写稿，拒绝水文
+
+这两个模块是保证内容「经得起 AI 引用、也经得起客户查验」的核心：
+
+- **品牌资料**：维护品牌档案、真实事实与证据、FAQ、本地知识文件、写作模板以及**图片素材库**（支持上传 PNG/JPEG、填写匹配标签与授权来源），并支持在编辑写作模板时先用真实问题做试写对比。
+- **内容工作室**：基于客户问题和品牌知识库撰写、审校与管理版本；支持核对事实、**本地智能配图**（仅匹配同品牌已授权图片），并可导出嵌入图片的 Markdown，审核通过后再流转到发布中心。
+
+### 6. 发布中心：批量存入平台草稿箱，人工确认后发布
+
+把写好的文章管起来，而不是散落在本地文件夹和浏览器标签页里。支持导入本地 Markdown 文件夹（自动读取子目录并匹配封面）、同步浏览器登录账号、查看待发布/已存草稿状态，并在分发前自动提示同品牌同平台近 90 天的**高相似内容查重风险**。配合同步派扩展，可将稿件安全存入平台草稿箱，不会跳过人工确认直接公开发布。
+
+<a href="assets/screenshots/cn-day-publish.png"><img src="assets/screenshots/cn-day-publish.png" alt="发布中心：管理稿件队列与同步派草稿分发" width="100%" /></a>
+
+### 7. 任务中心：连接本地写作助手与每周排期
+
+把重复性执行交给本地队列。支持接入 WorkBuddy、TRAE、Kimi Code、Claude Code、Antigravity 和 OpenCode 等本地客户端，配置**每周自动写稿**排期，并在任务队列中通过 **智能调度** 控制总并发、单模型并发和每日额度，统一跟进写作、采样和发布任务。
+
+<a href="assets/screenshots/cn-day-task.png"><img src="assets/screenshots/cn-day-task.png" alt="任务中心：连接本地写作助手、管理每周排期和任务队列" width="100%" /></a>
+
+### 8. 工作区设置：自备模型 API 与权限管理
+
+接入 DeepSeek、豆包（火山方舟）、千问（阿里云百炼）、Kimi、智谱 GLM、腾讯混元、MiniMax、OpenAI、Gemini、Claude、Grok、Perplexity 或自定义 OpenAI 兼容 HTTPS 接口。添加时可直接发送测试请求验证连通性，密钥仅保存在你的本机配置文件中。
+
+<a href="assets/screenshots/cn-night-add-api.png"><img src="assets/screenshots/cn-night-add-api.png" alt="工作区设置：添加模型 API 并测试连接" width="100%" /></a>
+
+<details>
+<summary>查看更多主题（深色模式）与多语言界面</summary>
+
+工作台支持 **浅色（日间）**、**深色（夜间）** 和跟随系统，支持 **简体中文、English、Русский 和 Español**。登录后可在侧栏底部的账号菜单中随时切换。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>AI 监测（夜间）</strong><br />
+      <a href="assets/screenshots/cn-night-ai-monitor.png"><img src="assets/screenshots/cn-night-ai-monitor.png" alt="AI 监测（夜间）" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>采集与回答（夜间）</strong><br />
+      <a href="assets/screenshots/cn-night-monitor.png"><img src="assets/screenshots/cn-night-monitor.png" alt="采集与回答（夜间）" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>任务中心（夜间）</strong><br />
+      <a href="assets/screenshots/cn-night-tasks.png"><img src="assets/screenshots/cn-night-tasks.png" alt="任务中心（夜间）" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>启动 AI 监测（英文界面）</strong><br />
+      <a href="assets/screenshots/en-ai-monitor.png"><img src="assets/screenshots/en-ai-monitor.png" alt="启动 AI 监测（英文界面）" width="100%" /></a>
+    </td>
+  </tr>
+</table>
+
+[浏览全部截图](assets/screenshots)
+
+</details>
 
 ## 安装与启动
 
