@@ -33,7 +33,7 @@ test('registered links belong to one brand in metrics and Taipei trends, preserv
  for(const [id,valid,hits] of [[b.id,1,0],[a.id,1,1],[child.id,2,1]]){
   const f={brand_id:id};
   assert.equal(metrics(s,f).reduce((sum,g)=>sum+g.own_citation_n,0),hits);
-  assert.deepEqual(answersTrend(s,f).all_points,[['2026-12-05',{valid,own_citations:hits}]]);
+  assert.deepEqual(answersTrend(s,f).all_points,[['2026-12-05',{valid,own_citations:hits,recommendations:0}]]);
  }
  assert.equal(answersTrend(s).all_points[0][1].own_citations,2);
 });
@@ -137,4 +137,43 @@ test('discovery and competitor rank require a supporting quote from the answer',
  assert.deepEqual(peers.map(p=>p.name),['Beta','Delta','Gamma']);
  assert.equal(peers[0].rank,1);
  assert.equal(peers[2].rank,undefined);
+});
+
+test('all recommendations include information questions once and preserve historical kind after edits',t=>{
+ const {s,u,a,sample}=fixture(t);
+ const {q}=sample(a,[{url:'https://alpha.invalid/a'},{url:'https://alpha.invalid/b'}],{kind:'information',classification:'positive'});
+ saveQuestion(s,u,{id:q.id,brand_id:a.id,text:'Which tools should I choose?',kind:'natural',status:'active'});
+ sample(a,[],{question:q,classification:'none'});
+ sample(a,[],{question:q,classification:null});
+ const f={brand_id:a.id};
+ const groups=metrics(s,f);
+ assert.equal(groups.reduce((sum,g)=>sum+g.all_recommend_n,0),1);
+ assert.equal(groups.find(g=>g.question_kind==='information').all_recommend_rate,100);
+ assert.equal(groups.find(g=>g.pending).all_recommend_rate,null);
+ const trend=answersTrend(s,f);
+ assert.deepEqual(trend.all_points,[['2026-12-05',{valid:2,own_citations:1,recommendations:1}]]);
+ assert.deepEqual(trend.points,[['2026-12-05',{n:1,mentions:0,recommendations:0}]]);
+});
+
+test('overview platform series match the individual trends within the same brand and Taipei dates',t=>{
+ const {s,u,a,b,sample}=fixture(t);
+ const own=[{url:'https://alpha.invalid/a'},{url:'https://alpha.invalid/b'}];
+ const {q}=sample(a,own,{platform:'腾讯元宝',classification:'positive'});
+ sample(a,[],{question:q,platform:'元宝搜索 + 混元',classification:'none'});
+ const brandQuestion=saveQuestion(s,u,{brand_id:a.id,text:'How is Alpha?',kind:'brand',status:'active'});
+ sample(a,own,{question:brandQuestion,platform:'DeepSeek',classification:'positive'});
+ sample(a,[],{question:q,platform:'豆包',classification:null});
+ sample(a,[],{question:q,platform:'Gemini',date:'2026-12-04T15:59:59Z'});
+ sample(b,[],{platform:'Claude',classification:'positive'});
+ const scope={brand_id:a.id,start:'2026-12-04T16:00:00.000Z',end:'2026-12-05T15:59:59.999Z'};
+ const {platforms,...total}=answersTrend(s,{...scope,by_platform:'1'});
+ assert.deepEqual(total,answersTrend(s,scope));
+ assert.deepEqual(Object.keys(platforms).sort(),['DeepSeek','腾讯元宝']);
+ for(const [platform,series] of Object.entries(platforms)){
+  const {points,all_points}=answersTrend(s,{...scope,platform});
+  assert.deepEqual(series,{points,all_points});
+ }
+ assert.deepEqual(platforms['腾讯元宝'].points,[['2026-12-05',{n:2,mentions:1,recommendations:1}]]);
+ assert.deepEqual(platforms['腾讯元宝'].all_points,[['2026-12-05',{valid:2,own_citations:1,recommendations:1}]]);
+ assert.deepEqual(platforms.DeepSeek.points,[]);
 });

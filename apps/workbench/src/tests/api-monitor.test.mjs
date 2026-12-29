@@ -9,6 +9,7 @@ import {createEvidenceApp} from '../evidence/app.mjs';
 import {createModelSettings,providers} from '../model-settings.mjs';
 import {createWebMonitor} from '../web-monitor.mjs';
 import {executeApiSample} from '../api-monitor.mjs';
+import {createBatch,evaluate,submitSample} from '../monitor.mjs';
 import {platforms} from '../web-sampling/adapter.mjs';
 
 const base='http://127.0.0.1:8787',password='TEST-api-1234';
@@ -310,11 +311,44 @@ test('Yuanbao locks the search version in the run and keeps rejected results out
    [preset.base_url+'/chat/completions','Bearer TEST-hy-key',null]
   ]);
   const [answer]=(await f.call('/answers')).data;
-  assert.equal(answer.platform,'元宝搜索 + 混元');
+  assert.equal(answer.platform,'腾讯元宝');
+  assert.equal(answer.source_type,'api');
   assert.equal(answer.model,'通用版 · '+preset.model+' · 专家思考');
   assert.equal(answer.search_observed,'yes');
   assert.deepEqual(answer.citations.map(cite=>cite.original_url),['https://example.invalid/yuanbao']);
   assert.equal(JSON.parse(answer.evidence_note).search_request_id,'test-wsa-request');
+ }finally{await f.close();}
+});
+
+test('Yuanbao reports combine historical API and web answers under one platform while retaining their sources',async()=>{
+ const f=setup();
+ try{
+  const {brand,q}=await f.init();
+  const batch=createBatch(f.s,f.admin,{title:'TEST Yuanbao history',brand_id:brand.id,questions:[q.id],sources:[
+   {platform:'元宝搜索 + 混元',source_type:'api'},
+   {platform:'腾讯元宝',source_type:'client'}
+  ]});
+  for(const task of f.s.all('SELECT id FROM tasks WHERE business_ref=?',batch.id)){
+   const answer='TEST Brand 符合采购条件';
+   const {id}=submitSample(f.s,f.admin,task.id,{answer_text:answer,observed_at:C.now(),citations:[{url:'https://example.com/source'}]});
+   evaluate(f.s,f.admin,id,{classification:'positive',evidence:answer});
+  }
+
+  const capture=(await f.call('/answers/capture-summary')).data;
+  assert.deepEqual(capture.platforms.map(p=>[p.platform,p.answers]),[['腾讯元宝',2]]);
+  const metrics=(await f.call('/report')).data.metrics;
+  assert.deepEqual(metrics.map(m=>[m.platform,m.source_type,m.valid]).sort(),[
+   ['腾讯元宝','api',1],['腾讯元宝','client',1]
+  ]);
+  const page=(await f.call('/answers/page?search='+encodeURIComponent('腾讯元宝'))).data;
+  assert.equal(page.total,2);
+  assert.ok(page.items.every(a=>a.platform==='腾讯元宝'));
+  const filter=new URLSearchParams({platform:'腾讯元宝',source_type:'api',view:'summary'});
+  const [apiAnswer,...other]=(await f.call('/answers?'+filter)).data;
+  assert.equal(other.length,0);
+  assert.equal(apiAnswer.source_type,'api');
+  assert.equal((await f.call('/answers/'+apiAnswer.id)).data.platform,'腾讯元宝');
+  assert.equal(f.s.get('SELECT platform FROM answers WHERE id=?',apiAnswer.id).platform,'元宝搜索 + 混元');
  }finally{await f.close();}
 });
 

@@ -1,4 +1,4 @@
-function defaultPageSection(page){return page==='settings'?'resources':pageSections[page]?.[0]||'';}
+function defaultPageSection(page){return pageSections[page]?.[0]||'';}
 function applyPage(value,tab=''){
  const aliases={knowledge:'brand','settings/brand':'brand',sources:'monitor/answers','monitor/sources':'monitor/answers',channels:'settings/resources',tracking:'publishing/publications','publishing/inquiries':'overview'};
  const [next,wanted]=(aliases[value]||value||'overview').split('/');

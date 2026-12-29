@@ -10,7 +10,7 @@ import {questionPage} from '../questions.mjs';
 // Legacy candidates retain provenance but share the disabled operational view.
 test('binary question filter is paginated and combines legacy candidates with disabled records',()=>{
  const s=C.openStore();try{
-  const u=C.provisionUser(s,{username:'test-palette',password:'test-password-123'}),brand=C.saveBrand(s,u,{name:'TEST'});
+  const u=C.provisionUser(s,{username:'test-palette',password:'TEST-password-123'}),brand=C.saveBrand(s,u,{name:'TEST'});
   for(const status of ['active','candidate','disabled'])C.saveQuestion(s,u,{brand_id:brand.id,text:'TEST '+status,kind:'information',status});
   const params=new URLSearchParams({enabled:'0',page_size:'1'}),first=questionPage(s,params);assert.equal(first.total,2);assert.equal(first.items.length,1);assert.notEqual(first.items[0].status,'active');
   params.set('page','2');const second=questionPage(s,params);assert.notEqual(first.items[0].id,second.items[0].id);
@@ -106,7 +106,8 @@ test('platform marks use local assets and preserve the original name or text-onl
   const app=createApp(s);
   const assets=vm.runInContext(`platformMarks.flatMap(([file,aliases])=>aliases.map(label=>[file,label,platformLabel(label)]))`,context);
   for(const [file,label,html] of assets){
-   assert.ok(html.includes('<span>'+(label==='microsoft copilot'?'Copilot':label)+'</span>'));
+   const expected={'microsoft copilot':'Copilot','元宝搜索 + 混元':'腾讯元宝'}[label]??label;
+   assert.ok(html.includes('<span>'+expected+'</span>'));
    assert.ok(html.includes('src="/platform-icons/'+file+'"'));
    assert.match(html,/alt="" aria-hidden="true"/);
    const response=await app(new Request('http://127.0.0.1/platform-icons/'+file));

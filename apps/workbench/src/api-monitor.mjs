@@ -19,7 +19,6 @@ export const API_PLATFORMS={
 const MAX_RESPONSE_BYTES=2_000_000;
 export const YUANBAO_SEARCH_VERSIONS={flagship:'旗舰版',general:'通用版'};
 export const yuanbaoSearchVersion=value=>C.pick(value??'flagship',Object.keys(YUANBAO_SEARCH_VERSIONS),'元宝搜索版本');
-export const YUANBAO_API_SOURCE='元宝搜索 + 混元';
 export const yuanbaoApiModel=(model,version)=>`${YUANBAO_SEARCH_VERSIONS[version]} · ${model}`;
 
 function safePublicUrl(raw){

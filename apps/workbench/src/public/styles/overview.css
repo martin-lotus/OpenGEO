@@ -144,16 +144,19 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 0;
+  min-height: calc(var(--compact-field-height) + 17px);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
 }
 .overview-performance-head h2 { margin: 0; }
 .overview-performance-title { display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
 
 .overview-performance .effect-metrics {
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   margin: 0;
   padding: 0;
-  row-gap: 0;
+  gap: 0;
+  border-top: 0;
 }
 .overview-performance .trend-stat {
   display: block;
@@ -169,10 +172,12 @@
   color: var(--text);
   font: inherit;
 }
-.overview-performance .trend-stat:hover { background: var(--soft); }
-.overview-performance .trend-stat[aria-pressed="true"] {
-  background: var(--soft);
-  box-shadow: inset 0 -3px 0 var(--accent);
+.overview-performance .trend-stat[aria-pressed="true"]::after {
+  position: absolute;
+  inset: auto 8px 0;
+  height: 2px;
+  background: var(--accent);
+  content: '';
 }
 :lang(en) .overview-performance .trend-stat { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 :lang(en) .overview-performance .trend-stat small { min-height: 1.5em; }
@@ -180,7 +185,18 @@
 .overview-performance .trend-stat:focus-visible { outline-offset: -4px; z-index: 1; }
 .overview-performance .trend-stat strong { font-size: clamp(22px,2.1vw,28px); margin: 5px 0 4px; }
 .trend-stat-note { display: block; font-size: var(--text-xs); color: var(--muted); line-height: 1.45; }
-.chart-stage { padding: 14px 4px 12px; }
+.trend-platform-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 4px 0;
+  font-size: var(--text-sm);
+  scroll-margin-top: 78px;
+}
+#overview-trend-platform { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.trend-platform-scope [data-trend-platform-reset] { flex: none; }
+.chart-stage { padding: 4px 4px 12px; }
 .chart-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 10px; }
 .chart-readout { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; min-width: 0; font-variant-numeric: tabular-nums; }
 .chart-readout-label { width: 100%; color: var(--muted); font-size: var(--text-sm); }
@@ -225,19 +241,42 @@
 .trend-empty strong { font-size: var(--text-body); color: var(--text); }
 .trend-empty p { margin: 4px 0; font-size: var(--text-xs); }
 /* Compact platform comparisons use the same rate scale in both columns. */
-.overview-platforms .overview-performance-head { border-bottom: 1px solid var(--line); }
 .platform-order { font-size: var(--text-xs); color: var(--muted); }
 .platform-comparison-header,
 .platform-comparison-row { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(55px,.8fr) minmax(55px,.8fr); gap: 12px; align-items: center; }
-.platform-comparison-header { font-size: var(--text-xs); color: var(--muted); padding: 8px 4px; border-bottom: 1px solid var(--line); }
-.platform-comparison-row { padding: 4px; border-bottom: 1px solid var(--line); }
+.platform-comparison-header { font-size: var(--text-xs); color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); }
+.platform-comparison-header > :not(:first-child) { text-align: end; }
+.platform-comparison-row { position: relative; padding: 8px; border-bottom: 1px solid var(--line); }
 .platform-comparison-row:last-child { border-bottom: 0; }
+.platform-comparison-row:has(button[aria-pressed="true"]) { background: color-mix(in srgb, var(--selected) 38%, var(--surface)); }
 .platform-name { font-weight: 500; min-width: 0; }
+.platform-choice-label { display: flex; align-items: flex-start; gap: 6px; }
+.platform-choice-label > span { min-width: 0; overflow-wrap: anywhere; }
+.platform-choice-check { flex: none; width: 14px; height: 14px; margin-top: 4px; color: var(--accent); visibility: hidden; }
+.platform-name:has(button[aria-pressed="true"]) .platform-choice-check { visibility: visible; }
+.platform-name button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.platform-name button:active { box-shadow: none; }
+.platform-name button:focus-visible { outline-offset: -2px; }
 .platform-sample-count { display: block; font-size: var(--text-xs); line-height: 1.3; margin: 2px 0 0; color: var(--muted); font-weight: 400; overflow-wrap: anywhere; }
-.platform-comparison { min-width: 0; font-variant-numeric: tabular-nums; }
+.platform-comparison { min-width: 0; text-align: end; font-variant-numeric: tabular-nums; }
 .platform-comparison strong { font-size: var(--text-body); font-weight: 600; line-height: 1.3; }
-.platform-comparison .comparison-meter { margin: 4px 0 0; }
+.platform-comparison .comparison-meter { height: 4px; margin: 4px 0 0; }
+.platform-comparison .comparison-meter::-webkit-meter-bar { height: 4px; }
 .platform-comparison .comparison-meter.recommend { --meter-color: var(--chart-teal); }
+@media (hover: hover) {
+  .overview-performance .trend-stat:hover,
+  .platform-comparison-row:not(:has(button[aria-pressed="true"])):hover { background: var(--soft); }
+}
 @media (max-width: 1100px) {
   .overview-analysis-grid { grid-template-columns: minmax(0,1.5fr) minmax(255px,1fr); gap: 20px; }
   .overview-performance .trend-stat { padding: 10px; }
@@ -248,11 +287,11 @@
 }
 @media (max-width: 600px) {
   .overview-performance-head button { min-height: 44px; }
-  .overview-performance .effect-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 0; }
+  .platform-comparison-row, .trend-platform-scope button { min-height: 44px; }
+  .overview-performance .effect-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .overview-performance .trend-stat { padding: 10px 8px; min-height: 94px; }
   .overview-scope-actions { width: 100%; }
   .overview-period-picker { flex: 1; }
-  .chart-stage { padding-top: 16px; }
   .chart-layout { grid-template-rows: 190px auto; gap: 8px; }
   .chart-axis { padding: 3px 0; }
   .chart-foot { grid-template-columns: minmax(0,1fr); }

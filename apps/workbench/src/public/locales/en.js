@@ -1,5 +1,16 @@
 'use strict';
 const englishMessages={
+ "已启用问题": "Active questions",
+ "全部推荐率":"Overall rec. rate",
+ "监测问题类型（仅自然问题计入自然推荐率）":"Question type (only organic questions count toward organic recommendations)",
+ "自动识别品牌或自然问题":"Detect brand or organic question",
+ "自然问题":"Organic question",
+ "信息类问题":"Informational question",
+ "品牌问题":"Brand question",
+ "对比问题":"Comparison question",
+ "所有问题类型中正向推荐品牌的回答 / 全部已核验回答（含点名品牌的问题）":"Positive recommendations across all verified answers, including questions naming the brand",
+ "条形图仅统计已核验的自然问题回答。":"Bars include only verified organic answers.",
+ "趋势对应的回答 · 全部推荐率":"Trend answers · Overall rec. rate",
  "开始使用 GEO 工作台":"Get started with GEO",
  "填写官方网址":"Add website URL",
  "启用客户问题":"Activate a customer question",

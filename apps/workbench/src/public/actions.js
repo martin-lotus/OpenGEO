@@ -33,7 +33,7 @@ const handlers={
  'fact-edit':id=>{const f=by('facts',id)||{};saveForm(id?'创建事实新版本':'新增待核实事实',[brandField(f.brand_id),T('statement','事实正文',f.statement),F('source_url','公开来源','url',f.source_url),T('excerpt','证据摘录',f.excerpt),S('source_type','证据类型',[['unknown','未知'],['official','官方自述'],['independent','独立来源'],['internal','内部材料']],f.source_type||'unknown')],'/facts',id?{id}:{})},
  'fact-history':async id=>{const versions=await api('/facts/'+id+'/versions');view('事实版本历史',table(['版本','事实','来源','核验 / 公开'],versions.map(v=>['v'+v.version,text(v.statement),links(v.source_url),tag(v.verification)+' '+(v.public_allowed?'允许公开':'不可公开')])));},
  'fact-review':id=>{const f=by('facts',id);saveForm('核验事实 v'+f.current_version,[['','','display','<p>'+text(f.statement)+'</p><p>'+links(f.source_url)+'<br>'+text(f.excerpt)+'</p>'],S('verification','核验状态',choices('pending','verified','rejected','expired'),f.verification),K('public_allowed','确认事实允许公开',Boolean(f.public_allowed))],'/facts/'+id+'/review',{version:f.current_version})},
- 'question-edit':id=>{const q=by('questions',id)||{};saveForm(id?'创建问题新版本':'新增客户问题',[brandField(q.brand_id),T('text','实际问法',q.text),S('genre','分组',questionGenres(),q.genre),S('status','状态',choices('active','disabled'),questionState(q)),F('theme','主题','text',q.theme),F('audience','客群 / 岗位','text',q.audience),F('stage','采购阶段','text',q.stage),F('customer_level','客户层级','text',q.customer_level||''),F('scenario','机构 / 使用场景','text',q.scenario||''),F('locale','语种','text',q.locale||'unknown'),F('region','地区 / 市场','text',q.region||'unknown'),S('priority','优先级',choices('high','medium','low'),q.priority||'medium'),F('origin','来源说明','text',q.origin)],'/questions',id?{id,expected_version:q.current_version}:{})},
+ 'question-edit':id=>{const q=by('questions',id)||{};saveForm(id?'创建问题新版本':'新增客户问题',[brandField(q.brand_id),T('text','实际问法',q.text),S('kind','监测问题类型（仅自然问题计入自然推荐率）',id?Object.entries(questionKinds):[['','自动识别品牌或自然问题'],...Object.entries(questionKinds)],q.monitoring_kind||q.kind||''),S('genre','分组',questionGenres(),q.genre),S('status','状态',choices('active','disabled'),questionState(q)),F('theme','主题','text',q.theme),F('audience','客群 / 岗位','text',q.audience),F('stage','采购阶段','text',q.stage),F('customer_level','客户层级','text',q.customer_level||''),F('scenario','机构 / 使用场景','text',q.scenario||''),F('locale','语种','text',q.locale||'unknown'),F('region','地区 / 市场','text',q.region||'unknown'),S('priority','优先级',choices('high','medium','low'),q.priority||'medium'),F('origin','来源说明','text',q.origin)],'/questions',id?{id,expected_version:q.current_version}:{},v=>({...v,kind:v.kind||undefined}))},
  'question-history':id=>showQuestion(id),
  'question-toggle':id=>stateAction('/questions/'+id+'/status',{status:by('questions',id).status==='active'?'disabled':'active'})(),
  'intent-ai':()=>suggestSceneWords(),
@@ -63,12 +63,23 @@ const handlers={
  'sample-receipt':id=>{const t=by('tasks',id);saveForm('回传真实采样',[['','','display','<div class="note"><strong>'+text(t.input.question)+'</strong><br>'+text(platformDisplayName(t.input.platform))+' / '+text(t.input.source_type)+' / #'+t.input.round+'</div>'],T('answer_text','完整回答原文'),F('observed_at','实际观察时间（可空则当前）','datetime-local'),F('model','实际模型', 'text',monitorModelLabel(t.input.model)),S('search_requested','请求联网',[['unknown','未知'],['yes','是'],['no','否']],'unknown'),S('search_observed','观察到搜索',[['unknown','未知'],['yes','是'],['no','否']],'unknown'),F('evidence_url','回答链接/截图链接','url'),T('evidence_note','证据及实际会话说明'),L('urls','引用链接（一行一个）'),J('structured','可选结构化引用（url/title/excerpt/kind）',[])],'/tasks/'+id+'/sample',{},f=>({...f,observed_at:formatDate(f.observed_at),citations:[...f.urls.map(url=>({url})),...f.structured]}))},
  'trend-metric':id=>{
   trendMetric=Number(id);
-  const chart=$('#daily-trend');
-  const expanded=chart.querySelector('details')?.open;
-  chart.innerHTML=dailyTrend(trendPoints());
-  initTables(chart);
-  if(expanded&&chart.querySelector('details'))chart.querySelector('details').open=true;
+  updateDailyTrend();
   document.querySelectorAll('[data-act="trend-metric"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ },
+ 'trend-platform':id=>{
+  const reset=$('[data-trend-platform-reset]');
+  const resetting=reset.contains(document.activeElement);
+  trendPlatform=trendPlatform===id?'':id;
+  $('#overview-trend-platform').innerHTML=trendPlatformLabel();
+  reset.hidden=!trendPlatform;
+  document.querySelectorAll('.platform-name [data-act="trend-platform"]').forEach(button=>{
+   button.setAttribute('aria-pressed',String(button.dataset.id===trendPlatform));
+  });
+  updateDailyTrend();
+  if(resetting)$('#daily-trend').focus({preventScroll:true});
+  if(id&&window.matchMedia('(max-width: 900px)').matches&&!document.activeElement?.matches(':focus-visible')){
+   $('.trend-platform-scope').scrollIntoView({block:'start'});
+  }
  },
  'answer-detail':async (id,origin)=>{
   const a=await loadAnswer(id);
@@ -146,7 +157,7 @@ const handlers={
   $('#submit').textContent='应用时间范围';
  },
  'report-json':()=>download('GEO-report.json',data.report),
- 'report-csv':()=>{const keys=['question','question_version','platform','source_type','valid','natural_n','mention_rate','recommend_rate','rank_n','first_rate','own_citation_rate'];const quote=x=>{let v=String(x??'');if(/^[=+@\-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};download('GEO-metrics.csv','\uFEFF'+[keys.join(','),...data.report.metrics.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n'),'text/csv;charset=utf-8')},
+ 'report-csv':()=>{const keys=['question','question_version','platform','source_type','valid','all_recommend_n','all_recommend_rate','natural_n','mention_rate','recommend_rate','rank_n','first_rate','own_citation_rate'];const quote=x=>{let v=String(x??'');if(/^[=+@\-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};download('GEO-metrics.csv','\uFEFF'+[keys.join(','),...data.report.metrics.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n'),'text/csv;charset=utf-8')},
  'user-toggle':id=>{const u=by('users',id);return stateAction('/users/'+id+'/active',{active:!u.active})()},
  'user-new':()=>saveForm('新增内部成员',[F('username','用户名'),F('password','初始密码（至少12字符）','password'),S('role','角色',choices('operator','reviewer','admin'),'operator')],'/users')
 };

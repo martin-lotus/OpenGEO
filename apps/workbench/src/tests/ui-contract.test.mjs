@@ -17,8 +17,13 @@ test('V3 static entry and actual UI script render eight work areas and subordina
  assert.deepEqual(Array.from(element('#nav').innerHTML.matchAll(/data-page="([^"]+)"/g),m=>m[1]),['overview','brand','website','questions','monitor','content','publishing','tasks']);
  assert.match(element('#root').innerHTML,/开始使用 GEO 工作台/);
  assert.equal(vm.runInContext("applyPage('settings/brand');route",context),'brand');
- assert.equal(vm.runInContext("applyPage('settings');section",context),'resources');
- assert.match(vm.runInContext('pageTabs(workbenchTabs.settings)',context),/data-id="system" aria-pressed="false".*data-id="resources" aria-pressed="true"/);
+ await vm.runInContext("navigate('settings/resources')",context);
+ assert.match(element('#root').innerHTML,/data-id="system" aria-pressed="false".*data-id="resources" aria-pressed="true"/);
+ assert.match(element('#root').innerHTML,/账号资源/);
+ await vm.runInContext("navigate('settings')",context);
+ assert.equal(vm.runInContext('location.hash',context),'settings/system');
+ assert.match(element('#root').innerHTML,/data-id="system" aria-pressed="true".*data-id="resources" aria-pressed="false"/);
+ assert.match(element('#root').innerHTML,/模型配置/);
  assert.equal(vm.runInContext("data={brands:[{id:'a',website:'example.org'}],articles:[{brand_id:'a'}],report:{onboarding:{activeBrands:['a'],monitoredBrands:['a']}}};onboardingGuide()",context),'');
  assert.match(vm.runInContext("data.report.onboarding.monitoredBrands=['b'];onboardingGuide()",context),/data-id="monitor\/answers"/);
  for(const r of ['overview','brand','questions','website','content','content/topics','monitor','monitor/answers','monitor/results','publishing','publishing/publications','publishing/channels','publishing/inquiries','tasks','settings/brand','settings/resources','settings/system']){

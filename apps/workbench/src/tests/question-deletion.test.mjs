@@ -6,25 +6,48 @@ import {readFileSync} from 'node:fs';
 import * as C from '../core.mjs';
 import {createApp} from '../app.mjs';
 import {seedLegacy} from '../local-start/bootstrap.mjs';
-import {createBatch,previewBatch} from '../monitor.mjs';
+import {createBatch,previewBatch,submitSample,evaluate} from '../monitor.mjs';
 
 test('recoverable question deletion is authorized, atomic, excluded from new work, and preserves history',async()=>{
  const s=C.openStore();try{
-  const u=C.provisionUser(s,{username:'test-delete',password:'test-password-123'});seedLegacy(s,u);
+  const u=C.provisionUser(s,{username:'test-delete',password:'TEST-password-123'});seedLegacy(s,u);
   const app=createApp(s,{environment:'TEST'}),origin='http://127.0.0.1:8787';
-  async function login(username){const r=await app(new Request(origin+'/api/login',{method:'POST',headers:{origin},body:JSON.stringify({username,password:'test-password-123'})}));return r.headers.get('set-cookie').split(';')[0];}
+  async function login(username){const r=await app(new Request(origin+'/api/login',{method:'POST',headers:{origin},body:JSON.stringify({username,password:'TEST-password-123'})}));return r.headers.get('set-cookie').split(';')[0];}
   const cookie=await login(u.username);
   const request=(path,body,session=cookie)=>app(new Request(origin+'/api'+path,{method:body?'POST':'GET',headers:{origin,cookie:session},...(body?{body:JSON.stringify(body)}:{})}));
   const qs=C.currentQuestions(s),q=qs[0],other=qs[1],bulk=(action,ids,session)=>request('/questions/bulk',{action,question_ids:ids},session);
   C.questionStatus(s,u,q.id,'active');
   const config={brand_id:q.brand_id,title:'TEST history',questions:[q.id],sources:[{platform:'TEST'}]};
   const batch=createBatch(s,u,config),task=s.get('SELECT * FROM tasks WHERE business_ref=?',batch.id);
+  const answer=submitSample(s,u,task.id,{answer_text:'TEST answer',observed_at:C.now(),citations:[{url:'https://example.org/test'}]});
+  evaluate(s,u,answer.id,{classification:'positive',evidence:'TEST answer'});
+  const get=async path=>{const response=await request(path);assert.equal(response.status,200,path);return response.json();};
+  async function checkReports(n){
+   const report=await get('/report?brand_id='+q.brand_id);
+   assert.equal(report.counts.valid_answers,n);
+   assert.equal(report.metrics.length,n);
+   assert.equal(report.coverage.planned,n);
+   assert.equal(report.batches[0].valid,n);
+   const page=await get('/answers/page?search=TEST');
+   assert.deepEqual([page.total,page.brand_total,page.items.length],[n,n,n]);
+   assert.equal((await get('/answers?view=summary')).length,n);
+   assert.equal((await get('/answers/capture-summary')).platforms.length,n);
+   assert.equal((await get('/answers/source-analysis')).verified,n);
+   assert.equal(Boolean((await get('/answers/trend')).latest_observed_at),Boolean(n));
+   assert.equal((await get('/answers/'+answer.id)).answer_text,'TEST answer');
+  }
+  await checkReports(1);
+  assert.equal((await request('/questions/'+q.id+'/status',{status:'disabled'})).status,200);
+  await checkReports(0);
+  await bulk('active',[q.id]);
+  await checkReports(1);
   assert.equal((await bulk('delete',[q.id,'missing'])).status,404);
   assert.equal(s.get('SELECT COUNT(*) n FROM question_deletions').n,0);
-  C.provisionUser(s,{username:'test-reviewer',password:'test-password-123',role:'reviewer'},u);
+  C.provisionUser(s,{username:'test-reviewer',password:'TEST-password-123',role:'reviewer'},u);
   assert.equal((await bulk('delete',[q.id],await login('test-reviewer'))).status,403);
   assert.equal((await bulk('delete',[])).status,400);
   assert.equal((await bulk('delete',[q.id,q.id])).status,200);
+  await checkReports(0);
   assert.equal(C.currentQuestions(s).length,qs.length-1);
   assert.equal(s.get('SELECT status FROM questions WHERE id=?',q.id).status,'disabled');
   assert.equal((await (await request('/questions/page')).json()).total,qs.length-1);
@@ -38,9 +61,11 @@ test('recoverable question deletion is authorized, atomic, excluded from new wor
   assert.equal((await request('/questions',{...q,text:'TEST edited'})).status,409);
   assert.equal((await request('/creation',{question_id:q.id})).status,409);
   assert.equal((await bulk('restore',[q.id])).status,200);
+  await checkReports(0);
   assert.equal(C.currentQuestions(s).length,qs.length);
   assert.equal(s.get('SELECT status FROM questions WHERE id=?',q.id).status,'disabled');
   assert.equal((await bulk('active',[q.id,other.id])).status,200);
+  await checkReports(1);
   assert.equal(previewBatch(s,u,config).questions[0].id,q.id);
   assert.equal((await (await request('/questions/page?page=99')).json()).page,1);
   assert.deepEqual(s.all('PRAGMA foreign_key_check'),[]);

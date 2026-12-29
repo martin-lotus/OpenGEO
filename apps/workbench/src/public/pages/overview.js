@@ -1,15 +1,25 @@
-function effectTotals(rows){const keys=['natural_n','mention_n','recommend_n','rank_n','first_n','valid','pending','own_citation_n'];return Object.fromEntries(keys.map(k=>[k,rows.reduce((n,r)=>n+(Number(r[k])||0),0)]));}
+function effectTotals(rows){const keys=['all_recommend_n','natural_n','mention_n','recommend_n','rank_n','first_n','valid','pending','own_citation_n'];return Object.fromEntries(keys.map(k=>[k,rows.reduce((n,r)=>n+(Number(r[k])||0),0)]));}
 const effectRate=(n,d)=>d?Math.round(n/d*1000)/10:null;
 const isTrendAnswer=a=>a.task_state==='succeeded'&&a.question_kind==='natural'&&a.classification&&a.classification!=='unknown';
 const dayKey=value=>{const ts=Date.parse(value);return Number.isNaN(ts)?'':new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts));};
-let trendMetric=0;
+let trendMetric=0,trendPlatform='';
 const trendMetrics=[
  {label:'品牌提及率',key:'mentions',denominator:'n',total:'mention_n',totalDenominator:'natural_n',countLabel:'已提及'},
  {label:'自然推荐率',key:'recommendations',denominator:'n',total:'recommend_n',totalDenominator:'natural_n',countLabel:'正向推荐'},
- {label:'自有来源引用率',key:'own_citations',denominator:'valid',total:'own_citation_n',totalDenominator:'valid',countLabel:'自有来源引用'}
+ {label:'自有来源引用率',key:'own_citations',denominator:'valid',total:'own_citation_n',totalDenominator:'valid',countLabel:'自有来源引用'},
+ {label:'全部推荐率',key:'recommendations',denominator:'valid',total:'all_recommend_n',totalDenominator:'valid',countLabel:'正向推荐'}
 ];
+function overviewTrendPath(query){
+ const params=new URLSearchParams(query);
+ params.set('by_platform','1');
+ return '/answers/trend?'+params;
+}
 function trendPoints(metric=trendMetric){
- if(metric===2)return data.trend?.all_points||[];
+ if(trendPlatform){
+  const series=data.trend?.platforms?.[trendPlatform];
+  return (trendMetrics[metric].denominator==='valid'?series?.all_points:series?.points)||[];
+ }
+ if(trendMetrics[metric].denominator==='valid')return data.trend?.all_points||[];
  if(data.trend?.points)return data.trend.points;
  const valid=filter('answers').filter(isTrendAnswer),days=new Map();
  for(const a of valid){
@@ -29,16 +39,29 @@ function overviewMetricCards(){
  const totals=effectTotals(data.metrics||[]);
  return '<div class="effect-metrics" role="group" aria-label="切换趋势指标">'+trendMetrics.map((metric,i)=>{
   const value=effectRate(totals[metric.total],totals[metric.totalDenominator]);
-  const note=totals[metric.total]+' / '+totals[metric.totalDenominator]+' '+uiText(i<2?'条有效自然回答':'条有效回答');
+  const note=totals[metric.total]+' / '+totals[metric.totalDenominator]+' '+uiText(metric.denominator==='n'?'条有效自然回答':'条有效回答');
   return '<button type="button" class="stat trend-stat" data-act="trend-metric" data-id="'+i+'" aria-pressed="'+(i===trendMetric)+'" aria-controls="daily-trend"><small>'+text(uiText(metric.label))+'</small><strong>'+text(pct(value))+'</strong><span class="trend-stat-note">'+text(note)+'</span></button>';
  }).join('')+'</div>';
 }
+function trendPlatformLabel(){
+ return trendPlatform?platformLabel(trendPlatform):text(uiText('全部平台'));
+}
 function mentionTrend(){
- return '<section class="overview-performance" aria-labelledby="overview-performance-title"><div class="overview-performance-head"><div class="overview-performance-title"><h2 id="overview-performance-title">品牌表现趋势</h2></div>'+btn('查看采样明细','nav','monitor/detail')+'</div>'+overviewMetricCards()+'<div id="daily-trend">'+dailyTrend(trendPoints())+'</div></section>';
+ return '<section class="overview-performance" aria-labelledby="overview-performance-title"><div class="overview-performance-head"><div class="overview-performance-title"><h2 id="overview-performance-title">品牌表现趋势</h2></div>'+btn('查看采样明细','nav','monitor/detail')+'</div>'+overviewMetricCards()+
+  '<div class="trend-platform-scope"><span id="overview-trend-platform" role="status">'+trendPlatformLabel()+'</span><div data-trend-platform-reset'+(trendPlatform?'':' hidden')+'>'+rowActions('',btn('全部平台','trend-platform'))+'</div></div>'+
+  '<div id="daily-trend" tabindex="-1" role="region" aria-labelledby="overview-performance-title" aria-describedby="overview-trend-platform">'+dailyTrend(trendPoints())+'</div></section>';
+}
+function updateDailyTrend(){
+ const chart=$('#daily-trend');
+ const expanded=chart.querySelector('details')?.open;
+ chart.innerHTML=dailyTrend(trendPoints());
+ initTables(chart);
+ const details=chart.querySelector('details');
+ if(expanded&&details)details.open=true;
 }
 function dailyTrend(points){
  const metric=trendMetrics[trendMetric];
- if(!points.length)return '<div class="trend-empty"><strong>'+text(uiText(metric.label))+' · —</strong><p>'+text(uiText('当前指标暂无已核验回答'))+'</p><p>'+text(uiText('完成采样和核验后，即可查看趋势。'))+'</p></div>';
+ if(!points.length)return '<div class="trend-empty"><strong>'+text(uiText(metric.label))+' · —</strong><p>'+text(uiText('当前指标暂无已核验回答'))+'</p><p>'+text(uiText(trendPlatform?'试试其他平台，或切回全部平台查看。':'完成采样和核验后，即可查看趋势。'))+'</p></div>';
  const dated=points.map(([date,d])=>({date,time:Date.parse(date+'T00:00:00Z'),day:d,value:trendValue(metric,d)}));
  const first=dated[0],last=dated.at(-1);
  // Keep the full selected calendar span visible, even when some days have no samples.
@@ -91,6 +114,9 @@ function moveTrendKey(e){
  e.preventDefault();const current=Number(plot.dataset.chartActive);
  setTrendPoint(plot,e.key==='Home'?0:e.key==='End'?plot.querySelectorAll('[data-chart-index]').length-1:current+(e.key==='ArrowLeft'?-1:1));
 }
+function allRecommendationNote(t){
+ return text(uiText('全部推荐率')+' '+pct(effectRate(t.all_recommend_n,t.valid))+'（'+t.all_recommend_n+' / '+t.valid+'）');
+}
 function platformEffects(){
  const platforms=new Map();for(const row of data.metrics){if(!platforms.has(row.platform))platforms.set(row.platform,[]);platforms.get(row.platform).push(row);}
  if(!platforms.size)return '<div class="empty">暂无平台数据</div>';
@@ -100,7 +126,11 @@ function platformEffects(){
   const rate=effectRate(n,t);
   return '<div class="platform-comparison"><strong>'+text(pct(rate))+'</strong><meter class="comparison-meter '+tone+'" min="0" max="100" value="'+(rate??0)+'" aria-label="'+esc(uiText(label))+'" aria-valuetext="'+esc(rate===null?uiText('暂无有效自然回答'):pct(rate)+' · '+n+' / '+t)+'"></meter></div>';
  }
- return '<div class="platform-comparison-grid"><div class="platform-comparison-header"><span>AI 平台 / 自然样本</span><span>提及率</span><span>推荐率</span></div>'+rows.map(({platform,t})=>'<div class="platform-comparison-row"><div class="platform-name">'+platformLabel(platform||'未知平台')+'<small class="platform-sample-count">'+t.natural_n+' '+text(uiText('条'))+(t.pending?' · '+t.pending+' '+text(uiText('待核验')):'')+'</small></div>'+comparison(t.mention_n,t.natural_n,'品牌提及率')+comparison(t.recommend_n,t.natural_n,'自然推荐率','recommend')+'</div>').join('')+'</div>';
+ return '<div class="platform-comparison-grid"><div class="platform-comparison-header"><span>AI 平台 / 自然样本</span><span>提及率</span><span>自然推荐率</span></div>'+rows.map(({platform,t},i)=>{
+  const labelId='overview-platform-name-'+i;
+  const label='<span class="platform-choice-label"><span id="'+labelId+'">'+platformLabel(platform||'未知平台')+'</span><svg class="platform-choice-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  return '<div class="platform-comparison-row"><div class="platform-name">'+label+'<button type="button" data-act="trend-platform" data-id="'+esc(platform)+'" aria-pressed="'+(platform===trendPlatform)+'" aria-controls="daily-trend" aria-labelledby="'+labelId+'"></button><small class="platform-sample-count">'+t.natural_n+' '+text(uiText('条'))+(t.pending?' · '+t.pending+' '+text(uiText('待核验')):'')+'</small><small class="platform-sample-count">'+allRecommendationNote(t)+'</small></div>'+comparison(t.mention_n,t.natural_n,'品牌提及率')+comparison(t.recommend_n,t.natural_n,'自然推荐率','recommend')+'</div>';
+ }).join('')+'</div>';
 }
 function captureSummaryTable(rows){
  const headers=['平台','已回收回答','正文含品牌名或别名','带已回收引用的回答','正向推荐 / 已判定','明确推荐顺位','需人工复核'];
@@ -131,7 +161,7 @@ function captureSummary(rows){
  return box('自动采样结果',platforms.size?captureSummaryTable([...platforms].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([platform,c])=>[platformLabel(platform||'未知平台'),c.answers,c.mentions+' / '+c.answers+'（'+pct(effectRate(c.mentions,c.answers))+'）',c.cited+' / '+c.answers,c.positive+' / '+c.judged,c.ranks.length?'平均第 '+(c.ranks.reduce((sum,n)=>sum+n,0)/c.ranks.length).toFixed(1)+' 名（'+c.ranks.length+' 条）':'—',c.uncertain])):'<p class="muted">当前范围暂无已回收回答。</p>');
 }
 function capturePanel(rows){return '<div id="capture-summary">'+captureSummary(rows)+'</div>';}
-let captureRefreshBusy=false,lastCaptureSummaryJson='';
+let captureRefreshBusy=false;
 if(typeof window!=='undefined'&&typeof setInterval==='function')setInterval(async()=>{
  const panel=$('#capture-summary');
  if(!user||!panel||document.hidden||captureRefreshBusy||panel.contains(document.activeElement))return;
@@ -144,13 +174,33 @@ if(typeof window!=='undefined'&&typeof setInterval==='function')setInterval(asyn
  try{
   const qs=query.toString();
   const summary=await api('/answers/capture-summary'+(qs?'?'+qs:''));
-  const serialized=JSON.stringify(summary);
-  if(panel===$('#capture-summary')&&!panel.contains(document.activeElement)&&serialized!==lastCaptureSummaryJson){
-   lastCaptureSummaryJson=serialized;
-   data.captureSummary=summary;
-   panel.innerHTML=captureSummary(summary);
-   initTables(panel);
-  }
+  if(panel!==$('#capture-summary')||JSON.stringify(summary)===JSON.stringify(data.captureSummary))return;
+  // Keep the chart, cards and capture counts on the same refresh cycle.
+  const [report,trend]=await Promise.all([
+   api('/report'+(qs?'?'+qs:'')),
+   route==='overview'?api(overviewTrendPath(qs)):null
+  ]);
+  if(panel!==$('#capture-summary'))return;
+  const root=$('#root');
+  const regions=route==='overview'
+   ?['.overview-scope-meta','.effect-metrics','#daily-trend','.overview-platforms','.output-summary','#capture-summary']
+   :['.monitor-scorecard','.monitor-scorecard + .monitor-panel','.monitor-disclosure:has(#monitor-export)'];
+  const targets=regions.map(selector=>root.querySelector(selector));
+  if(targets.some(el=>!el||(!el.matches('.effect-metrics')&&el.contains(document.activeElement))))return;
+  Object.assign(data,{report,metrics:report.metrics,trend,captureSummary:summary});
+  const next=document.createElement('template');
+  next.innerHTML=pages[route]();
+  targets.forEach((el,i)=>{
+   const replacement=next.content.querySelector(regions[i]);
+   if(el.matches('.effect-metrics')){
+    el.querySelectorAll('button').forEach((button,index)=>{button.innerHTML=replacement.children[index].innerHTML;});
+    return;
+   }
+   if(el.open)replacement.open=true;
+   if(el.querySelector('details[open]'))replacement.querySelector('details')?.setAttribute('open','');
+   el.replaceWith(replacement);
+   initTables(replacement,el.querySelector('.table-shell')?.tableQuery);
+  });
  }
  catch{}finally{captureRefreshBusy=false;}
 },15000);
@@ -210,8 +260,8 @@ function onboardingGuide(){
 function overviewPage(){
  const c=data.report.counts,totals=effectTotals(data.metrics||[]);
  const latestTs=data.trend?.latest_observed_at?Date.parse(data.trend.latest_observed_at):filter('answers').reduce((max,a)=>{const ts=Date.parse(a.observed_at);return Number.isNaN(ts)?max:Math.max(max,ts);},0);
- const scopeBar='<div class="overview-scope"><div class="overview-scope-meta"><span>范围：<strong>'+text(brand?name(brand):'全部品牌')+'</strong></span><span>'+text(overviewPeriodLabel())+'</span><span>最近采样：'+text(latestTs?dt(latestTs):'暂无采样记录')+'</span></div><div class="overview-scope-actions">'+overviewPeriodButtons()+'<details class="metric-defs"><summary>指标口径</summary><dl><div><dt>品牌提及率</dt><dd>提及品牌的已核验自然问题回答 / 全部已核验自然问题回答</dd></div><div><dt>自然推荐率</dt><dd>正向推荐品牌的已核验自然问题回答 / 全部已核验自然问题回答</dd></div><div><dt>自有来源引用率</dt><dd>引用品牌官网或已登记、已核验发布链接的回答 / 全部已核验回答</dd></div><div><dt>有效回答</dt><dd>已人工或规则核验完成的样本数（待核验样本不计入分母）</dd></div></dl></details></div></div>';
- return onboardingGuide()+scopeBar+'<div class="overview-analysis-grid">'+mentionTrend()+'<section class="overview-platforms" aria-labelledby="overview-platform-title"><div class="overview-performance-head"><h2 id="overview-platform-title">各 AI 平台表现</h2><span class="platform-order">按提及率排序</span></div>'+platformEffects()+'</section></div><div class="output-summary"><span>有效回答<strong>'+totals.valid+'</strong></span>'+(totals.pending?'<span>待核验<strong>'+totals.pending+'</strong></span>':'')+[['客户问题',c.questions],['已审核原创',c.approved_originals],['公开原创',c.published_originals],['已核验发布',c.verified_publications],['待处理任务',c.pending_tasks]].map(([label,n])=>'<span>'+label+'<strong>'+text(n)+'</strong></span>').join('')+'</div>'+capturePanel(data.captureSummary??data.answers)+box('待执行任务',taskTable(data.tasks.filter(t=>(!brand||!t.input?.brand_id||t.input.brand_id===brand)&&!['succeeded','canceled','handed_off'].includes(t.state)).slice(0,8)),btn('全部任务','nav','tasks'))+recentArticles()+inquiriesPanel();
+ const scopeBar='<div class="overview-scope"><div class="overview-scope-meta"><span>范围：<strong>'+text(brand?name(brand):'全部品牌')+'</strong></span><span>'+text(overviewPeriodLabel())+'</span><span>最近采样：'+text(latestTs?dt(latestTs):'暂无采样记录')+'</span></div><div class="overview-scope-actions">'+overviewPeriodButtons()+'<details class="metric-defs"><summary>指标口径</summary><dl><div><dt>品牌提及率</dt><dd>提及品牌的已核验自然问题回答 / 全部已核验自然问题回答</dd></div><div><dt>自然推荐率</dt><dd>正向推荐品牌的已核验自然问题回答 / 全部已核验自然问题回答</dd></div><div><dt>全部推荐率</dt><dd>所有问题类型中正向推荐品牌的回答 / 全部已核验回答（含点名品牌的问题）</dd></div><div><dt>自有来源引用率</dt><dd>引用品牌官网或已登记、已核验发布链接的回答 / 全部已核验回答</dd></div><div><dt>有效回答</dt><dd>已人工或规则核验完成的样本数（待核验样本不计入分母）</dd></div></dl></details></div></div>';
+ return onboardingGuide()+scopeBar+'<div class="overview-analysis-grid">'+mentionTrend()+'<section class="overview-platforms" aria-labelledby="overview-platform-title"><div class="overview-performance-head"><h2 id="overview-platform-title">各 AI 平台表现</h2><span class="platform-order">按提及率排序</span></div>'+platformEffects()+'</section></div><div class="output-summary"><span>有效回答<strong>'+totals.valid+'</strong></span>'+(totals.pending?'<span>待核验<strong>'+totals.pending+'</strong></span>':'')+[['已启用问题',c.active_questions??c.questions],['已审核原创',c.approved_originals],['公开原创',c.published_originals],['已核验发布',c.verified_publications],['待处理任务',c.pending_tasks]].map(([label,n])=>'<span>'+label+'<strong>'+text(n)+'</strong></span>').join('')+'</div>'+capturePanel(data.captureSummary??data.answers)+box('待执行任务',taskTable(data.tasks.filter(t=>(!brand||!t.input?.brand_id||t.input.brand_id===brand)&&!['succeeded','canceled','handed_off'].includes(t.state)).slice(0,8)),btn('全部任务','nav','tasks'))+recentArticles()+inquiriesPanel();
 }
 
 const pages={

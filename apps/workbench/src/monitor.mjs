@@ -2,6 +2,8 @@ import * as C from './core.mjs';
 const {need,txt,pick,now,id,enc,dec,row,edit,review,iso,url}=C;
 const maxSources=10;
 const tri=v=>pick(v??'unknown',['yes','no','unknown'],'搜索状态');
+const yuanbaoPlatform='腾讯元宝',legacyYuanbaoPlatform='元宝搜索 + 混元';
+const reportPlatform=value=>value===legacyYuanbaoPlatform?yuanbaoPlatform:value;
 export function previewBatch(s,u,b){
  edit(u);const brand=row(s,'brands',b.brand_id);need(Array.isArray(b.questions)&&b.questions.length&&b.questions.length<=50,'请选择 1–50 个问题');need(Array.isArray(b.sources)&&b.sources.length&&b.sources.length<=maxSources,'请选择 1–'+maxSources+' 个采集来源');const rounds=Number(b.rounds??1);need(Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=5,'轮次 1–5');need(b.questions.length*b.sources.length*rounds<=200,'单次最多 200 单元');
  need(b.questions.every(k=>typeof k==='string'&&k.length<=160),'问题 ID 无效');
@@ -18,7 +20,11 @@ export function createBatch(s,u,b){
   for(const q of qs)for(let i=0;i<sources.length;i++)for(let round=1;round<=rounds;round++){C.createTask(s,u,{kind:'sample',title:q.text+' · '+sources[i].platform+' #'+round,business_ref:key,due_at:due,mode:b.mode??'manual',idem_key:key+':'+q.id+':'+i+':'+round,input:{batch_id:key,question_id:q.id,question_version:q.version,question:q.text,kind:q.kind,brand_id:brand.id,...sources[i],round}});total++}
   s.audit(u,'create','batch',key,{total});});return {id:key,total};
 }
-export function batchList(s){C.releaseDue(s);return s.all("SELECT b.*,COUNT(t.id) AS planned,SUM(CASE WHEN t.state='succeeded' THEN 1 ELSE 0 END) AS valid,SUM(CASE WHEN t.state='review_required' THEN 1 ELSE 0 END) AS pending,SUM(CASE WHEN t.state='failed' THEN 1 ELSE 0 END) AS failed FROM batches b LEFT JOIN tasks t ON t.business_ref=b.id AND t.kind IN ('sample','retest') GROUP BY b.id ORDER BY b.created_at DESC");}
+// Scope live reporting by question ID, keeping every sampled version and its original evidence.
+const activeQuestionIds="SELECT id FROM questions WHERE status='active' AND NOT EXISTS (SELECT 1 FROM question_deletions d WHERE d.question_id=questions.id)";
+const activeAnswer=`a.question_id IN (${activeQuestionIds})`;
+const activeSampleTask=`json_extract(t.input_json,'$.question_id') IN (${activeQuestionIds})`;
+export function batchList(s){C.releaseDue(s);return s.all(`SELECT b.*,COUNT(t.id) AS planned,SUM(CASE WHEN t.state='succeeded' THEN 1 ELSE 0 END) AS valid,SUM(CASE WHEN t.state='review_required' THEN 1 ELSE 0 END) AS pending,SUM(CASE WHEN t.state='failed' THEN 1 ELSE 0 END) AS failed FROM batches b LEFT JOIN tasks t ON t.business_ref=b.id AND t.kind IN ('sample','retest') AND ${activeSampleTask} GROUP BY b.id ORDER BY b.created_at DESC`);}
 export function canonicalUrl(raw){
  const href=url(raw);
  if(!href)return '';
@@ -64,13 +70,15 @@ const answerBaseJoin=` FROM answers a JOIN question_versions v ON a.question_id=
 function mapAnswerSummary(x){
  const ti=dec(x.task_input_json);
  const {task_input_json,...rest}=x;
- return {...rest,session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(x.competitors||'[]')};
+ return {...rest,platform:reportPlatform(x.platform),session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(x.competitors||'[]')};
 }
 function answerFilterSql(filter={}){
- const clauses=[],args=[];
+ const clauses=[activeAnswer],args=[];
  if(filter.brand_id){clauses.push('a.brand_id=?');args.push(filter.brand_id);}
  if(filter.batch_id){clauses.push('a.batch_id=?');args.push(filter.batch_id);}
- if(filter.platform){clauses.push('a.platform=?');args.push(filter.platform);}
+ if(reportPlatform(filter.platform)===yuanbaoPlatform){
+  clauses.push('a.platform IN (?,?)');args.push(yuanbaoPlatform,legacyYuanbaoPlatform);
+ }else if(filter.platform){clauses.push('a.platform=?');args.push(filter.platform);}
  if(filter.source_type){clauses.push('a.source_type=?');args.push(filter.source_type);}
  if(filter.question_id){clauses.push('a.question_id=?');args.push(filter.question_id);}
  if(filter.question_version!==undefined&&filter.question_version!==''){const qv=Number(filter.question_version);need(Number.isSafeInteger(qv)&&qv>0,'问题版本无效');clauses.push('a.question_version=?');args.push(qv);}
@@ -83,7 +91,7 @@ export function answerById(s,key){
  need(r,'回答不存在',404);
  const ti=dec(r.task_input_json);
  const citations=s.all('SELECT * FROM citations WHERE answer_id=?',r.id);
- return {...r,session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(r.competitors||'[]'),citations};
+ return {...r,platform:reportPlatform(r.platform),session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(r.competitors||'[]'),citations};
 }
 export function answersSummary(s,filter={}){
  const {clauses,args}=answerFilterSql(filter);
@@ -100,7 +108,7 @@ export function answersPage(s,filter={}){
  const size=Number(filter.page_size||20);
  need(Number.isSafeInteger(page)&&page>0&&Number.isSafeInteger(size)&&size>=1&&size<=100,'分页无效');
  const brandId=filter.brand_id||'';
- const baseClauses=[],baseArgs=[];
+ const baseClauses=[activeAnswer],baseArgs=[];
  if(brandId){baseClauses.push('a.brand_id=?');baseArgs.push(brandId);}
  const baseWhere=baseClauses.length?' WHERE '+baseClauses.join(' AND '):'';
  const countsRow=s.get(`SELECT COUNT(*) AS brand_total, COALESCE(SUM(t.state='review_required'),0) AS pending FROM answers a JOIN tasks t ON t.id=a.task_id`+baseWhere,...baseArgs);
@@ -109,8 +117,10 @@ export function answersPage(s,filter={}){
  if(search){
   const columns=['v.text','a.platform','b.name'];
   if(filter.include_body==='1')columns.push('a.answer_text');
-  clauses.push('('+columns.map(col=>'instr(lower('+col+'),lower(?))>0').join(' OR ')+')');
+  const matches=columns.map(col=>'instr(lower('+col+'),lower(?))>0');
   args.push(...columns.map(()=>search));
+  if(yuanbaoPlatform.includes(search)){matches.push('a.platform=?');args.push(legacyYuanbaoPlatform);}
+  clauses.push('('+matches.join(' OR ')+')');
  }
  if(filter.review_only==='1'||filter.review_only==='true')clauses.push("t.state='review_required'");
  const where=clauses.length?' WHERE '+clauses.join(' AND '):'';
@@ -122,7 +132,7 @@ export function answersPage(s,filter={}){
 export function captureSummaryData(s,filter={}){
  const norm=value=>String(value??'').normalize('NFKC').toLowerCase().trim();
  const names=new Map(s.all('SELECT id,name,aliases FROM brands').map(b=>[b.id,[b.name,...dec(b.aliases||'[]')].map(norm).filter(Boolean)]));
- const clauses=[],args=[];
+ const clauses=[activeAnswer],args=[];
  if(filter.brand_id){clauses.push('a.brand_id=?');args.push(filter.brand_id);}
  if(filter.start){clauses.push('a.observed_at>=?');args.push(filter.start);}
  if(filter.end){clauses.push('a.observed_at<=?');args.push(filter.end);}
@@ -130,8 +140,9 @@ export function captureSummaryData(s,filter={}){
  const platforms=new Map();
  const stmt=s.db.prepare(`SELECT a.brand_id,a.platform,a.answer_text,t.state AS task_state,e.classification,e.rank_applicable,e.rank,EXISTS(SELECT 1 FROM citations c WHERE c.answer_id=a.id) AS has_citations FROM answers a JOIN tasks t ON t.id=a.task_id LEFT JOIN evaluations e ON e.answer_id=a.id AND e.version=(SELECT MAX(version) FROM evaluations WHERE answer_id=a.id)${where}`);
  for(const row of stmt.iterate(...args)){
-  let counts=platforms.get(row.platform);
-  if(!counts){counts={platform:row.platform,answers:0,mentions:0,cited:0,positive:0,judged:0,rank_sum:0,rank_count:0,uncertain:0};platforms.set(row.platform,counts);}
+  const platform=reportPlatform(row.platform);
+  let counts=platforms.get(platform);
+  if(!counts){counts={platform,answers:0,mentions:0,cited:0,positive:0,judged:0,rank_sum:0,rank_count:0,uncertain:0};platforms.set(platform,counts);}
   counts.answers++;
   if(row.task_state==='succeeded'){counts.judged++;if(row.classification==='positive')counts.positive++;if(row.rank_applicable&&row.rank){counts.rank_sum+=row.rank;counts.rank_count++;}}
   if(row.task_state==='review_required'&&row.classification==='unknown')counts.uncertain++;
@@ -189,6 +200,7 @@ export function sourceAnalysis(s,filter={}){
    v.kind AS question_kind,e.classification,e.competitors`+from+' ORDER BY a.observed_at DESC,a.id DESC LIMIT ? OFFSET ?',...args,target,size,(page-1)*size);
   const byId=new Map();
   for(const item of items){
+   item.platform=reportPlatform(item.platform);
    item.competitors=dec(item.competitors);
    item.citations=[];
    byId.set(item.id,item);
@@ -259,26 +271,47 @@ export function answersTrend(s,filter={}){
  const {clauses,args}=answerFilterSql(filter);
  const where=clauses.length?' WHERE '+clauses.join(' AND '):'';
  const latestRow=s.get('SELECT MAX(a.observed_at) AS latest FROM answers a'+where,...args);
- const days=new Map(),allDays=new Map(),isOwnCitation=citationOwnership(s);
- const rows=s.db.prepare(`SELECT a.id,a.brand_id,a.observed_at,v.kind,e.classification,c.domain,c.canonical_url,c.original_url FROM answers a JOIN question_versions v ON a.question_id=v.question_id AND a.question_version=v.version JOIN tasks t ON t.id=a.task_id JOIN evaluations e ON e.answer_id=a.id AND e.version=(SELECT MAX(version) FROM evaluations WHERE answer_id=a.id) LEFT JOIN citations c ON c.answer_id=a.id WHERE t.state='succeeded' AND e.classification IS NOT NULL AND e.classification!='unknown'${clauses.length?' AND '+clauses.join(' AND '):''} ORDER BY a.id`).iterate(...args);
- let previousId,owned=false,day;
+ const series=()=>({days:new Map(),allDays:new Map()});
+ const total=series(),platforms=new Map(),byPlatform=filter.by_platform==='1',isOwnCitation=citationOwnership(s);
+ const rows=s.db.prepare(`SELECT a.id,a.brand_id,a.platform,a.observed_at,v.kind,e.classification,c.domain,c.canonical_url,c.original_url FROM answers a JOIN question_versions v ON a.question_id=v.question_id AND a.question_version=v.version JOIN tasks t ON t.id=a.task_id JOIN evaluations e ON e.answer_id=a.id AND e.version=(SELECT MAX(version) FROM evaluations WHERE answer_id=a.id) LEFT JOIN citations c ON c.answer_id=a.id WHERE t.state='succeeded' AND e.classification IS NOT NULL AND e.classification!='unknown'${clauses.length?' AND '+clauses.join(' AND '):''} ORDER BY a.id`).iterate(...args);
+ function countAnswer({days,allDays},date,a){
+  const day=allDays.get(date)||{valid:0,own_citations:0,recommendations:0};
+  day.valid++;
+  if(a.classification==='positive')day.recommendations++;
+  allDays.set(date,day);
+  if(a.kind==='natural'){
+   const natural=days.get(date)||{n:0,mentions:0,recommendations:0};
+   natural.n++;
+   if(a.classification!=='none')natural.mentions++;
+   if(a.classification==='positive')natural.recommendations++;
+   days.set(date,natural);
+  }
+  return day;
+ }
+ let previousId,owned=false,day,platformDay;
  for(const a of rows){
   if(a.id!==previousId){
-   previousId=a.id;owned=false;day=null;
+   previousId=a.id;owned=false;day=null;platformDay=null;
    const ts=Date.parse(a.observed_at);if(Number.isNaN(ts))continue;
    const date=taipeiDay.format(new Date(ts));
-   day=allDays.get(date)||{valid:0,own_citations:0};
-   day.valid++;allDays.set(date,day);
-   if(a.kind==='natural'){
-    const d=days.get(date)||{n:0,mentions:0,recommendations:0};
-    d.n++;if(a.classification!=='none')d.mentions++;if(a.classification==='positive')d.recommendations++;
-    days.set(date,d);
+   day=countAnswer(total,date,a);
+   if(byPlatform){
+    const platform=reportPlatform(a.platform);
+    if(!platforms.has(platform))platforms.set(platform,series());
+    platformDay=countAnswer(platforms.get(platform),date,a);
    }
   }
-  if(day&&!owned&&a.domain&&isOwnCitation(a.brand_id,a)){day.own_citations++;owned=true;}
+  if(day&&!owned&&a.domain&&isOwnCitation(a.brand_id,a)){
+   day.own_citations++;
+   if(platformDay)platformDay.own_citations++;
+   owned=true;
+  }
  }
  const chronological=values=>[...values].sort(([a],[b])=>a.localeCompare(b));
- return {latest_observed_at:latestRow?.latest??null,points:chronological(days),all_points:chronological(allDays)};
+ const serialize=({days,allDays})=>({points:chronological(days),all_points:chronological(allDays)});
+ return {latest_observed_at:latestRow?.latest??null,...serialize(total),...(byPlatform?{
+  platforms:Object.fromEntries([...platforms].map(([platform,values])=>[platform,serialize(values)]))
+ }:{})};
 }
 export function answers(s,filter={}){
  const {clauses,args}=answerFilterSql(filter);
@@ -295,7 +328,7 @@ export function answers(s,filter={}){
  }
  return out.map(x=>{
   const ti=dec(x.task_input_json);
-  return {...x,session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(x.competitors||'[]'),citations:citMap.get(x.id)??[]};
+  return {...x,platform:reportPlatform(x.platform),session_mode:ti.session_mode??'unknown',answer_mode:ti.answer_mode??'default',capture_protocol:ti.capture_protocol??null,competitors:dec(x.competitors||'[]'),citations:citMap.get(x.id)??[]};
  });
 }
 const rate=(n,d)=>d?Math.round(n/d*1000)/10:null;
@@ -319,7 +352,7 @@ export function competitorSamples(s,f){
  const samples=[];
  for(const {competitors,...a} of records){
   const {status,rank}=peerJudgments(dec(competitors)).get(peer)||{};
-  if(status&&status!=='unknown')samples.push({...a,peer:status,peer_rank:rank});
+  if(status&&status!=='unknown')samples.push({...a,platform:reportPlatform(a.platform),peer:status,peer_rank:rank});
  }
  const domains=new Map(),ids=samples.filter(a=>a.peer==='positive').map(a=>a.id);
  for(let i=0;i<ids.length;i+=400){
@@ -342,12 +375,13 @@ export function metrics(s,f={},preloadedAnswers=null){
   const placeholders=chunk.map(()=>'?').join(',');
   for(const t of s.all("SELECT business_ref,input_json FROM tasks WHERE kind IN ('sample','retest') AND business_ref IN ("+placeholders+')', ...chunk)){
    const inp=dec(t.input_json);
-   const tk=enc([inp.brand_id,inp.batch_id||t.business_ref,inp.question_id,inp.question_version,inp.platform,inp.source_type,inp.network_mode,inp.locale,inp.model,inp.session_mode??'unknown']);
+   const tk=enc([inp.brand_id,inp.batch_id||t.business_ref,inp.question_id,inp.question_version,reportPlatform(inp.platform),inp.source_type,inp.network_mode,inp.locale,inp.model,inp.session_mode??'unknown']);
    plannedMap.set(tk,(plannedMap.get(tk)??0)+1);
   }
  }
  return [...groups.entries()].map(([k,g])=>{
   const a=g[0],valid=g.filter(x=>x.task_state==='succeeded'&&x.classification&&x.classification!=='unknown'),natural=a.question_kind==='natural'?valid:[],sorted=natural.filter(x=>x.rank_applicable),brand=a.question_kind==='brand'?valid.filter(x=>x.accuracy!=='unknown'):[];
+  const allRecommends=valid.filter(x=>x.classification==='positive').length;
   const mentions=natural.filter(x=>x.classification!=='none').length,recommends=natural.filter(x=>x.classification==='positive').length,first=sorted.filter(x=>x.rank===1&&x.classification==='positive').length,accurate=brand.filter(x=>x.accuracy==='accurate').length;
   const compMap=Object.create(null);
   for(const x of natural)for(const [name,{status}] of peerJudgments(x.competitors)){
@@ -364,11 +398,11 @@ export function metrics(s,f={},preloadedAnswers=null){
   }
   const own=valid.filter(x=>x.citations.some(c=>isOwnCitation(a.brand_id,c))).length;
   const planned=Math.max(g.length,plannedMap.get(k)??0);
-  return {brand_id:a.brand_id,batch_id:a.batch_id,question_id:a.question_id,question_version:a.question_version,question:a.question,question_kind:a.question_kind,platform:a.platform,source_type:a.source_type,network_mode:a.network_mode,locale:a.locale,model:a.model,session_mode:a.session_mode,planned_n:planned,valid:valid.length,pending:g.length-valid.length,coverage_rate:rate(valid.length,planned),natural_n:natural.length,mention_n:mentions,mention_rate:rate(mentions,natural.length),recommend_n:recommends,recommend_rate:rate(recommends,natural.length),rank_n:sorted.length,first_n:first,first_rate:rate(first,sorted.length),accuracy_n:brand.length,accuracy_rate:rate(accurate,brand.length),own_citation_n:own,own_citation_rate:rate(own,valid.length),competitors:compMap};
+  return {brand_id:a.brand_id,batch_id:a.batch_id,question_id:a.question_id,question_version:a.question_version,question:a.question,question_kind:a.question_kind,platform:a.platform,source_type:a.source_type,network_mode:a.network_mode,locale:a.locale,model:a.model,session_mode:a.session_mode,planned_n:planned,valid:valid.length,pending:g.length-valid.length,coverage_rate:rate(valid.length,planned),all_recommend_n:allRecommends,all_recommend_rate:rate(allRecommends,valid.length),natural_n:natural.length,mention_n:mentions,mention_rate:rate(mentions,natural.length),recommend_n:recommends,recommend_rate:rate(recommends,natural.length),rank_n:sorted.length,first_n:first,first_rate:rate(first,sorted.length),accuracy_n:brand.length,accuracy_rate:rate(accurate,brand.length),own_citation_n:own,own_citation_rate:rate(own,valid.length),competitors:compMap};
  });
 }
 export function coverageSummary(s,f={}){
- const clauses=["t.kind IN ('sample','retest')"],args=[];
+ const clauses=["t.kind IN ('sample','retest')",activeSampleTask],args=[];
  if(f.brand_id){clauses.push("json_extract(t.input_json,'$.brand_id')=?");args.push(f.brand_id);}
  if(f.batch_id){clauses.push('t.business_ref=?');args.push(f.batch_id);}
  if(f.start){clauses.push('COALESCE(a.observed_at,t.due_at)>=?');args.push(f.start);}

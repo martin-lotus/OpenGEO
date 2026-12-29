@@ -143,11 +143,12 @@ export function createApp(store,{mediaSync=null,secureCookies=false,environment=
     }
     // Onboarding follows the brand's lifetime activity, independent of report dates.
     const questions=C.currentQuestions(store).filter(q=>!brand||q.brand_id===brand);
+    const activeQuestions=questions.filter(q=>q.status==='active');
     const onboarding={
-     activeBrands:[...new Set(questions.filter(q=>q.status==='active').map(q=>q.brand_id))],
+     activeBrands:[...new Set(activeQuestions.map(q=>q.brand_id))],
      monitoredBrands:[...new Set(comparisonGroups.map(g=>g.brand_id))]
     };
-    return json({generated_at:C.now(),brand_id:brand,onboarding,period:{start:f.start??null,end:f.end??null},coverage:coverageSummary(store,f),metrics:groups,comparisons,batches:batchList(store).filter(x=>!brand||x.brand_id===brand),campaigns,publications,published_urls:publishedUrls,inquiries:store.all('SELECT * FROM inquiries'+filter,...args).filter(x=>!periodActive||inPeriod(x.observed_at)),counts:{questions:questions.length,answers:scopedAnswers.length,valid_answers:scopedAnswers.filter(x=>x.task_state==='succeeded').length,approved_originals:approvedOriginalCount,published_originals:new Set(publications.filter(x=>x.state==='verified').map(x=>x.parent_id||x.article_id)).size,verified_publications:publications.filter(x=>x.state==='verified').length,published_urls:publishedUrls.length,pending_tasks:C.pendingTaskCount(store,brand)}});
+    return json({generated_at:C.now(),brand_id:brand,onboarding,period:{start:f.start??null,end:f.end??null},coverage:coverageSummary(store,f),metrics:groups,comparisons,batches:batchList(store).filter(x=>!brand||x.brand_id===brand),campaigns,publications,published_urls:publishedUrls,inquiries:store.all('SELECT * FROM inquiries'+filter,...args).filter(x=>!periodActive||inPeriod(x.observed_at)),counts:{questions:questions.length,active_questions:activeQuestions.length,answers:scopedAnswers.length,valid_answers:scopedAnswers.filter(x=>x.task_state==='succeeded').length,approved_originals:approvedOriginalCount,published_originals:new Set(publications.filter(x=>x.state==='verified').map(x=>x.parent_id||x.article_id)).size,verified_publications:publications.filter(x=>x.state==='verified').length,published_urls:publishedUrls.length,pending_tasks:C.pendingTaskCount(store,brand)}});
    }
    if(p==='/api/legacy'&&m==='POST')return json(C.importLegacy(store,actor,body.backup,body.initial,body.dry_run));
    if(p==='/api/tasks'){if(m==='GET')return json(C.taskList(store));if(m==='POST'){C.need(body.kind==='manual','专用业务任务需通过对应业务入口');return json(C.createTask(store,actor,body),201);}}

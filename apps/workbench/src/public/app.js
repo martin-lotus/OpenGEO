@@ -81,7 +81,7 @@ const platformMarks=[
  ['grok-light.svg',['grok'],true],
  ['perplexity-color.svg',['perplexity']],
  ['copilot-color.svg',['copilot','microsoft copilot']],
- ['yuanbao-color.svg',['yuanbao','元宝','腾讯元宝']],
+ ['yuanbao-color.svg',['yuanbao','元宝','腾讯元宝','元宝搜索 + 混元']],
  ['hunyuan-color.svg',['hunyuan','混元','腾讯混元']],
  ['kimi.svg',['kimi']],
  ['glm.svg',['glm','智谱 glm','智谱glm']],
@@ -96,10 +96,10 @@ function platformMark(key){
  return '<img class="platform-mark'+(mark[2]?' platform-mark-mono':'')+
   '" src="/platform-icons/'+mark[0]+'" width="16" height="16" alt="" aria-hidden="true">';
 }
-const platformDisplayName=value=>/^microsoft copilot$/i.test(value)?'Copilot':value;
+const platformDisplayName=value=>value==='元宝搜索 + 混元'?'腾讯元宝':/^microsoft copilot$/i.test(value)?'Copilot':value;
 const monitorModelLabel=value=>value?.replace(/^Microsoft Copilot(?= 网页)/,'Copilot');
 const monitorBatchTitle=value=>value?.replace(/^(网页监测 · )(.+)$/,(_,prefix,names)=>prefix+names.split(' / ').map(platformDisplayName).join(' / '));
-const taskDisplayTitle=t=>t.input?.platform==='Microsoft Copilot'?t.title.replace(/ · Microsoft Copilot(?= #\d+$)/,' · Copilot'):t.title;
+const taskDisplayTitle=t=>t.title.replace(/ · (Microsoft Copilot|元宝搜索 \+ 混元)(?= #\d+$)/,(_,platform)=>' · '+platformDisplayName(platform));
 function platformLabel(label,key=label){
  const mark=platformMark(key);
  label=platformDisplayName(label);
@@ -406,7 +406,20 @@ $('#dialog-form').addEventListener('submit',async e=>{
 });
 $('#cancel').onclick=$('#close').onclick=()=>$('#dialog').close();
 const F=(key,label,type='text',value='',opts=[],hint='')=>[key,label,type,value,opts,hint], S=(key,label,opts,v='')=>F(key,label,'select',v,opts), M=(key,label,opts,v=[])=>F(key,label,'multi',v,opts), T=(key,label,v='')=>F(key,label,'textarea',v), J=(key,label,v=[])=>F(key,label,'json',v), L=(key,label,v=[])=>F(key,label,'lines',v), K=(key,label,v=false)=>F(key,label,'checkbox',v);
-const post=(path,body)=>api(path,'POST',body);
+const questionChannel=typeof window!=='undefined'&&typeof window.BroadcastChannel==='function'
+ ?new window.BroadcastChannel('geo-question-status'):null;
+function refreshQuestionReports(){
+ if(user&&(route==='monitor'||route==='overview'))return render();
+}
+if(questionChannel)questionChannel.onmessage=refreshQuestionReports;
+async function post(path,body){
+ const result=await api(path,'POST',body);
+ if(path==='/questions/bulk'||/^\/questions\/[^/]+\/status$/.test(path)){
+  questionChannel?.postMessage('changed');
+  await refreshQuestionReports();
+ }
+ return result;
+}
 function saveForm(title,fields,path,extra={},transform=x=>x){modal(title,fields,x=>post(path,{...extra,...transform(x)}))}
 const brandField=(v=brand)=>S('brand_id','归属品牌',brandOpts(),v||data.brands?.[0]?.id);
 const formatDate=v=>v?new Date(v).toISOString():undefined;
@@ -610,7 +623,7 @@ async function load(signal){
  }else if(route==='overview'){
   const [rep,trend,cap]=await Promise.all([
    api('/report'+reportQuery,'GET',undefined,signal),
-   api('/answers/trend'+reportQuery,'GET',undefined,signal),
+   api(overviewTrendPath(rp),'GET',undefined,signal),
    api('/answers/capture-summary'+reportQuery,'GET',undefined,signal)
   ]);
   next.report=rep;next.inquiries=rep.inquiries||[];next.metrics=rep.metrics;next.trend=trend;next.captureSummary=cap;

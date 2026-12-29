@@ -158,7 +158,7 @@ test('login throttles repeated failures (429), model-settings blocks metadata SS
   C.provisionUser(s,{username:'TEST-sec',password:'TEST-password-123'});
   const app=createApp(s),origin='http://127.0.0.1:8787';
   for(let i=0;i<20;i++){
-   const res=await app(new Request(origin+'/api/login',{method:'POST',headers:{origin},body:JSON.stringify({username:'TEST-sec',password:'wrong-password-123'})}));
+   const res=await app(new Request(origin+'/api/login',{method:'POST',headers:{origin},body:JSON.stringify({username:'TEST-sec',password:'TEST-wrong-password-123'})}));
    assert.equal(res.status,401);
   }
   const blocked=await app(new Request(origin+'/api/login',{method:'POST',headers:{origin},body:JSON.stringify({username:'TEST-sec',password:'TEST-password-123'})}));
@@ -292,12 +292,12 @@ test('lightweight answer endpoints, pagination, capture-summary, trend, ETag 304
   }
 
   const scopedDay=await (await call('/api/answers/trend?brand_id='+brandA.id+'&start=2026-12-04T00:00:00Z&end=2026-12-04T23:59:59Z')).json();
-  assert.deepEqual(scopedDay.all_points,[['2026-12-04',{valid:2,own_citations:1}]],'Multiple citations from one verified answer count once');
+  assert.deepEqual(scopedDay.all_points,[['2026-12-04',{valid:2,own_citations:1,recommendations:0}]],'Multiple citations from one verified answer count once');
   const bAnswer=s.get('SELECT id FROM answers WHERE task_id=?',tB.id);
   await call('/api/answers/'+bAnswer.id+'/evaluate','POST',{classification:'none',evidence:'TEST'});
   const brandTrend=await (await call('/api/answers/trend?brand_id='+brandB.id)).json();
   assert.deepEqual(brandTrend.points,[]);
-  assert.deepEqual(brandTrend.all_points,[['2026-12-10',{valid:1,own_citations:0}]]);
+  assert.deepEqual(brandTrend.all_points,[['2026-12-10',{valid:1,own_citations:0,recommendations:0}]]);
 
   // 5. /api/report period approved_originals batched lookup
   const op=await (await call('/api/opportunities','POST',{answer_id:answerIds[0],title:'gap',gap:'gap'})).json();
@@ -439,7 +439,7 @@ test('frontend loads answer-detail on demand without full /api/answers fetch on 
   requested.length=0;
   await vm.runInContext("user={id:'TEST',username:'TEST-ui-p0',role:'admin'};navigate('overview')",context);
   assert.ok(!requested.includes('/api/answers'),'overview must not fetch full /api/answers');
-  assert.ok(requested.some(p=>p.startsWith('/api/answers/trend')));
+  assert.ok(requested.some(p=>p.startsWith('/api/answers/trend?')&&new URL(p,origin).searchParams.get('by_platform')==='1'));
   assert.ok(requested.some(p=>p.startsWith('/api/answers/capture-summary')));
 
   requested.length=0;

@@ -1,13 +1,12 @@
 function monitorScorecard(rows){
- const {mention_n,recommend_n,natural_n,own_citation_n,valid,pending}=effectTotals(rows);
- const metrics=[
-  [trendMetrics[0].label,reportRate(mention_n,natural_n),mention_n+' / '+natural_n+' 条有效自然回答'],
-  [trendMetrics[1].label,reportRate(recommend_n,natural_n),recommend_n+' / '+natural_n+' 条有效自然回答'],
-  [trendMetrics[2].label,reportRate(own_citation_n,valid),own_citation_n+' / '+valid+' 条有效回答'],
-  ['有效回答',valid,pending?pending+' 条待复核':'']
- ];
- return '<dl class="monitor-metrics">'+metrics.map(([label,value,note])=>'<div><dt>'+label+'</dt><dd>'+text(value)+
-  (note?'<small>'+text(note)+'</small>':'')+'</dd></div>').join('')+'</dl>';
+ const totals=effectTotals(rows);
+ const cards=trendMetrics.map(metric=>{
+  const n=totals[metric.total],d=totals[metric.totalDenominator];
+  const note=n+' / '+d+' '+uiText(metric.denominator==='n'?'条有效自然回答':'条有效回答');
+  return '<div><dt>'+text(uiText(metric.label))+'</dt><dd>'+text(reportRate(n,d))+'<small>'+text(note)+'</small></dd></div>';
+ });
+ return '<div class="monitor-scorecard"><dl class="monitor-metrics">'+cards.join('')+'</dl>'+
+  (totals.pending?'<p class="muted">'+text(totals.pending+' 条待复核')+'</p>':'')+'</div>';
 }
 function monitorPlatformChart(rows){
  const groups=new Map();
@@ -17,15 +16,15 @@ function monitorPlatformChart(rows){
   groups.get(key).push(row);
  }
  const summary=[...groups.values()].map(group=>({...effectTotals(group),platform:group[0].platform,source:group[0].source_type}))
-  .filter(row=>row.natural_n>0).sort((a,b)=>b.natural_n-a.natural_n||a.platform.localeCompare(b.platform));
- if(!summary.length)return monitorEmpty('还没有可对比的平台数据','采集并核验不带品牌名的采购问题后，这里会显示提及率和推荐率。');
+  .filter(row=>row.valid>0).sort((a,b)=>b.natural_n-a.natural_n||a.platform.localeCompare(b.platform));
+ if(!summary.length)return monitorEmpty('还没有可对比的平台数据','采集并核验回答后，符合趋势统计条件的记录会出现在这里。');
  return '<div class="monitor-chart-key"><span>提及品牌</span><span>推荐品牌</span></div><ul class="monitor-platforms">'+summary.map(row=>{
-  const bars=[['提及品牌',row.mention_n],['推荐品牌',row.recommend_n]].map(([label,n],i)=>'<div class="monitor-bar">'+
+  const bars=row.natural_n?[['提及品牌',row.mention_n],['推荐品牌',row.recommend_n]].map(([label,n],i)=>'<div class="monitor-bar">'+
    '<meter class="'+(i?'recommend':'mention')+'" min="0" max="'+row.natural_n+'" value="'+n+'" aria-label="'+label+
    '" aria-valuetext="'+n+' / '+row.natural_n+' 条（'+reportRate(n,row.natural_n)+'）"></meter>'+
-   '<span aria-hidden="true">'+reportRate(n,row.natural_n)+'</span></div>').join('');
+   '<span aria-hidden="true">'+reportRate(n,row.natural_n)+'</span></div>').join(''):'<span class="muted">暂无有效自然回答</span>';
   return '<li><div><strong>'+platformLabel(row.platform)+'</strong><small class="monitor-meta">'+text(monitorSource(row.source))+
-   ' · '+row.natural_n+' 条</small></div><div>'+bars+'</div></li>';
+   ' · '+row.natural_n+' 条有效自然回答</small><small class="monitor-meta">'+allRecommendationNote(row)+'</small></div><div>'+bars+'</div></li>';
  }).join('')+'</ul>';
 }
 const gapKey=row=>JSON.stringify([row.brand_id,row.question_id,row.question_version,row.platform,row.source_type]);
@@ -78,7 +77,7 @@ function resultsPanel(){
  return '<div class="monitor-toolbar"><div>'+icon('monitor')+'<span>'+text(brand?name(brand):'全部品牌')+'</span><span class="monitor-period">'+text(overviewPeriodLabel())+'</span></div>'+
   acts(overviewPeriodButtons(),btn('下载 CSV','report-csv'))+'</div>'+
   monitorScorecard(rows)+
-  monitorPanel('各平台品牌表现',monitorPlatformChart(rows),'','统计已核验、且提问时未指定品牌的回答。每组显示实际样本数。')+
+  monitorPanel('各平台品牌表现',monitorPlatformChart(rows),'','条形图仅统计已核验的自然问题回答。')+
   sourcePanel(rows)+
   competitorPanel(rows)+
   monitorPanel('哪些问题还没获得推荐',monitorGapTable(rows),'','按问题版本、平台和来源查看。打开样本可以核对原文，也可以据此创作。')+

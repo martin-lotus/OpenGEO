@@ -132,3 +132,18 @@ test('question grouping uses writing genres independently of monitoring kind',()
   assert.equal(questionPage(f.s,new URLSearchParams('genre=faq')).total,0);
  }finally{f.close()}
 });
+
+test('monitoring kind survives question export and import independently of writing genre',()=>{
+ const f=setup();
+ try{
+  C.saveQuestion(f.s,f.u,{brand_id:f.brand_id,text:'实施有哪些注意事项？',kind:'information',genre:'faq'});
+  const {questions}=route(f,'/api/questions/export');
+  assert.equal(questions[0].monitoring_kind,'information');
+  const brand_id=C.saveBrand(f.s,f.u,{name:'另一家机构'}).id;
+  const plan=route(f,'/api/questions/import','POST',{brand_id,questions});
+  route(f,'/api/questions/import','POST',{brand_id,questions,dry_run:false,preview_token:plan.preview_token});
+  const [q]=questionPage(f.s,new URLSearchParams({brand_id})).items;
+  assert.equal(q.monitoring_kind,'information');
+  assert.equal(q.genre,'faq');
+ }finally{f.close();}
+});

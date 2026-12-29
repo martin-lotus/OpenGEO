@@ -10,7 +10,7 @@ import * as C from './core.mjs';
 import {createBatch,submitSample} from './monitor.mjs';
 import {platforms,importPrepared} from './web-sampling/adapter.mjs';
 import {browserCommand} from './web-sampling/dom-capture.mjs';
-import {API_PLATFORMS,executeApiSample,YUANBAO_API_SOURCE,YUANBAO_SEARCH_VERSIONS,yuanbaoApiModel,yuanbaoSearchVersion} from './api-monitor.mjs';
+import {API_PLATFORMS,executeApiSample,YUANBAO_SEARCH_VERSIONS,yuanbaoApiModel,yuanbaoSearchVersion} from './api-monitor.mjs';
 
 const execute=promisify(execFile);
 export function monitorPlatforms(locale){
@@ -121,7 +121,7 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
    const resolved=monitorConfig(id);
    return {
     id,
-    name:platforms[id].name+' 网页',
+    name:id==='yuanbao'?platformName(id):platforms[id].name+' 网页',
     enabled:true,
     verification:'answer_verified',
     api_supported:true,
@@ -167,7 +167,7 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
   const model=apiMeta.monitorModel||resolved?.model||platforms[platform].name+' API';
   const version=platform==='yuanbao'?plan.yuanbao_search_version:null;
   return {
-   platform:version?YUANBAO_API_SOURCE:platforms[platform].name,
+   platform:platforms[platform].name,
    source_type:'api',
    network_mode:apiMeta.webSearch?'web_enabled':'web_disabled',
    model:((version?yuanbaoApiModel(model,version):model)+suffix).slice(0,100),
@@ -222,7 +222,7 @@ export function createWebMonitor(s,{directory,enabled=false,executor=null,apiExe
     const batch=createBatch(s,u,{title:titlePrefix+plan.platforms.map(platformName).join(' / '),brand_id,questions:qs.slice(i,i+chunkSize).map(q=>q.id),sources,rounds:plan.rounds,mode:'ai_assisted'});
     for(const task of s.all('SELECT id,input_json FROM tasks WHERE business_ref=? ORDER BY rowid',batch.id)){
      const taskInput=C.dec(task.input_json);
-     const p=taskInput.platform===YUANBAO_API_SOURCE?'yuanbao':plan.platforms.find(p=>platforms[p].name===taskInput.platform);
+     const p=plan.platforms.find(p=>platforms[p].name===taskInput.platform);
      taskInput.channel=plan.channel;
      taskInput.answer_mode=plan.answer_mode;
      s.run('UPDATE tasks SET input_json=? WHERE id=?',C.enc(taskInput),task.id);

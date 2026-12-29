@@ -25,13 +25,35 @@ test('model configuration uses the same row layout and offers Yuanbao Search dir
 
 test('daily metric changes chart and accessible data with the same denominator',()=>{
  const run=workbench();
- run("data.trend={points:[['2026-12-11',{n:4,mentions:3,recommendations:1}]],all_points:[['2026-12-11',{valid:8,own_citations:2}]]}");
+ run("data.trend={points:[['2026-12-11',{n:4,mentions:3,recommendations:1}]],all_points:[['2026-12-11',{valid:8,own_citations:2,recommendations:5}]]}");
  assert.match(run('mentionTrend()'),/data-trend-value>75%/);
  const chart=run('trendMetric=1;mentionTrend()');
  assert.match(chart,/data-trend-value>25%/);
  assert.match(chart,/1 \/ 4/);
  assert.match(run('trendMetric=2;mentionTrend()'),/data-trend-note>2 \/ 8 条有效回答/);
- assert.equal((run('mentionTrend()').match(/data-act="trend-metric"/g)||[]).length,3);
+ assert.match(run('trendMetric=3;mentionTrend()'),/data-trend-value>62.5%.*data-trend-note>5 \/ 8 条有效回答/);
+ assert.equal((run('mentionTrend()').match(/data-act="trend-metric"/g)||[]).length,4);
+});
+
+test('platform selection scopes all trend metrics and their sampling detail',()=>{
+ const run=workbench();
+ run(`data.metrics=[{platform:'DeepSeek'},{platform:'豆包'}];
+  data.trend={points:[['2026-12-11',{n:4,mentions:3,recommendations:1}]],
+   platforms:{DeepSeek:{points:[['2026-12-11',{n:2,mentions:1,recommendations:1}]],
+    all_points:[['2026-12-11',{valid:4,own_citations:1,recommendations:3}]]}}};
+  data.answers=['DeepSeek','豆包'].map(platform=>({id:platform,platform,question:platform+' 的问题',
+   brand_id:'brand',observed_at:'2026-12-11',task_state:'succeeded',question_kind:'natural',classification:'positive'}));`);
+ assert.match(run('mentionTrend()'),/data-trend-value>75%/);
+ run("trendPlatform='DeepSeek'");
+ assert.match(run('platformEffects()'),/data-id="DeepSeek" aria-pressed="true" aria-controls="daily-trend"/);
+ assert.match(run('mentionTrend()'),/role="status">.*DeepSeek.*data-trend-value>50%/s);
+ assert.match(run('trendMetric=1;mentionTrend()'),/data-trend-value>50%/);
+ assert.match(run('trendMetric=2;mentionTrend()'),/data-trend-value>25%/);
+ assert.match(run('trendMetric=3;mentionTrend()'),/data-trend-value>75%/);
+ assert.match(run('samplingDetail()'),/DeepSeek 的问题/);
+ assert.doesNotMatch(run('samplingDetail()'),/豆包 的问题/);
+ assert.match(run("trendPlatform='豆包';mentionTrend()"),/当前指标暂无已核验回答/);
+ assert.match(run("trendPlatform='';trendMetric=0;mentionTrend()"),/data-trend-value>75%/);
 });
 
 test('overview period presets include today in Taipei and custom dates include both endpoints',()=>{
@@ -376,4 +398,16 @@ test('folder imports expose draft actions only and respect the editor role',()=>
  const html=run("user.role='operator';publishingPage()");
  assert.match(html,/markdown-import.*已匹配封面.*media-send/);
  assert.doesNotMatch(html,/data-act="publishing-create"/);
+});
+
+test('all recommendations include information-only platforms and drill down without changing natural samples',()=>{
+ const run=workbench();
+ run(`data=emptyDataSnapshot(); data.brands=[{id:'a',name:'Alpha'}];
+ data.metrics=[{platform:'DeepSeek',source_type:'api',valid:2,all_recommend_n:1,natural_n:0}];
+ data.answers=[{brand_id:'a',platform:'DeepSeek',source_type:'api',id:'a1',question:'Which tool?',question_kind:'information',classification:'positive',task_state:'succeeded',observed_at:'2026-12-01T02:00:00Z'}]`);
+ for(const expr of ['monitorScorecard(data.metrics)','platformEffects()','monitorPlatformChart(data.metrics)']){
+  assert.match(run(expr),/全部推荐率.*50%.*1 \/ 2/);
+ }
+ assert.match(run('trendMetric=3;samplingDetail()'),/Which tool.*信息类问题.*正向推荐.*API/);
+ assert.doesNotMatch(run('trendMetric=1;samplingDetail()'),/Which tool/);
 });
