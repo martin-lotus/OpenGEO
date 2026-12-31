@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/opengeo-logo.png" alt="Логотип OpenGEO с осьминогом" width="180" />
+<img src="assets/opengeo-logo.jpeg" alt="Логотип OpenGEO с осьминогом" width="180" />
 
 <h1>🐙 OpenGEO</h1>
 

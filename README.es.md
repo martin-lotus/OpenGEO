@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/opengeo-logo.png" alt="Logotipo del pulpo de OpenGEO" width="180" />
+<img src="assets/opengeo-logo.jpeg" alt="Logotipo del pulpo de OpenGEO" width="180" />
 
 <h1>🐙 OpenGEO</h1>
 

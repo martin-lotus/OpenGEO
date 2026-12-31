@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/opengeo-logo.png" alt="OpenGEO 八爪鱼标志" width="180" />
+<img src="assets/opengeo-logo.jpeg" alt="OpenGEO 八爪鱼标志" width="180" />
 
 <h1>🐙 OpenGEO</h1>
 
