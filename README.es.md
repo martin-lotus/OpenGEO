@@ -323,6 +323,10 @@ npm test
 
 En Windows, usa `npm.cmd test`. Para las pruebas de captura en navegador, instala también las dependencias de ese módulo. [Desarrollo y mantenimiento](apps/workbench/README.md) · [Guía de interfaz](docs/uiux-redesign/workbench-ui.md) · [Estructura del repositorio](docs/directory-structure.md). Estos documentos están principalmente en chino.
 
+## Contacto
+
+Para consultas, comentarios o colaboración, escribe a: [ant68451271@gmail.com](mailto:ant68451271@gmail.com).
+
 ## Licencia
 
 [Apache License 2.0](LICENSE).

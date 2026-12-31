@@ -482,6 +482,10 @@ Further documentation (mostly in Chinese)
 - [Current acceptance and integration status](apps/workbench/docs/acceptance.md)
 - [Repository structure](docs/directory-structure.md)
 
+## Contact
+
+For questions, feedback, or collaboration, reach out via email: [ant68451271@gmail.com](mailto:ant68451271@gmail.com).
+
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).

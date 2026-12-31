@@ -528,6 +528,12 @@ Windows 使用 `npm.cmd test`。测试前先安装基础依赖，需要网页采
 - [当前验收与实际联调范围](apps/workbench/docs/acceptance.md)
 - [项目目录与资料说明](docs/directory-structure.md)
 
+## 联系方式
+
+如有问题咨询、合作交流或实测反馈，欢迎扫码添加微信：
+
+<img src="assets/wxQR.jpg" alt="微信二维码" width="220" />
+
 ## 许可证
 
 本项目采用 [Apache License 2.0](LICENSE)。
